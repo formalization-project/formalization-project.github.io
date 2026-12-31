@@ -23,6 +23,7 @@ aside li span { display: inline-block; width: 2.8rem; text-indent: 0; }
 .crumbs { font-size: .87rem; margin: 0 0 1rem; }
 h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; overflow-wrap: anywhere; }
 h1 > span { font-weight: 400; margin-right: .35rem; }
+h1 > .ref { font-size: .95rem; margin-left: .5rem; }
 h2 { font-size: 1.22rem; margin: 2rem 0 .6rem; }
 h3 { font-size: 1.05rem; margin: 0; }
 h4 { font-size: .82rem; margin: 0; font-weight: 600; }
@@ -33,7 +34,8 @@ article { margin: 0 0 1.9rem; }
 article h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
 article:target { outline: 2px solid var(--line); outline-offset: .5rem; }
 .lean { margin: .3rem 0 0; }
-.lean a { white-space: nowrap; margin-left: .4rem; }
+.lean a { white-space: nowrap; }
+.lean * + a { margin-left: .6rem; }
 .small { border-top: 1px solid var(--line); padding-top: .7rem; margin-bottom: 1rem; }
 .kind { font-style: italic; }
 .formal { border-left: 2px solid var(--line); padding-left: .9rem; margin: .7rem 0; font-size: .95rem; }
@@ -93,3 +95,8 @@ main p a, .statement a, .formal a, .results a, .bib a { text-decoration: underli
 main .crumbs a, main .t { text-decoration: none; }
 main p a:hover, main .crumbs a:hover, main .t:hover, .bib a:hover, .results a:hover { text-decoration: underline; text-decoration-color: currentColor; }
 .k { white-space: nowrap; }
+.proof { margin: .35rem 0; }
+.small .proof > pre { max-height: 32rem; overflow: auto; }
+.proof[open] > :not(summary) { margin-left: .9rem; }
+.numbered { position: relative; }
+.numbered .tag { position: absolute; right: 0; top: 50%; transform: translateY(-50%); }

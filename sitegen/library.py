@@ -1,8 +1,10 @@
 """The library as the site shows it: chapters, sections, files and results."""
+import importlib.util
 import re
 import subprocess
 import sys
 import tomllib
+import unicodedata
 from collections import defaultdict
 from dataclasses import dataclass, field
 from multiprocessing import Pool
@@ -57,6 +59,72 @@ def _words(name):
     return re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", name).capitalize()
 
 
+def _items(tex):
+    """The letters or numbers of the labelled items of the lists of a manuscript."""
+    out = {}
+    for m in re.finditer(r"\\begin\{enumerate\}(?:\[([^\]]*)\])?(.*?)\\end\{enumerate\}", tex, re.S):
+        for i, item in enumerate(re.split(r"\\item\b", m[2])[1:]):
+            if label := re.match(r"\s*\\label\{([^}]*)\}", item):
+                count = (chr(97 + i) if "alph" in (m[1] or "") else ["i", "ii", "iii", "iv", "v", "vi", "vii", "viii", "ix", "x"][i]
+                         if "roman" in (m[1] or "") and i < 10 else str(i + 1))
+                out[label[1]] = ("Part", f"({count})")
+    return out
+
+
+def _plain(title):
+    """A title without its case, accents, spaces and TeX."""
+    title = unicodedata.normalize("NFD", re.sub(r"\\\W|\\[a-zA-Z]+|\$", "", title))
+    return re.sub(r"[^a-z0-9]", "", title.lower())
+
+
+def _field(entry, name):
+    """A field of an entry of a BibTeX file."""
+    if not (m := re.search(rf"^\s*{name}\s*=\s*([{{\"])", entry, re.M | re.I)):
+        return ""
+    depth, i = 1, m.end()
+    while i < len(entry) and depth:
+        depth += {"{": 1, "}": -1}.get(entry[i], 0) if m[1] == "{" else -(entry[i] == '"')
+        i += 1
+    return " ".join(entry[m.end():i - 1].split())
+
+
+def _surname(author):
+    """The last name of an author of a BibTeX entry."""
+    if "," in author:
+        name = author.split(",")[0]
+    else:
+        name = m[1] if (m := re.search(r"\{([^{}\\]+)\}$", author)) else author.split()[-1]
+    name = name.replace("\\space", " ")
+    name = re.sub(r"\\([^\w\s]|[cuv](?=[\s{]))\s*\{?\\?(\w)\}?", lambda m: m[2] + _MARKS.get(m[1], ""), name)
+    return unicodedata.normalize("NFC", re.sub(r"[{}\\]", "", name)).strip()
+
+
+_MARKS = {"'": "\u0301", "`": "\u0300", '"': "\u0308", "^": "\u0302", "~": "\u0303", "c": "\u0327", "u": "\u0306", "v": "\u030c"}
+
+
+def _places(tex):
+    """The numbers of the labelled sections and equations of a manuscript."""
+    out, level, appendix, equation, open_equation = {}, [0, 0, 0], False, 0, False
+    by_section = "\\numberwithin{equation}{section}" in tex
+    for m in re.finditer(r"\\appendix\b|\\((?:sub)*)section\{|\\(begin|end)\{equation\}|\\label(?:\[[^\]]*\])?\{([^}]*)\}", tex):
+        if m[0] == "\\appendix":
+            appendix, level = True, [0, 0, 0]
+        elif m[1] is not None:
+            depth = len(m[1]) // 3
+            level[depth:] = [level[depth] + 1] + [0] * (2 - depth)
+            equation = 0 if by_section and not depth else equation
+        elif m[2]:
+            open_equation = m[2] == "begin"
+            equation += open_equation
+        else:
+            first = chr(64 + level[0]) if appendix and level[0] else str(level[0])
+            if open_equation:
+                out[m[3]] = ("Equation", f"({first}.{equation})" if by_section else f"({equation})")
+            elif re.match(r"(?:sub)*sec", m[3]):
+                out[m[3]] = ("Section", ".".join([first] + [str(n) for n in level[1:] if n]))
+    return out
+
+
 class Library:
     def __init__(self, source, table):
         self.source = Path(source)
@@ -71,6 +139,8 @@ class Library:
         self.sources = tomllib.loads((self.source / "sources.toml").read_text(encoding="utf-8"))
         self.sources.pop("Stacks", None)
         self.numbers, self.printed = self._numbers()
+        self.cited = self._cited()
+        self.proofs = self._proofs()
         self.coverage = self._coverage()
         self.parts = self._parts(tomllib.loads(Path(table).read_text(encoding="utf-8"))["chapter"])
         self._place(files)
@@ -96,6 +166,21 @@ class Library:
                     stack.pop()
         self.order = order
 
+    def _cited(self):
+        """The key in `sources.toml`, or else the authors and the year, of what each manuscript cites."""
+        titles = {_plain(e["title"]): key for key, e in self.sources.items()}
+        cited = {}
+        for key, entry in self.sources.items():
+            if "tex" not in entry:
+                continue
+            for bib in sorted((self.source / entry["tex"]).parent.glob("*.bib")):
+                for m in re.finditer(r"^@\w+\{([^,\s]+),(.*?)(?=^@|\Z)", bib.read_text(encoding="utf-8"), re.S | re.M):
+                    names = [_surname(a) for a in re.split(r"\s+and\s+", _field(m[2], "author")) if a.strip()]
+                    title, year = _plain(_field(m[2], "title")), _field(m[2], "year")
+                    near = [k for t, k in titles.items() if t[:15] == title[:15] and re.search(rf"\D{year[2:]}[a-z]?$", k)]
+                    cited[key, m[1]] = titles.get(title) or (near[0] if len(near) == 1 and year else f"{', '.join(names)} {year}".strip())
+        return cited
+
     def _numbers(self):
         """For each label of a manuscript its kind and number, as the library's script computes them."""
         numbers, printed = {}, defaultdict(list)
@@ -116,6 +201,32 @@ class Library:
                     name, _, part = item.partition("=")
                     numbers[key, name] = (title, f"{number} {part}")
         return numbers, printed
+
+    def _proofs(self):
+        """The printed proofs of the manuscripts: for each key and number the TeX."""
+        spec = importlib.util.spec_from_file_location("source_table", self.source / "scripts" / "source_table.py")
+        table = importlib.util.module_from_spec(spec)
+        spec.loader.exec_module(table)
+        begin = re.compile(r"\\begin\{proof\}(?:\[((?:[^\[\]]|\[[^\]]*\])*)\])?")
+        proofs = {}
+        for key, entry in self.sources.items():
+            if "tex" not in entry:
+                continue
+            tex = (self.source / entry["tex"]).read_text(encoding="utf-8")
+            plain = "\n".join(table.strip_comment(line) for line in tex.split("\n"))
+            results = [r for r in table.tex_results(tex) if r.stop is not None]
+            for m in begin.finditer(plain):
+                named = re.findall(r"\\[Cc]ref\{([^},]*)\}", m[1] or "")
+                before = [r for r in results if r.stop <= m.start()]
+                follows = before and not re.sub(r"\\end\{\w+\}", "", plain[before[-1].stop:m.start()]).strip()
+                body = plain[m.end():plain.index("\\end{proof}", m.end())].strip()
+                names = [self.numbers.get((key, n), ("", ""))[1].split(" ")[0] for n in named] or (
+                    [before[-1].number] if follows else [])
+                for name in names:
+                    proofs[key, name] = proofs[key, name] + "\n\n" + body if (key, name) in proofs else body
+            for label, value in [*_places(plain).items(), *_items(plain).items()]:
+                self.numbers.setdefault((key, label), value)
+        return proofs
 
     def _coverage(self):
         """The rows of `results/COVERAGE.md`: for each source its headings and results with status."""

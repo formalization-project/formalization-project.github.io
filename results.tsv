@@ -1,17 +1,23 @@
 # What stands for a cited tag of the Stacks Project that no declaration of the library carries:
 # tag, kind, target, phrase, separated by tabs.  The kinds are `lib` (a declaration of the library that states it),
 # `mathlib` (a declaration of Mathlib) and `none` (a set-up, or a result neither states in full: the phrase describes it).
-# A tag that the library puts on a declaration needs no row.
+# A tag that the library puts on a declaration needs no row.  A printed number such as 48.16.1 can stand in place of a
+# tag; the kind `tag` then gives its tag.
 000H	lib	AlgebraicGeometry.Scheme.size	the size of a scheme
 000I	lib	AlgebraicGeometry.essentiallySmall_schemeSizeBelow	the essential smallness of the category of schemes of bounded size
 000X	lib	exists_covBounded_isSite	the existence of a set of coverings of bounded size which forms a site
+001P	mathlib	CategoryTheory.yonedaLemma	the Yoneda lemma
 001U	none	-	the formalism of fibre products
 0021	none	-	the formalism of fibre products and representability
 003S	lib	CategoryTheory.Functor.IsFiberedInGroupoids	the notion of categories fibred in groupoids
 003V	lib	CategoryTheory.Functor.IsFiberedInGroupoids.mk'	the characterization of fibrations in groupoids by their fibre categories
 004A	none	-	the equivalence of a fibred category with one given by a strict functor
+004T	none	-	the properties of connected components
+004W	mathlib	isClosed_of_mem_irreducibleComponents	the properties of irreducible components
 0052	mathlib	TopologicalSpace.NoetherianSpace.finite_irreducibleComponents	the finiteness of the irreducible components of a Noetherian space
 0057	none	-	the example of finite spaces of prescribed Krull dimension
+005E	none	-	the existence of a closed point in a nonempty quasi-compact Kolmogorov space
+005U	mathlib	JacobsonSpace	the definition of a Jacobson space
 0068	mathlib	LocallyCompactSpace	the notion of a locally quasi-compact space
 007L	lib	AlgebraicStructureType	the notion of a type of algebraic structure
 009F	lib	DCAG.Cohomology.Sections.preservesColimitsOfShape_sheafSections_type_of_isCompact	the compatibility of sections over quasi-compact opens with filtered colimits
@@ -23,11 +29,15 @@
 00DS	lib	AlgebraicGeometry.IsAffineOpen.exists_basicOpen_subset_of_finite	prime avoidance, a finite set of points in an open having a common principal neighbourhood
 00F4	mathlib	Algebra.FinitePresentation.trans	the stability of finite type and finite presentation of ring maps under composition
 00FG	lib	exists_localization_finitePresentation	the finite presentation of a finite type extension of domains after localization
+00FV	none	-	the Hilbert Nullstellensatz
 00GK	mathlib	RingHom.Finite.to_isIntegral	the integrality of finite ring maps
 00GL	mathlib	RingHom.Finite.comp	the finiteness of a composition of finite ring maps
+00H8	none	-	going down for integral extensions of normal domains
 00HD	mathlib	Module.Flat.iff_rTensor_injective'	the characterization of flat modules by injectivity of $I ⊗ M → M$
 00HN	lib	DCAG.StalkLocalization.bijective_iff_forall_bijective_localizedMap	the local nature of bijectivity for module maps
+00HS	none	-	going down for flat ring maps
 00IB	mathlib	ValuationRing.iff_isInteger_or_isInteger	the dichotomy $x ∈ A$ or $x^{-1} ∈ A$ for a valuation ring $A$
+00IP	none		Krull's intersection theorem
 00JZ	lib	DCAG.HilbertFunction.PolynomialQuotient.numerical_polynomial_of_difference	the criterion for numerical polynomials by first differences
 00KH	mathlib	isArtinianRing_iff_isNoetherianRing_krullDimLE_zero	the characterization of Artinian rings as Noetherian rings of dimension zero
 00KK	none	-	the characterization of one-dimensional Noetherian local rings
@@ -51,6 +61,7 @@
 00TA	mathlib	RingHom.Smooth.locally_isStandardSmooth	the local standard smoothness of smooth ring maps
 00TB	mathlib	Algebra.IsSmoothAt	the definition of smoothness at a prime
 00U1	mathlib	Algebra.Etale	the definition of étale ring maps
+00U3	none	-	the description of étale algebras over a field as products of finite separable extensions
 00UE	mathlib	Algebra.IsEtaleAt.exists_isStandardEtale	the local structure theorem for étale ring maps, which are locally standard étale
 00UJ	mathlib	Algebra.exists_etale_isIdempotentElem_forall_liesOver_eq	the étale local splitting of a finite type algebra at a quasi-finite prime
 00UO	mathlib	Algebra.FormallyUnramified.iff_comp_injective	the characterization of formally unramified ring maps by vanishing differentials
@@ -67,6 +78,7 @@
 011N	mathlib	CategoryTheory.SpectralSequence	the notion of a spectral sequence in an abelian category
 0125	mathlib	CategoryTheory.GradedObject	the category of graded objects
 0130	none	-	the description of the first pages of the spectral sequences of a double complex
+0152	none	-	the distinguished triangle of a short exact sequence of complexes
 0159	lib	CategoryTheory.Functor.isTriangulated_rightDerivedFunctorPlus	the exactness of the right derived functor $RF$ on $D^+$
 015B	lib	CategoryTheory.Functor.rightDerivedPlus_isDeltaFunctor_and_isUniversal	the theorem that higher right derived functors of a left exact functor form a universal δ-functor
 015C	none	-	the characterization of right acyclic objects by vanishing of higher right derived functors
@@ -91,7 +103,11 @@
 01IW	mathlib	AlgebraicGeometry.exists_basicOpen_le_affine_inter	the existence of common principal opens in the intersection of two affine opens
 01JJ	mathlib	AlgebraicGeometry.Scheme.LocalRepresentability.isRepresentable	the representability of a Zariski sheaf covered by representable open subfunctors
 01K1	mathlib	AlgebraicGeometry.Scheme.Hom.fiberHomeo	the homeomorphism of the scheme-theoretic fibre with the topological fibre
+01KM	none	-	the equalizer of two morphisms of schemes as a locally closed subscheme
+01KS	none	-	the fact that the graph of a morphism is an immersion, closed for a separated target
 01KT	none	-	the fact that a section of a morphism of schemes is an immersion
+01KV	none	-	the cancellation property of separated and quasi-separated morphisms
+01KZ	mathlib	AlgebraicGeometry.IsSeparated.valuativeCriterion	the uniqueness part of the valuative criterion for separated morphisms
 01MC	mathlib	AlgebraicGeometry.Proj.isSeparated	the separatedness of Proj
 01MO	lib	DCAG.AlgebraicGeometry.ProjInvertibleLocus.twistMultiplicationMap	the multiplication map $\mathcal{O}(n) ⊗ \mathcal{O}(m) → \mathcal{O}(n + m)$
 01MQ	lib	DCAG.AlgebraicGeometry.ProjShifted.moduleTwistMap	the canonical map $\widetilde{M} ⊗ \mathcal{O}(n) → \widetilde{M(n)}$
@@ -113,6 +129,7 @@
 01O1	none	-	the comparison of the pulled back twists on the relative Proj with the powers of $\mathcal{L}$
 01O3	none	-	the compatibility of the relative Proj with base change
 01O4	none	-	the invertibility of the twists on the relative Proj of an algebra generated in degree one
+01O5	none	-	the theory of quasi-coherent sheaves on a relative Proj
 01O6	none	-	the module on a test scheme attached to a graded module and an invertible sheaf
 01ON	mathlib	AlgebraicGeometry.isIntegral_iff_irreducibleSpace_and_isReduced	the characterization of integral schemes as reduced and irreducible ones
 01OV	mathlib	AlgebraicGeometry.IsNoetherian	the definition of a Noetherian scheme
@@ -124,13 +141,26 @@
 01RT	none	-	the definition of a rational function on a scheme
 01S6	mathlib	AlgebraicGeometry.IsAffineHom	the definition of an affine morphism
 01S8	none	-	the locality on the base of affine morphisms
+01SA	none	-	the equivalence of affine morphisms with quasi-coherent algebras
+01SG	none	-	the cancellation property of affine morphisms
 01T2	mathlib	AlgebraicGeometry.locallyOfFiniteType_iff	the characterization of morphisms locally of finite type on affine opens
 01TR	lib	AlgebraicGeometry.FinitePresentation.comp	the stability of morphisms of finite presentation under composition
+01TT	none	-	the fact that open immersions are locally of finite presentation
+01TW	none	-	the fact that finite presentation implies finite type
 01UA	mathlib	AlgebraicGeometry.UniversallyOpen.of_flat	the universal openness of flat morphisms locally of finite presentation
 01UM	lib	DCAG.Smooth.cotangentSheaf	the sheaf of relative differentials
+01V8	none	-	the smoothness of flat morphisms locally of finite presentation with smooth fibres
+01VE	none	-	the fact that smooth morphisms are locally of finite presentation
 01VR	none	-	the locality on the base of relative very ampleness
 01VT	none	-	the comparison of ampleness, relative ampleness and very ampleness of powers over an affine base
 01VU	none	-	the characterization of relative ampleness by very ampleness of powers
+01W2	none	-	the locality of properness on the target
+01W3	none	-	the stability of proper morphisms under composition
+01W4	none	-	the stability of proper morphisms under base change
+01W6	mathlib	AlgebraicGeometry.IsProper.of_comp	the cancellation property of proper morphisms
+01WI	none	-	the locality of finiteness on the target
+01WL	none		the stability of finite morphisms under base change
+01WN	none	-	the fact that a morphism is finite exactly when it is affine and proper
 01XG	none	-	Serre's criterion for affineness, for ideal sheaves of finite type
 01XL	none	-	the computation of $Rf_*$ by a relative Čech complex
 01XR	lib	DCAG.SheafOfModules.exists_mulPow_eq_zero_of_isAffineOpen_nonvanishingOpen	the vanishing of cohomology classes after multiplication by a power of $s$
@@ -140,6 +170,7 @@
 01Z5	mathlib	AlgebraicGeometry.Scheme.exists_isQuasiAffine_of_isLimit	the descent of quasi-affineness from a limit of schemes to a finite stage
 0201	lib	AlgebraicGeometry.isProjectiveMorphism_of_isImmersion_projectiveSpaceOver	the projectivity of the modification in Chow's lemma
 0202	none	-	Chow's lemma for separated finite type morphisms
+0208	none	-	the valuative criterion of properness with discrete valuation rings
 021M	lib	FppfCovering	the definition of an fppf covering
 022F	none	-	the notion of a standard fpqc covering of an affine scheme
 022H	mathlib	AlgebraicGeometry.isSheaf_type_propQCTopology_iff	the characterization of fpqc sheaves by Zariski coverings and affine flat coverings
@@ -156,6 +187,7 @@
 02KI	mathlib	AlgebraicGeometry.Scheme.Pullback.exists_preimage_pullback	the surjectivity of $|X \times_S X| \to |X| \times_{|S|} |X|$
 02L8	none	-	the fpqc locality on the base of quasi-compact immersions
 02N4	lib	RingedSpaceModuleAdjunction.preservesFiniteLimits_modulePullback_of_isFlat	the exactness of pullback along flat morphisms of ringed spaces
+02NG	none	-	the quasi-finiteness of a morphism at the points of a finite fibre
 02NN	none	-	the invariance of relative ampleness under passing to a positive tensor power
 02NP	none	-	the immersion into projective space given by a very ample module over an affine base
 02O4	lib	AlgebraicGeometry.ProperCoherenceWitness.higherDirectImageIsCoherent	the coherence of higher direct images under proper morphisms
@@ -197,11 +229,14 @@
 035V	none	-	the definition of geometric reducedness of a scheme over a field at a point
 036Y	none	-	the stack property of the inertia
 037Q	lib	separableClosure.eq_bot_iff_geometricallyIrreducible	the geometric irreducibility of a field over its separably closed subfield
+039N	none	-	the agreement of the two definitions of étale morphisms over a locally Noetherian base
 03AN	none	-	the characterization of sheaves by Čech cohomology in degree zero
+03BT	none	-	the theory of points of algebraic spaces
 03C5	none	-	the criterion for representability of the quotient sheaf of a groupoid scheme
 03CZ	lib	DCAG.Sheaves.RingedToposModules.extendRestrictScalarsAdjunction	the adjunction between extension and restriction of scalars for sheaves of modules
 03D4	lib	AlgebraicGeometry.RingedToposHom.pullbackAdjPushforwardModules	the adjunction between pullback and direct image of sheaves of modules
 03DG	none	-	the theory of intrinsic properties of modules on ringed sites
+03DH	none	-	the localization of a ringed site at an object
 03DM	lib	DCAG.SheafOfModules.isQuasicoherentOnSite_reindex_iff	the invariance of quasi-coherence under an equivalence of ringed topoi
 03DW	lib	AlgebraicGeometry.SmallEtale.rightDerivedRestrictModuleCompAssociatedModuleIso	the comparison of étale and Zariski cohomology of quasi-coherent sheaves
 03DX	lib	AlgebraicGeometry.SmallEtale.associatedModuleEquivalence'	the equivalence between quasi-coherent modules on a scheme and on its étale site
@@ -212,11 +247,13 @@
 03G6	lib	AlgebraicGeometry.Space.structureSheaf	the structure sheaf on the small étale site
 03GV	lib	AlgebraicGeometry.isPullback_normalizationMap_of_smooth	the compatibility of normalization with smooth base change
 03GW	mathlib	AlgebraicGeometry.Scheme.Hom.exists_isIso_morphismRestrict_toNormalization	Zariski's main theorem, the quasi-finite locus being open in the normalization
+03HA	none		the separatedness of quasi-affine morphisms
 03I2	none	-	the descent criterion for a sheaf over an algebraic space to be an algebraic space
 03I3	none	-	the change of base scheme for algebraic spaces
 03I7	none	-	the theory of reasonable and decent algebraic spaces
 03JS	none	-	the characterization of points of an algebraic space with finite fibres in étale charts
 03JT	lib	AlgebraicGeometry.Space.isReasonableSpace_of_boundedEtaleCover	the reasonableness of a space with an étale cover of universally bounded fibres
+03KO	none	-	the properties of the graph of a morphism of algebraic spaces
 03KR	none	-	the cancellation of separation properties in a composite
 03L2	none	-	the descent of decency along quasi-compact surjective étale morphisms
 03L3	none	-	the characterization of decent morphisms by base change to affine schemes
@@ -246,6 +283,7 @@
 046J	none	-	the descent of representability by algebraic spaces along a flat surjective cover
 046U	none	-	the cardinal function $\max\{\kappa^{\aleph_0}, \kappa^+\}$
 0470	lib	Module.Flat.isRegular_and_flat_quotient_ofList_smul_of_isRegular_maximalIdeal	the lifting of regular sequences from the closed fibre, with flat quotients
+0478	none	-	the fact that schemes locally of finite type over a field are Jacobson
 0487	none	-	the characterization of surjectivity by points over algebraically closed fields
 0489	none	-	the refinement of a flat equivalence relation by a locally quasi-finite one
 048E	none	-	the notion of a morphism invariant under a relation
@@ -266,9 +304,12 @@
 04H2	lib	CategoryTheory.GrothendieckTopology.Point.presheafFiberOverIso	the description of stalks on a localized site
 04HA	none	-	the definition of a morphism of locally ringed topoi
 04J7	none	-	the agreement of the localization squares of ringed topoi
+04JA	none	-	the theory of flat morphisms of schemes
 04L3	none	-	the finite generation of invertible functions modulo constants
+04LX	none	-	the étale localization of the small étale topos
 04M0	lib	AlgebraicGeometry.Space.SmallEtale.chartLocalizationEquivalence	the identification of the étale site of a chart with a slice site
 04M1	none	-	the identification of the ringed étale site of a chart with a ringed slice site
+04M4	none	-	the compatibility of étale localization with morphisms of algebraic spaces
 04M6	none	-	the faithfulness of the passage from algebraic spaces to ringed étale topoi
 04M9	none	-	the 2-fibre product square presenting a quotient stack
 04PU	none	-	the correspondence between pure ideals and closed subsets stable under generalization
@@ -277,6 +318,8 @@
 04RW	none	-	the étale localization that makes a groupoid quasi-split
 04RX	none	-	the strong splitting of a groupoid after separated étale localization
 04TL	none	-	the definition of split categories fibred in groupoids
+04VB	none	-	the calculus of fractions for localizations of categories
+04VJ	none	-	the criterion for two fractions to define the same morphism of a localization
 04VX	lib	equationalCriterion_bilateral	the equational criterion for vanishing in a tensor product
 04W6	lib	AlgebraicGeometry.Space.isEtaleEffective_of_isEtaleCovering	the effectivity of descent data of quasi-coherent modules for coverings of algebraic spaces
 04XB	none	-	the comparison of the properties of representable morphisms of algebraic stacks
@@ -311,6 +354,7 @@
 05AF	none	-	the local finiteness of the associated points of a coherent module
 05AZ	none	-	the fpqc descent of finite type for quasi-coherent modules
 05C2	lib	associatedPrimes.tensorProduct_of_flat	the description of the associated primes of a tensor product with a flat module
+05CK	none	-	the universal injectivity of faithfully flat ring maps
 05EV	none	-	the analogy between glueing along tubular and formal neighbourhoods
 05I4	none	-	the freeness and finite presentation of a flat module with a complete dévissage
 05IG	none	-	the description of weakly associated primes of a flat tensor product by fibres
@@ -328,6 +372,9 @@
 05QA	mathlib	CategoryTheory.Abelian.epi_of_epi_of_epi_of_mono	the four lemma
 05QB	mathlib	CategoryTheory.Abelian.isIso_of_epi_of_isIso_of_isIso_of_mono	the five lemma
 05QK	mathlib	CategoryTheory.IsTriangulated	the definition of a triangulated category
+05QS	none	-	the fact that a direct sum of triangles is distinguished exactly when both summands are
+05RG	none	-	the multiplicative system defined by a full triangulated subcategory
+05RJ	none	-	the universal property of the Verdier quotient
 05S8	lib	DCAG.DerivedFunctor.Shift.Situation	the setting of an exact functor and a compatible saturated multiplicative system
 05TC	none	-	the fact that right derived functors preserve lower cohomological bounds
 05TD	none	-	the identification $R^0F = F$ for left exact $F$, with vanishing in negative degrees
@@ -335,6 +382,7 @@
 05UL	none	-	the criterion for an algebraic stack by a smooth presentation from an algebraic space
 05VB	lib	DCAG.isFlatModuleStalk_of_isFlat_freeUniverse	the flatness of the stalks of a flat sheaf of modules
 05VY	lib	AlgebraicGeometry.Space.mem_flatLocus_modulePullback_iff_of_isFlatAt	the invariance of flatness over the base under flat pullback
+05W7	none	-	Zariski's main theorem for algebraic spaces
 05WK	none	-	the nonvanishing of a product of rational points in the Chow group of punctured curves
 05WN	none	-	the refinement of an fppf covering by finite locally free morphisms over an open covering
 0618	none	-	the derivation given by the difference of two morphisms of first order thickenings
@@ -345,10 +393,12 @@
 0645	lib	ProjectiveResolutionLemma.exists_strictlyLE_quasiIso	the replacement of a complex with bounded above cohomology by a bounded above complex
 064A	lib	bijective_postcomp_quotient_map	the uniqueness up to homotopy of lifts from a complex of projectives along a quasi-isomorphism
 064B	lib	DerivedCategory.homEquivOfIsKProjective	the computation of morphisms out of a complex of projectives by homotopy classes
+0650	none	-	the stability of pseudo-coherence under derived base change of rings
 0662	none	-	the spectral sequences of a derived tensor product
 066K	lib	DCAG.TorAmplitude.hasTorAmplitudeIn_restrictScalars_of_hasTorAmplitudeIn	the bound on Tor amplitude after restriction of scalars along a ring map
 066S	lib	DCAG.Perfect.isPerfect_of_retract	the perfectness of direct summands of perfect complexes
 066V	none	-	the preservation of perfect complexes under restriction along a perfect ring map
+068G	none		the pairing on the cohomology of a derived tensor product
 068N	none	-	the descent of regular ideals along faithfully flat ring maps
 068Q	none	-	the generic change of generators making a Koszul-regular sequence regular
 0694	none	-	the fpqc locality of Koszul-regular, $H_1$-regular and quasi-regular immersions
@@ -362,6 +412,7 @@
 06FB	none	-	the criterion for a property of morphisms to be smooth local on source and target
 06FC	none	-	the list of properties of morphisms smooth local on source and target
 06FM	none	-	the smooth-local characterization of properties of morphisms of stacks
+06LK	none	-	the equality of the dimensions of a local ring and its henselizations
 06LU	none	-	the étaleness of flat unramified morphisms locally of finite presentation
 06NA	none	-	the Kolmogorov property of quotients by relations with finite fibres
 06NW	lib	CategoryTheory.Functor.IsFibredOneMorphism.isContinuous_and_isCocontinuous_inheritedTopology	the continuity and cocontinuity of a 1-morphism for the inherited topologies
@@ -382,6 +433,7 @@
 070X	none	-	the description of $D_{QCoh}(S)$ as a quotient of the derived category of adequate modules
 072B	none	-	the vanishing of quasi-coherent cohomology above the fibre size of an affine étale cover
 0732	none	-	the Leray spectral sequence of a morphism of ringed topoi
+0735	none	-	the construction of the derived base change map
 0736	none	-	the base change map for a commutative square of ringed topoi and bounded below complexes
 075U	none	-	the notion of a smooth morphism of algebraic stacks
 077V	lib	AlgebraicGeometry.Space.isGrothendieckAbelian_quasicoherentSheaves_algebraicSpace	the theorem that quasi-coherent modules form a Grothendieck abelian category
@@ -395,6 +447,7 @@
 07BI	mathlib	IsLocalRing	the definition of local rings
 07KY	lib	DerivedCategory.exists_milnor_shortExact_of_distTriang	the Milnor short exact sequence for the cohomology of a derived limit
 07RB	mathlib	CategoryTheory.Adjunction.fullyFaithfulLOfIsIsoUnit	the criterion for full faithfulness of an adjoint by its unit or counit
+07RC	none	-	Nakayama's lemma
 07RM	none	-	the factorization of a quasi-projective morphism into an open immersion and a projective morphism
 07RT	none	-	the pushout of a thickening along an affine morphism
 07RY	lib	AlgebraicGeometry.Space.exists_closedChain_isFiniteLocallyFreeOfRank	the stratification of the base by the degree of the fibres
@@ -449,10 +502,12 @@
 08AT	lib	AlgebraicGeometry.Space.moduleFinite_cohomology_of_isProper_of_algebra_of_isAffine	the finiteness of cohomology over a finitely generated algebra for a proper morphism
 08AV	none	-	the situation of a coherent module on a proper space over a Noetherian ring
 08AW	lib	AlgebraicGeometry.Space.isReesFinite_cohomologyIdealPowerSystem_of_isAffine	the finiteness over the Rees algebra of the cohomology of the modules $I^nF$
+08AX	none	-	the uniform bounds for the cohomology of $I^n\mathcal{F}$ in the theorem on formal functions
 08AZ	lib	AlgebraicGeometry.Space.C1573.formalFunctionsEquivOfIsAffine	the theorem on formal functions for proper algebraic spaces
 08B0	none	-	the description of cohomology over a complete ring as the limit of the cohomologies of $F/I^nF$
 08B1	lib	AlgebraicGeometry.Space.completionIsoLimitOfQuotients_geometricStalk	the theorem on formal functions at a geometric point
 08BT	lib	DCAG.Cohomology.DerivedOpenImmersion.jShriekDerivedPullbackAdjunction	the adjunction between extension by zero and restriction to an open on derived categories
+08BV	none	-	the Mayer–Vietoris triangle for the union of two opens
 08C6	lib	AlgebraicGeometry.RingedSpace.exists_local_lift_over_of_isDirectSummandOfFiniteFree	the local lifting of maps from direct summands of finite free modules
 08CZ	none	-	the open union of finitely many basic opens of an affine scheme and its Koszul complexes
 08DD	lib	Koszul.DerivedSystem.bijective_cohomologyComparison	the computation of cohomology on an open by a colimit over Koszul complexes
@@ -466,6 +521,8 @@
 08F1	lib	AlgebraicGeometry.Space.quasicoherentDerivedComparison	the comparison functor from $D(QCoh)$ to $D_{QCoh}$
 08F6	lib	AlgebraicGeometry.Space.isDerivedLimit_truncGETower_modules	the description of a complex with quasi-coherent cohomology as derived limit of its truncations
 08F7	lib	AlgebraicGeometry.Space.isLE_rightDerived_obj_of_isLE	the cohomological bound for derived functors on complexes with quasi-coherent cohomology
+08FH	none	-	the properties of K-injective complexes of modules
+08FJ	none	-	the adjunction between extension by zero and restriction on derived categories
 08FP	lib	AlgebraicGeometry.RingedSite.exists_coveringSieve_homotopy_zero_of_isZero_homology_general	the local triviality of maps from a strictly perfect complex to an acyclic one
 08FQ	lib	AlgebraicGeometry.RingedSite.exists_coveringSieve_lift_homotopy_general	the local lifting of maps from a strictly perfect complex along a quasi-isomorphism
 08FU	lib	AlgebraicGeometry.RingedSite.isPseudoCoherentFrom_of_locally_general	the local nature of pseudo-coherence on a site
@@ -474,6 +531,8 @@
 08G8	lib	DCAG.SheafOfModules.DerivedTensorProduct.isPerfect_of_isPseudoCoherent_of_locallyHasFiniteTorDimension_general	the perfectness of pseudo-coherent complexes of locally finite Tor dimension
 08G9	lib	AlgebraicGeometry.RingedSite.isPerfect_obj₃_of_distinguished_general	the two-out-of-three property of perfect objects in a distinguished triangle
 08GA	none	-	the perfectness of a direct summand of a perfect object
+08GH	none	-	the agreement of derived direct images of schemes and of algebraic spaces
+08GY	none	-	the exactness of the direct image along an affine morphism of algebraic spaces
 08H3	lib	SheafOfModules.isStrictlyPerfect_map	the preservation of strictly perfect complexes by pullback
 08H4	none	-	the preservation of pseudo-coherence by the derived pullback along a morphism of ringed sites
 08H5	lib	DCAG.SheafOfModules.DerivedTensorProduct.hasTorAmplitude_derivedPullbackOfToposHom	the preservation of Tor amplitude by the derived pullback
@@ -486,7 +545,10 @@
 08I9	lib	DCAG.AlgebraicGeometry.AffinePullbackPushforwardTensor.isIso_projectionFormulaMap_singleUnit	the projection formula for an affine morphism
 08II	lib	AlgebraicGeometry.Space.isZero_of_isZero_derivedModulePushforward_of_isAffineHom	the conservativity of the derived direct image along an affine morphism
 08IT	none	-	the compatibility of the functor of flat quotients with base change
+08J5	none	-	the distinguished triangle of the truncations of a complex
+08J7	none	-	the construction of the internal Hom in the derived category
 08JF	lib	CategoryTheory.PullbackInternalHom.pullbackHomMap	the pullback map of internal Homs
+08JP	none	-	the comparison of the derived sheaf Hom of quasi-coherent complexes on affine opens
 08JX	none	-	the representability of the functor of sections of a pseudo-coherent complex
 08JZ	lib	Algebra.Generators.exists_cotangentComplex_comp_localizationAway_eq_prodMap	the compatibility of the naive cotangent complex with localization at an element
 08K2	lib	AlgebraicGeometry.Space.MorphismDescentSituation.exists_isProperOver_supportOfSheaf_moduleAt_of_siteContainsBaseChangeLimits	the descent of properness of the support to a stage of a limit
@@ -497,6 +559,7 @@
 08YR	mathlib	ModuleCat.finite_ext	the finiteness of Ext modules of finite modules over a Noetherian ring
 0901	none	-	the compactness and Hausdorff property of the constructible topology
 0905	none	-	the characterization of profinite spaces among spectral spaces
+092F	none	-	the characterization of absolutely flat rings
 0932	lib	DCAG.SheafOfModules.CoextendScalars.restrictScalars_coextendScalars_adjunction	the adjunction between restriction and coextension of scalars
 093T	none	-	the description of internal Homs out of a constant sheaf
 093Y	lib	DCAG.Cohomology.LerayUnbounded.isKInjective_pushforwardTopos_of_flat	the K-injectivity of the direct image of a K-injective complex along a flat morphism
@@ -505,6 +568,7 @@
 099E	none	-	the existence of a global extended alternating Čech complex for a finite type ideal sheaf
 09IQ	none	-	the extension of a perfect complex from a quasi-compact open, up to a direct summand
 09IW	lib	AlgebraicGeometry.Space.exists_isPerfect_restrict_iso_biprod_isFiniteSumOfPositiveShifts	the extension of a perfect object from an open after adding shifted copies
+09J9	none	-	the pseudo-coherence of derived tensor products
 09JI	lib	DifferentialGradedModule	the notion of a differential graded module over a differential graded algebra
 09K2	none	-	the admissibility of injective homomorphisms out of graded injective differential graded modules
 09LK	none	-	the derived functor $R\mathrm{Hom}(K, -)$ into modules over the endomorphism differential graded algebra
@@ -550,18 +614,23 @@
 0A9T	lib	CategoryTheory.MonoidalProjectionFormula.isIso_comparison_of_exactPairing	the compatibility of the twisted inverse image with tensoring by a perfect complex
 0A9W	none	-	the identification of the relative dualizing complex of projective space with $\mathcal O(-n-1)[n]$
 0AA2	none	-	the description of $i^!$ for a closed immersion as $R\mathcal{H}om(\mathcal O_X, -)$
+0AA5	none		duality for the given fibre square
 0ABT	lib	AlgebraicGeometry.Space.isDecentSpace_of_relativelyRepresentable	the decency of a space representable over a decent space
 0AD0	none	-	the finiteness of a morphism over a neighbourhood of a point of codimension 0
+0AD3	none	-	the theory of integral algebraic spaces
 0ADD	none	-	the theorem that separated algebraic spaces are schemes in codimension one
 0AFW	none	-	the theory of Picard groups of rings
+0AHB	none	-	the representation of a closed point of a decent algebraic space by a closed immersion
 0AHI	none	-	the domination of a modification by a sequence of blowups in points
 0APF	none	-	the equivalence between descent data and cartesian groupoid schemes over the pair groupoid
 0ARA	none	-	the algebraization of formal modifications over an affine base
+0ASV	none	-	the structure theorem for finite modules over a principal ideal domain
 0ASY	none	-	the generic flatness stratification for a module of finite presentation
 0ATY	none	-	the pseudofunctoriality of the upper shriek functors
 0AU2	none	-	the duality formula $f^!M \cong D_X(Lf^*D_Y(M))$
 0AU3	lib	DCAG.Duality.UpperShriek.nagata	the duality theory of upper shriek functors
 0AU4	none	-	the setting of a Noetherian base scheme with a dualizing complex
+0AU5	none	-	the glueing of dualizing complexes
 0AUE	none	-	the duality formalism for schemes of finite type over a base with dualizing complex
 0AWH	none	-	the notion of a dualizing module on a scheme
 0AWN	lib	DCAG.Duality.vanishing_and_support_of_hasTopCharts	the vanishing range and support bounds for the cohomology of the relative dualizing complex
@@ -592,11 +661,13 @@
 0B5F	none	-	the global generation of modules receiving $ω_X$ with punctual cokernel
 0B5H	none	-	the global generation of $ω_X ⊗ \mathcal{L}$ for $\mathcal{L}$ very ample of degree at least 2
 0B5V	none	-	the invariance of ampleness under pullback along a finite surjective morphism
+0B6C	none	-	the relative cup product
 0B6I	none	-	the global form of duality, $R\mathrm{Hom}_X(L, a(K)) \cong R\mathrm{Hom}_Y(Rf_*L, K)$
 0B6P	lib	DCAG.CategoryTheory.BaseChange.comparisonMap_baseChange	the compatibility of the pullback comparison map with base change
 0B6R	lib	CategoryTheory.Adjunction.comparisonMap_comp	the compatibility of the pullback comparison maps with composition
 0B76	none	-	the definition of bivariant classes
 0B7K	none	-	the detection of quasi-affineness on a closed subscheme with the same space
+0B7W	none	-	the lifting of specializations along flat morphisms of algebraic spaces
 0B8C	none	-	the invertibility of quasi-compact flat surjective monomorphisms
 0B8Z	none	-	the existence of invertible modules with prescribed low cohomology
 0B91	none	-	the base change of the derived direct image along a proper flat morphism
@@ -619,6 +690,7 @@
 0BFI	none	-	the comparison of numerical intersection numbers with degrees of Chern classes
 0BGS	none	-	the characterization of reducedness by local rings
 0BH3	none	-	the normality of the ring of global functions of a normal integral space
+0BIL	mathlib	traceForm_nondegenerate	the nondegeneracy of the trace form of a finite separable extension
 0BJ8	none	-	the asymptotic Riemann–Roch theorem
 0BQS	lib	DCAG.AlgebraicGeometry.ProjKoszulComplex.acyclic_koszulComplex	the exactness of the Koszul complex of twisted sheaves on a projective space
 0BRT	none	-	the identification of the dualizing complex of a smooth proper morphism with $\wedge^d\Omega[d]$
@@ -681,6 +753,7 @@
 0CW6	none	-	the injectivity of $F\to g_*g^*F$ when the relative assassin lies in the image of $g$
 0CWS	none	-	the criterion for flatness in dimensions at least $n$
 0CWU	none	-	the situation of a finite type module and its base changes
+0CZ1	none	-	the short exact sequence of the scheme theoretic union of two closed subspaces
 0CZ9	none	-	the functorial description of the closed subspaces defined by Fitting ideals
 0CZK	none	-	the stability of properness of supports under extensions, images and quotients
 0D0S	lib	DCAG.AlgebraicSpace.isCoherentOnSite_homology_smallEtaleDerivedSheafHom	the coherence of the cohomology of the derived sheaf Hom
@@ -692,6 +765,7 @@
 0D62	none	-	the convergence of an object to the derived limit of its truncations under local vanishing
 0D67	lib	DCAG.Cohomology.GlueingComplexes.OpenSystem	the notion of a system of locally given derived objects
 0D6E	none	-	the composition of derived direct images along morphisms of ringed topoi
+0D6G	none		the localization of higher direct images on the étale site
 0D6H	lib	DCAG.Cohomology.LerayUnbounded.derivedSectionsOverObjectPushforwardIso	the computation of derived sections through the derived direct image
 0D6P	none	-	the recovery of a complex as the derived limit of its truncations under uniform vanishing
 0D6U	lib	DCAG.Cohomology.OlssonLaszlo.isIso_homology_derivedPushforward_truncGETower_succ	the stabilization of cohomology along the direct images of the truncations
@@ -751,6 +825,8 @@
 0EI4	none	-	the canonical improvement of depth of a coherent module along specialization-closed subsets
 0EKB	none	-	the graded Nakayama lemma
 0EL1	none	-	the algebraization of cohomology of coherent sheaves on a punctured formal completion
+0EMV	none		the residue field of a point of an algebraic space
+0EMX	none	-	the comparison of residue fields along a morphism of decent algebraic spaces
 0ESN	none	-	the flattening of a finitely presented module by blowing up a Fitting ideal
 0ESQ	none	-	the blowup making the cohomology sheaves of a perfect complex perfect of tor dimension one
 0ESS	none	-	the compatibility of blowups with perfect modules of tor dimension at most one
@@ -780,8 +856,10 @@
 0FND	none	-	the adjunction between the partially defined derived functors of adjoint functors
 0FNG	none	-	the sign rules for complexes
 0FPC	lib	DCAG.SheafOfModules.exactPairingDerivedDual	the duality of a perfect object with its derived dual
+0FPK	none	-	the compatibility of the relative cup product with tensor products of complexes
 0FPL	none	-	the associativity of the relative cup product
 0FPM	none	-	the commutativity of the relative cup product
+0FPN	none	-	the compatibility of the relative cup product with composition
 0FQD	none	-	the duality of differential graded modules into $\mathbf Q/\mathbf Z$
 0FVZ	none	-	the duality theorem for equidimensional Cohen–Macaulay proper schemes over a field
 0FX2	mathlib	CategoryTheory.ObjectProperty.retractClosure_extensionProduct_retractClosure_retractClosure	the compatibility of extension products with closure under direct summands
@@ -811,6 +889,7 @@
 0GEK	none	-	the Koszul criterion for maps into the lower truncation of a complex
 0GEL	none	-	the invariance under truncation of the vanishing of maps from shifts of a perfect complex
 0GEU	lib	AlgebraicGeometry.Space.not_isIso_smallEtalePushforwardTrace_affineLineMap	the failure of the duality isomorphism for the affine line without the coherator
+0GFI	none	-	the characterization of bounded below complexes by maps from a perfect generator
 0GLX	none	-	the spreading out of generators of $S^{-1}(M/IM)$ to a principal localization
 0GM0	lib	AlgebraicGeometry.RingedSpace.isPerfect_derivedTensorProduct	the perfectness of the derived tensor product of two perfect complexes
 0GMS	lib	CategoryTheory.Sheaf.exists_set_isLocallySurjective_and_isQuasiCompact_prod_self	the criterion for enough quasi-compact objects on a site
@@ -829,6 +908,7 @@
 0GT4	none	-	the set-up of an ideal sheaf locally generated by one nonzerodivisor
 0GT5	none	-	the characterization of modules without torsion along an ideal sheaf
 0GUQ	none	-	the characterization of quasi-affine morphisms by ampleness of the structure sheaf
+0GWN	none	-	the tensor product of complexes
 0GZ0	none	-	the Brown representability for complexes of cartesian modules
 0GZ4	none	-	the comparison of the Koszul complexes on powers with divided power resolutions of the quotients
 0GZV	none	-	the characterization of quasi-coherent modules on the big affine sites by base change
@@ -838,3 +918,18 @@
 0H6Y	lib	PresheafOfModules.isIso_sheafification_map_of_isIso_evaluation	the criterion for a map of presheaves to become an isomorphism after sheafification
 0H75	none	-	the invariance of Tor amplitude under a nilpotent thickening
 0H9A	lib	DCAG.Cohomology.RelativeCupProductOnRingedTopoi.adjunctionCupProduct_baseChange_square	the compatibility of the relative cup product with base change
+13.35.5	tag	0FX5	-
+20.46.1	none	-	the definition of a strictly perfect complex
+21.35.0.1	none	-	the bijection between maps out of a tensor product and maps into an internal Hom
+22.33.2	tag	0BYX	-
+27.12.0.1	none	-	the open locus of Proj covered by the elements of degree one
+35.10.1	tag	0GNA	-
+35.23.13	none	-	the locality of the property on the base in the flat topology
+48.16.1	none	-	the category of separated schemes of finite type over a fixed Noetherian base
+48.17.5	tag	0BV2	-
+48.5.0.1	none	-	the base change map of the twisted inverse image
+48.8.0.1	none	-	the comparison map $Lf^{*}K \otimes^{L} a(\mathcal{O}_Y) \to a(K)$
+74.10.1	none	-	the definition of a property that is local on the base
+75.4.0.1	tag	08H7	-
+81.14.1	none	-	the original statement
+86.7.0.1	none	-	the comparison map $Lf^{*}K \otimes^{L} a(\mathcal{O}_Y) \to a(K)$ for algebraic spaces

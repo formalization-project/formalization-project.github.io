@@ -3,14 +3,14 @@ import html
 import re
 from math import hypot
 
-_CELL_W, _CELL_H = 130, 84
+_CELL_W, _CELL_H = 130, 84        # the least size of a cell
 _STEP = {"r": (0, 1), "l": (0, -1), "d": (1, 0), "u": (-1, 0)}
 
 
 def _arrows(source):
     """The arrow commands, each as the options in its bracket."""
     out, i = [], 0
-    while (i := source.find("\\arrow[", i)) >= 0 or (i := source.find("\\ar[", i)) >= 0:
+    while (i := source.find("\\arrow[", i)) >= 0:
         j = source.find("[", i) + 1
         depth, k = 0, j
         while k < len(source) and (depth or source[k] != "]"):
@@ -41,6 +41,7 @@ def _strip(cell):
 
 def diagram(source):
     body = re.search(r"\\begin\{tikzcd\}(?:\[[^\]]*\])?(.*?)\\end\{tikzcd\}", source, re.S)[1]
+    body = body.replace("\\ar[", "\\arrow[")
     arrows, spans, cells = [], _arrows(body), {}
     text, last = "", 0
     for a, b, options in spans:
@@ -58,8 +59,12 @@ def diagram(source):
                 cells[r, c] = cell
     height, width = max(r for r, _ in cells) + 1, max(c for _, c in cells) + 1
 
+    def size(p):
+        return len(re.sub(r"\\(?:operatorname|mathcal|mathrm|mathbf)\b|\\(?=\w)|[{}^_\s]", "", re.sub(r"\\[a-z]+(?=[\s_^{])", "x", cells.get(p, ""))))
+    cell_w = max(_CELL_W, 60 + 9 * max(map(size, cells)))
+
     def at(r, c):
-        return (c + .5) * _CELL_W, (r + .5) * _CELL_H
+        return (c + .5) * cell_w, (r + .5) * _CELL_H
 
     lines, labels = [], []
     for n, options in enumerate(arrows):
@@ -97,7 +102,7 @@ def diagram(source):
                           f"{html.escape(label)}</span>")
     nodes = "".join(f'<span class="m" style="left:{at(r, c)[0]:.0f}px;top:{at(r, c)[1]:.0f}px">'
                     f"{html.escape(cell)}</span>" for (r, c), cell in sorted(cells.items()))
-    w, h = width * _CELL_W, height * _CELL_H
+    w, h = width * cell_w, height * _CELL_H
     return (f'<div class="cd"><div style="width:{w}px;height:{h}px"><svg viewBox="0 0 {w} {h}" aria-hidden="true">'
             '<defs><marker id="a" viewBox="0 0 8 8" refX="7" refY="4" markerWidth="8" markerHeight="8" '
             'orient="auto"><path d="M1 1L7 4L1 7"/></marker></defs>'
