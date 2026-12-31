@@ -5,7 +5,7 @@
 2. every file of the library has a page with its public declarations;
 3. every source that a declaration is tagged with has a page;
 4. the pages of the results and of the sections name no Lean code and do not speak of the formalization;
-5. no page links to a result of a later chapter, and no file imports one.
+5. no page links to a result of a later chapter.
 """
 import html
 import re
@@ -29,18 +29,17 @@ def page(path):
 
 
 def source(path):
-    """The sources a file tags, its imports, and the last components of the names of its plainly public declarations.
+    """The sources a file tags, and the last components of the names of its plainly public declarations.
 
     This reads the file by other means than `sitegen/lean.py`, so that an error there shows.
     """
     text = re.sub(r"/-.*?-/|--[^\n]*", "", path.read_text(encoding="utf-8"), flags=re.S)
-    imports = re.findall(r"^(?:public )?(?:meta )?import (?:all )?([\w.]+)", text, re.M)
     tags = set(re.findall(r"\bpaper (\w+) \"", text))
     start = re.search(r"^(?:@\[expose\]\s*)?public (?:noncomputable )?section", text, re.M)
     if not start:
-        return tags, set(), imports
+        return tags, set()
     return tags, {n.rstrip(".").rsplit(".", 1)[-1] for n in re.findall(
-        r"^(?:theorem|lemma|def|abbrev|structure|class|noncomputable def|noncomputable abbrev) (?!of )([^\s:({\[]+)", text[start.end():], re.M)}, imports
+        r"^(?:theorem|lemma|def|abbrev|structure|class|noncomputable def|noncomputable abbrev) (?!of )([^\s:({\[]+)", text[start.end():], re.M)}
 
 
 def main():
@@ -68,10 +67,8 @@ def main():
             if not good:
                 problems.append(f"{url}: no target for {link}")
     count = 0
-    for path, (tags, wanted, imports) in zip(files, names):
+    for path, (tags, wanted) in zip(files, names):
         url = "/" + str(path.relative_to(library))[:-5] + "/"
-        problems += [f"{url}: imports the later {name}" for name in imports
-                     if chapter.get("/" + name.replace(".", "/") + "/", 0) > chapter.get(url, 0)]
         shown = {html.unescape(i).rsplit(".", 1)[-1] for i in ids.get(url, ())}
         count += len(wanted)
         if url not in ids:

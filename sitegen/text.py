@@ -632,3 +632,25 @@ def _math(s):
     s = re.sub(r"\\eqref\{[^}]*?(\d+)\}", r"(\1)", s)
     s = s.replace("\\colonequals", "\\coloneqq").replace("\\mathit ", "\\mathit ")
     return s
+
+
+GONE = "\0"          # stands where a citation is taken out
+_LIST = rf"{GONE}(?:\s*\(\w+\))?(?:(?:,| and|, and|;) {GONE}(?:\s*\(\w+\))?)*"
+_NEEDS = ("by of in that with from to than under on for as apply applying applies use uses using and or see is are then invoking "
+          "combining recall via hence thus since proves both like").split()
+
+
+def without_gone(page):
+    """A page without the citations that were taken out: the words "another result" stay only where the sentence needs them."""
+    if GONE not in page:
+        return page
+    page = re.sub(rf"\s*\((?:see |cf\. |compare |by |see also )?{_LIST}\)", "", page)
+    page = re.sub(rf"(?:(?<=[.>])|(?<=\. ))\s*(?:See|See also|Compare|Cf\.|This is) {_LIST}\.", "", page)
+    page = re.sub(rf"[,;] (?:see |cf\. |see also ){_LIST}(?=[.;)<])", "", page)
+    page = re.sub(rf"(?<=\w\)) {_LIST}(?=[.;])|, {_LIST}(?=[.;)])", "", page)
+
+    def bare(m):
+        return m[0] if m[1].lower() in _NEEDS else m[1]
+    page = re.sub(rf"\b(\w+) {_LIST}(?=[.;)<]| for | ?<span)", bare, page)
+    page = re.sub(rf"(^|\. |<p>){GONE}", r"\1Another result", page)
+    return page.replace(GONE, "another result")

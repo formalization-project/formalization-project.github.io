@@ -1,6 +1,4 @@
 """Tests of the reader and of the renderer: `python3 -m unittest`."""
-import itertools
-import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -10,8 +8,7 @@ from sitegen.formula import formula
 from sitegen.lean import parse
 from sitegen.library import Library
 from sitegen.pages import Site
-from sitegen.places import places
-from sitegen.text import Renderer, key, opening, statement, title, typeset, without_credits
+from sitegen.text import GONE, Renderer, key, opening, statement, title, typeset, without_credits, without_gone
 from sitegen.typed import tikzcd
 
 SOURCE = '''module
@@ -169,36 +166,18 @@ class Rendering(unittest.TestCase):
         self.assertEqual(out.count("marker-end"), 1)
 
 
-class Places(unittest.TestCase):
-    """No file stands before one that it needs, and little moves."""
+class Gone(unittest.TestCase):
+    """A citation that is taken out leaves a sentence that reads well."""
 
-    def test_nothing_moves_without_need(self):
-        self.assertEqual(places([1, 2, 3], [1, 1, 1], [[], [0], [1]], 3), [1, 2, 3])
-
-    def test_the_lighter_file_moves(self):
-        self.assertEqual(places([1, 2], [1, 5], [[1], []], 2), [2, 2])
-        self.assertEqual(places([1, 2], [5, 1], [[1], []], 2), [1, 1])
-
-    def test_files_that_cite_each_other_stand_together(self):
-        self.assertEqual(places([1, 3], [2, 1], [[1], [0]], 3), [1, 1])
-
-    def test_a_citation_moves_little_or_nothing(self):
-        self.assertEqual(places([1, 2], [1, 5], [[], []], 2, [(0, 1)]), [2, 2])
-        self.assertEqual(places([1, 2], [1, 5], [[], []], 2, [(0, 1)], limit=0), [1, 2])
-
-    def test_least_of_all_choices(self):
-        chance = random.Random(1)
-        for _ in range(200):
-            n = chance.randint(2, 6)
-            homes, weights = ([chance.randint(1, 3) for _ in range(n)] for _ in range(2))
-            needs = [[j for j in range(n) if j != i and chance.random() < 0.3] for i in range(n)]
-            def cost(x):
-                return sum(w * abs(a - b) for w, a, b in zip(weights, homes, x))
-            def good(x):
-                return all(x[i] >= x[j] for i in range(n) for j in needs[i])
-            found = places(homes, weights, needs, 3)
-            self.assertTrue(good(found))
-            self.assertEqual(cost(found), min(cost(x) for x in itertools.product((1, 2, 3), repeat=n) if good(x)))
+    def test_words_only_where_needed(self):
+        for before, after in ((f"It is dense ({GONE}, {GONE}).", "It is dense."),
+                              (f"Then Y is excellent {GONE}.", "Then Y is excellent."),
+                              (f"Let k be a field. See {GONE}.", "Let k be a field."),
+                              (f"It is flat, {GONE}.", "It is flat."),
+                              (f"Hence, by {GONE}, it is open.", "Hence, by another result, it is open."),
+                              (f"This follows from {GONE}.", "This follows from another result."),
+                              (f"It is so. {GONE} gives the rest.", "It is so. Another result gives the rest.")):
+            self.assertEqual(without_gone(before), after)
 
 
 class Renaming(unittest.TestCase):
@@ -256,10 +235,10 @@ class Contents(unittest.TestCase):
         self.assertEqual(chapters, {"First": ["A/Base/X"], "Second": ["A/New/Y"]})
         self.assertEqual(len(changes), 1)
 
-    def test_new_folder_stands_where_it_builds_on(self):
+    def test_new_folder_is_a_chapter_of_its_own(self):
         chapters, changes = self.library({"A/Base/X": ([], ["base"]), "A/Old/Y": ([], ["one"]),
                                           "A/Fresh/Z": (["A.Base.X"], ["three"])})
-        self.assertEqual(chapters, {"First": ["A/Base/X", "A/Fresh/Z"], "Second": ["A/Old/Y"]})
+        self.assertEqual(chapters, {"First": ["A/Base/X"], "Second": ["A/Old/Y"], "Fresh": ["A/Fresh/Z"]})
         self.assertEqual(len(changes), 1)
 
     def test_removed_folder(self):

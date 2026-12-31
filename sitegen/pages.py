@@ -642,20 +642,6 @@ class Site:
         at.update({f"/result/{d.name}/": (d.file, d) for f in self.files for d in f.decls if d.main and self.names[d.name] is d})
         return at
 
-    def references(self):
-        """The pairs of files of which a page of the first links to the second, and those that stand later and are no result of
-        a manuscript."""
-        at, found, later = self._targets(), set(), set()
-        for url, (f, _) in at.items():
-            page = (self.out / url.strip("/") / "index.html").read_text(encoding="utf-8")
-            for m in self._TO.finditer(re.sub(r"<(nav|header|aside)\b.*?</\1>", "", page, flags=re.S)):
-                g, d = at.get(unquote(html.unescape(m[1])), (f, None))
-                if g is not f:
-                    found.add((f.path, g.path))
-                    if g.chapter.number > f.chapter.number and not (d and d.papers):
-                        later.add((f.path, g.path))
-        return found, later
-
     def settle(self):
         """Takes out the links that still lead to a later chapter: a result of a manuscript is cited there, any other in words."""
         at, count = self._targets(), 0
@@ -668,13 +654,13 @@ class Site:
                 if not g or g.chapter.number <= chapter.number:
                     return m[0]
                 if not d or not d.papers:
-                    return "another result" if re.fullmatch(r"[A-Z][\w-]* [\d.]+", m[3]) else m[3]
+                    return text.GONE if re.fullmatch(r"[A-Z][\w-]* [\d.]+", m[3]) else m[3]
                 printed = self.library.numbers.get((d.papers[0].key, d.papers[0].label), ("", ""))[1]
                 own = f"{self.kind(d)} {d.number}" == m[3]
                 words = f"[{d.papers[0].key}{', ' + printed if printed else ''}]" if own else m[3]
                 return f'<a href="{self.cite(d.papers[0].key)}">{words}</a>'
             parts = re.split(r"(<(?:nav|header|aside)\b.*?</(?:nav|header|aside)>)", old, flags=re.S)
-            new = "".join(x if k % 2 else self._TO.sub(cite, x) for k, x in enumerate(parts))
+            new = "".join(x if k % 2 else text.without_gone(self._TO.sub(cite, x)) for k, x in enumerate(parts))
             if new != old:
                 count += 1
                 path.write_text(new, encoding="utf-8")

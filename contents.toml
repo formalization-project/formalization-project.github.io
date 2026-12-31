@@ -5,8 +5,7 @@
 # from        its subjects: folders of `library/`, or single sections of one as "folder#section".  The sections are those
 #             of `sections.toml`.  A folder without "#" stands for all of its sections that no chapter names.
 #
-# No chapter uses a later one: a file whose imports stand later than its subject is moved, as little as possible.
-# What the library has and this file does not name is placed by the imports of its files, and the workflow reports it.
+# What the library has and this file does not name stands beside its neighbours in the library, and the workflow reports it.
 
 [[chapter]]
 part = "Preliminaries"
@@ -83,6 +82,24 @@ from = [
 
 [[chapter]]
 part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Derived functors on sheaves of modules"
+from = [
+  "Preliminaries/CohomologyOfSheaves#The derived category of modules",
+  "Preliminaries/CohomologyOfSheaves#K-flat complexes and derived pullback",
+  "Preliminaries/CohomologyOfSheaves#Derived pushforward",
+  "Preliminaries/CohomologyOfSheaves#Derived internal Hom",
+  "Preliminaries/CohomologyOfSheaves#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOfSheaves#Invertible objects",
+  "Preliminaries/CohomologyOnSites#Derived tensor products",
+  "Preliminaries/CohomologyOnSites#Derived pullback and pushforward",
+  "Preliminaries/CohomologyOnSites#Derived internal Hom",
+  "Preliminaries/CohomologyOnSites#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOnSites#Unbounded complexes and derived limits",
+]
+
+[[chapter]]
+part = "Preliminaries"
 area = "Algebra"
 title = "Commutative algebra"
 from = [
@@ -123,24 +140,6 @@ area = "Algebra"
 title = "Differential graded algebra"
 from = [
   "Preliminaries/DifferentialGradedAlgebra",
-]
-
-[[chapter]]
-part = "Preliminaries"
-area = "Algebra"
-title = "Derived functors on sheaves of modules"
-from = [
-  "Preliminaries/CohomologyOfSheaves#The derived category of modules",
-  "Preliminaries/CohomologyOfSheaves#K-flat complexes and derived pullback",
-  "Preliminaries/CohomologyOfSheaves#Derived pushforward",
-  "Preliminaries/CohomologyOfSheaves#Derived internal Hom",
-  "Preliminaries/CohomologyOfSheaves#Perfect and pseudo-coherent complexes",
-  "Preliminaries/CohomologyOfSheaves#Invertible objects",
-  "Preliminaries/CohomologyOnSites#Derived tensor products",
-  "Preliminaries/CohomologyOnSites#Derived pullback and pushforward",
-  "Preliminaries/CohomologyOnSites#Derived internal Hom",
-  "Preliminaries/CohomologyOnSites#Perfect and pseudo-coherent complexes",
-  "Preliminaries/CohomologyOnSites#Unbounded complexes and derived limits",
 ]
 
 [[chapter]]

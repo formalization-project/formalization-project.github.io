@@ -56,7 +56,7 @@ jobs:
         if: steps.library.outputs.build
         run: |
           echo "${{ steps.library.outputs.sha }}" > SOURCE
-          git add SOURCE folders.tsv addresses.tsv references.tsv
+          git add SOURCE folders.tsv addresses.tsv
           git diff --cached --quiet && exit 0
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"

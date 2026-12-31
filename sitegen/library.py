@@ -11,7 +11,6 @@ from multiprocessing import Pool
 from pathlib import Path
 
 from . import lean, text
-from .places import places
 
 PARTS = "### "
 OTHER = "Further results"
@@ -126,10 +125,8 @@ def _places(tex):
 
 
 class Library:
-    def __init__(self, source, table, contents, known=None, references=()):
-        """`known` is a file with some results of each folder, by which a renamed folder is recognized; `references` are pairs of
-        files of which the first cites the second, besides the imports."""
-        self.references = references
+    def __init__(self, source, table, contents, known=None):
+        """`known` is a file with some results of each folder, by which a renamed folder is recognized."""
         self.source = Path(source)
         root = self.source / "library"
         paths = sorted(str(p.relative_to(root))[:-5] for p in root.rglob("*.lean"))
@@ -314,7 +311,7 @@ class Library:
 
     def _contents(self, found, table, contents):
         """The parts with their chapters, as `contents.toml` lists them.  What it does not name goes, by machine, to the
-        chapter of the rest of its folder, else to the last one that its files build on."""
+        chapter of the rest of its folder; a new folder is a chapter of its own."""
         titles = {c["path"]: [s[0] for s in c["sections"]] + [OTHER] for c in table}
         chapters, place, whole = [], {}, {}
         for entry in contents:
@@ -331,12 +328,14 @@ class Library:
                     self.changes.append(f"`contents.toml` names `{name}`, which is not in `sections.toml`")
                 else:
                     place[folder, title] = chapter
-        of_file = {f.path: c for k, fs in found.items() if (c := place.get(k) or whole.get(k[0])) for f in fs}
-        for key, files in found.items():
+        for key in found:
             if key in place or key[0] in whole:
                 continue
-            chapter = next((c for k, c in place.items() if k[0] == key[0]), None) or self._last(files, of_file, chapters) or chapters[-1]
-            place[key] = chapter
+            chapter = next((c for k, c in place.items() if k[0] == key[0]), None)
+            if chapter:
+                place[key] = chapter
+            else:
+                chapter = whole[key[0]] = self._beside(key[0], chapters, whole, place)
             self.changes.append(f"`{key[0]}`{f', section “{key[1]}”,' if key[0] in titles else ''} is not in `contents.toml`; "
                                 f"it stands in the chapter “{chapter.title}”")
         order = [(e["title"], *n.partition("#")[::2]) for e in contents for n in e["from"]]
@@ -347,7 +346,6 @@ class Library:
                     self._add(chapter, folder, name, found.pop((folder, name)))
         for (folder, name), files in found.items():
             self._add(place.get((folder, name)) or whole[folder], folder, name, files)
-        self._in_order(chapters)
         parts = []
         for chapter in chapters:
             if not chapter.sections:
@@ -358,46 +356,6 @@ class Library:
             parts[-1].chapters.append(chapter)
         return parts
 
-    def _in_order(self, chapters):
-        """Moves files so that no chapter uses a later one, as few and as little as possible.  Ten moved files of one
-        section stay together under its title.  Any other joins the section of its new chapter that it is closest to."""
-        files = [(f, n, s) for n, c in enumerate(chapters, 1) for s in c.sections for f in s.files]
-        index = {f.path: i for i, (f, _, _) in enumerate(files)}
-        needs = [[index[p] for name in f.imports if (p := name.replace(".", "/")) in index] for f, _, _ in files]
-        homes, weights = [n for _, n, _ in files], [1 + 4 * sum(d.main for d in f.decls) for f, _, _ in files]
-        cited = [(index[f], index[g]) for f, g in sorted(self.references) if f in index and g in index]
-        found = places(homes, weights, needs, len(chapters), cited)
-        near = defaultdict(list)
-        for i, others in enumerate(needs):
-            for k in others:
-                near[i].append(k)
-                near[k].append(i)
-        title, groups = {i: s.title for i, (_, _, s) in enumerate(files)}, defaultdict(list)
-        for i, ((f, home, section), n) in enumerate(zip(files, found)):
-            if n != home:
-                section.files.remove(f)
-                groups[n, home, section.title].append(i)
-        self.displaced = sum(map(len, groups.values()))
-        loose = []
-        for (n, _, name), members in sorted(groups.items()):
-            if name != OTHER and (len(members) >= 10 or name in {s.title for s in chapters[n - 1].sections}):
-                self._put(chapters[n - 1], name, [files[i][0] for i in members])
-            else:
-                loose += members
-        left = set(loose)
-        while left:
-            joined = {}
-            for i in sorted(left):
-                votes = Counter(title[k] for k in near[i] if found[k] == found[i] and k not in left)
-                if votes:
-                    joined[i] = min(votes, key=lambda name: (name == OTHER, -votes[name], name))
-            for i in joined or left:
-                title[i] = joined.get(i, OTHER)
-                self._put(chapters[found[i] - 1], title[i], [files[i][0]])
-            left -= set(joined or left)
-        for chapter in chapters:
-            chapter.sections = sorted((s for s in chapter.sections if s.files), key=lambda s: s.title == OTHER)
-
     def _put(self, chapter, title, files):
         """The section of a chapter with this title, with these files added to it."""
         section = next((s for s in chapter.sections if s.title == title), None)
@@ -407,10 +365,17 @@ class Library:
         section.files = sorted(section.files + files, key=lambda f: self.order[f.path])
         return section
 
-    def _last(self, files, of_file, chapters):
-        """The last chapter that gives these files at least a tenth of what they import."""
-        votes = Counter(c.title for f in files for name in f.imports if (c := of_file.get(name.replace(".", "/"))))
-        return next((c for c in reversed(chapters) if 10 * votes[c.title] >= sum(votes.values()) > 0), None)
+    @staticmethod
+    def _beside(folder, chapters, whole, place):
+        """A new chapter for a folder, after the last one with a folder that shares the most of its path."""
+        def shared(other):
+            return next((i for i, (a, b) in enumerate(zip(folder.split("/"), other.split("/"))) if a != b), 0)
+        held = [(shared(name), chapters.index(c)) for name, c in [*whole.items(), *((k[0], c) for k, c in place.items())]]
+        at = max(held)[1] if held else len(chapters) - 1
+        chapter = Chapter(_words(folder.rsplit("/", 1)[-1]), chapters[at].area)
+        chapter.part = chapters[at].part
+        chapters.insert(at + 1, chapter)
+        return chapter
 
     def _add(self, chapter, folder, title, files):
         """Adds files to the section of a chapter with this title."""
