@@ -3,7 +3,8 @@ import unittest
 
 from sitegen.formula import formula
 from sitegen.lean import parse
-from sitegen.text import Renderer, title, without_credits
+from sitegen.text import Renderer, key, opening, statement, title, typeset, without_credits
+from sitegen.typed import tikzcd
 
 SOURCE = '''module
 
@@ -85,6 +86,36 @@ class Credits(unittest.TestCase):
         self.assertEqual(title("", "A/FooBar"), "Foo bar")
 
 
+class PlainEnglish(unittest.TestCase):
+    def test_the_symbols_of_a_note(self):
+        self.assertEqual(typeset("(fm) for any morphisms f_i and any K"), "(fm) for any morphisms $f_{i}$ and any $K$")
+        self.assertEqual(typeset("(Li^*A)"), "($Li^{*}A$)")
+
+    def test_lean_is_left_out(self):
+        said, unclear = statement("Let `f` be flat. Then `f` is open. This is `Foo.bar_baz` in Mathlib.")
+        self.assertEqual((said, unclear), ("Let `f` be flat. Then `f` is open.", []))
+
+    def test_unclear(self):
+        sentence = "If `Foo.bar f` holds, see [A](/a/), then `f` is open."
+        self.assertEqual(statement("Let `f` be flat. " + sentence), ("Let `f` be flat.", [sentence]))
+        table = {key(sentence): "If `f` is good, see [#1], then `f` is open."}
+        self.assertEqual(statement(sentence, table), ("If `f` is good, see [A](/a/), then `f` is open.", []))
+        self.assertEqual(key(sentence), key(sentence.replace("/a/", "/b/")))
+
+    def test_title(self):
+        self.assertEqual(title("Flatness, at any universes", "A/B"), "Flatness")
+        self.assertEqual(title("About `Foo.bar_baz`", "A/FlatCover/Basic"), "Flat cover")
+
+    def test_opening(self):
+        self.assertEqual(opening("Let `X. A` be $a. B$. Then it holds."), "Let `X. A` be $a. B$.")
+
+    def test_typed_diagram(self):
+        self.assertEqual(tikzcd("X' --g--> X\n|f        |\nv         v\nY' -----> Y"),
+                         '\\begin{tikzcd}X\' \\arrow[r, "{g}"] \\arrow[d, "{f}"] & X \\arrow[d] \\\\ '
+                         "Y' \\arrow[r] & Y\\end{tikzcd}")
+        self.assertIsNone(tikzcd("a b\nc d"))
+
+
 class Formulas(unittest.TestCase):
     def test_mathematics(self):
         self.assertEqual(formula("Rf_*(𝒪_X) ≅ E"), r"Rf_{*}(\mathcal{O}_{X})\cong E")
@@ -109,6 +140,17 @@ class Rendering(unittest.TestCase):
     def test_tex(self):
         self.assertEqual(self.r.render(r"By \Cref{lem:a}, \emph{good}.", tex=True, key="GL26"),
                          "<p>By Lemma 1.2, <em>good</em>.</p>")
+
+    def test_citation_of_a_manuscript(self):
+        r = Renderer(lambda key: f"/b/{key}/", lambda code: None, {}, cited={("GL26", "Doe:2001"): "Doe01"})
+        self.assertEqual(r.render(r"By \cite[Lemma 1]{Doe:2001}, $a = b$ (\textrm{see}).", tex=True, key="GL26").split(",")[0],
+                         '<p>By [<a href="/b/Doe01/">Doe01</a>')
+        self.assertIn(r"\text{[Doe01, Lemma 1]}", r.render(r"$a \text{ by } \cite[Lemma 1]{Doe:2001}$", tex=True, key="GL26"))
+
+    def test_composition(self):
+        self.assertEqual(formula("f ≫ g ≫ h = k"), formula("h ∘ g ∘ f = k"))
+        self.assertEqual(formula("R(f ≫ g)_*"), formula("R(g ∘ f)_*"))
+        self.assertIn(r"\gg", formula("n ≫ 0"))
 
     def test_markup_is_escaped(self):
         self.assertNotIn("<script", self.r.render("<script>alert(1)</script> `<script>`"))

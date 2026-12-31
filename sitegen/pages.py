@@ -11,7 +11,7 @@ from . import text
 
 NAME = "Formalization Project"
 REPOSITORY = "https://github.com/lankp/Formalization-Project"
-MENU = [("/about/", "About"), ("/attribution/", "Attribution"), ("/browse/", "Table of contents"),
+MENU = [("/attribution/", "Attribution"), ("/browse/", "Table of contents"),
         ("/bibliography/", "Bibliography"), ("/search/", "Search")]
 MATHLIB = "https://leanprover-community.github.io/mathlib4_docs/find/?pattern="
 KINDS = {"theorem": "Theorem", "lemma": "Lemma", "alias": "Theorem", "instance": "Instance"}
@@ -30,7 +30,7 @@ def plural(n, word):
 
 
 class Site:
-    def __init__(self, library, commit, out, results):
+    def __init__(self, library, commit, out, results, sentences={}):
         self.library, self.commit, self.out = library, commit, Path(out)
         self.names, self.short = {}, defaultdict(list)
         self.tagged = defaultdict(list)
@@ -46,40 +46,67 @@ class Site:
             for d in f.decls:
                 for tag, part in d.stacks:
                     self.stated[tag].append((part, d))
-        self.table, self.missing_results = results, defaultdict(set)
+        self.table, self.sentences, self.missing_results = results, sentences, defaultdict(set)
         self.opening = {}                  # the declaration whose description opens with a tag, if it is the only one
         for f in self.files:
             for d in f.decls:
                 if m := re.match(r"\*{0,2}\[?(?:Stacks(?: Project)?,? )?(?:Tag )?(0[0-9A-Z]{3})\]?(?:[.:]|\*\*)", d.doc):
                     self.opening[m[1]] = None if m[1] in self.opening else d
         self.renderer = text.Renderer(self.cite, self.find, library.numbers,
-                                      lambda url: url if url.startswith(("http", "/")) else None)
-        self.documents = text.Renderer(self.cite, lambda code: None, library.numbers, self.document_link)
+                                      lambda url: url if url.startswith(("http", "/")) else None, self.place, library.cited)
+        self.documents = text.Renderer(self.cite, lambda code: None, library.numbers, self.document_link, cited=library.cited)
 
     @property
     def files(self):
         return [f for c in self.library.chapters for s in c.sections for f in s.files]
 
     # ------------------------------------------------------------ links
+    def clean_proof(self, tex, d):
+        """A printed proof, cleaned as the descriptions are; no sentence is left out."""
+        def result(tag, part):
+            found = self.own_result(tag, part, d)
+            if not found:
+                self.missing_results[tag].add(d.name)
+            return found or "the cited result"
+        return text.printed(text.without_credits(tex, result))
+
     def clean(self, value, own=None):
         """`value` with the library's own results in place of those of the Stacks Project."""
-        return text.without_credits(value, lambda tag, part: self.own_result(tag, part, own),
-                                    lambda tag: own and self.missing_results[tag].add(own.name))
+        def result(tag, part):
+            return self.own_result(tag, part, own)
+        value = text.without_credits(value, result, lambda tag: own and self.missing_results[tag].add(own.name))
+        value = text.without_numbers(value, result)
+        return text.without_own(value) if own else value
 
     def report(self):
-        """The citations for which the site names no result, as Markdown; empty if there are none."""
+        """The citations for which the site names no result, and the sentences of main results that it leaves out,
+        as Markdown; empty if there are none."""
+        self.unclear = {}
         for f in self.files:
             for d in f.decls:
-                self.clean(d.doc, d)
+                if d.main and self.names[d.name] is d:
+                    said, _, unclear = self.said(d)
+                    for sentence in unclear:
+                        self.unclear.setdefault(text.key(sentence), (d.name, " ".join(sentence.split())))
+                    if not said and not unclear:
+                        self.unclear.setdefault(self.own_key(d), (d.name, "no statement in the description"))
+                else:
+                    self.clean(d.doc, d)
+                for t in d.papers:
+                    self.clean_proof(self.printed(t) or "", d)
         lines = [f"- `{tag}`: cited by {', '.join(f'`{n}`' for n in sorted(names)[:3])}"
                  for tag, names in sorted(self.missing_results.items())]
         lines += [f"- `{tag}`: `results.tsv` names `{target}`, which is not in the library"
                   for tag, (kind, target, _) in self.table.items() if kind == "lib" and target not in self.names]
-        if not lines:
-            return ""
-        return ("These tags are cited in descriptions, but neither a declaration of the library nor `results.tsv` states them. "
-                "The site leaves out the sentences that need them.  Tag the declaration in the library, or add a row to "
-                "`results.tsv`.\n\n" + "\n".join(lines) + "\n")
+        if lines:
+            lines.insert(0, "These tags are cited in descriptions, but neither a declaration of the library nor `results.tsv` "
+                         "states them.  The site leaves out the sentences that need them.  Tag the declaration in the library, "
+                         "or add a row to `results.tsv`.\n")
+        if self.unclear:
+            lines += ["\nThese sentences name Lean code, and the site leaves them out.  Write them in plain mathematics in the "
+                      "library, or add a row to `sentences.tsv`.\n"]
+            lines += [f"- `{k}` `{name}`: {sentence}" for k, (name, sentence) in self.unclear.items()]
+        return "\n".join(lines) + "\n" if lines else ""
 
     def own_result(self, tag, part, own=None):
         """The library's result for a tag, as Markdown: a main result; else what `results.tsv` names, a declaration
@@ -91,6 +118,8 @@ class Site:
             _, d = min(found, key=lambda x: (bool(part) and f"({part})" not in x[0], bool(x[0])))
             return f"[{self.kind(d)} {d.number}]({self.permalink(d)})"
         kind, target, phrase = self.table.get(tag, ("", "", ""))
+        if kind == "tag":
+            return self.own_result(target, part, own)
         if kind == "lib" and target in self.names:
             d = self.names[target]
             if d is own:
@@ -101,7 +130,8 @@ class Site:
         if kind == "none":
             return phrase
         d = self.opening.get(tag)
-        return f"[`{d.name.rsplit('.', 1)[-1]}`]({self.permalink(d)})" if d and d is not own else "this result" if d else None
+        return f"[a supporting {'result' if d.kind in KINDS else 'definition'}]({self.permalink(d)})" if d and d is not own else (
+            "this result" if d else None)
 
     def cite(self, key):
         if key not in self.library.sources:
@@ -117,23 +147,30 @@ class Site:
             return f"/{m[1]}/" if m[1] in self.library.by_path and hasattr(self.library.by_path[m[1]], "section") else None
         if not re.fullmatch(r"[^\s(){}\[\]:]{6,}", code):
             return None
+        d = self.named(code)
+        return self.permalink(d) if d else None
+
+    def named(self, code):
+        """The declaration that `code` names, if it is the only one."""
         d = self.names.get(code)
         if not d:
             found = [x for x in self.short.get(code.rsplit(".", 1)[-1], ())
                      if x.name == code or x.name.endswith("." + code)]
             d = found[0] if len(found) == 1 else None
-        return self.permalink(d) if d else None
+        return d
 
     def document_link(self, url):
         """A link of a Markdown file of the library's repository."""
         if url.startswith(("http", "#")):
             return url if url.startswith("http") else None
         path = re.sub(r"^(?:\.\./)+", "", url)
-        pages = {"results/COVERAGE.md": "/bibliography/", "FORMALIZATION.md": "/browse/",
-                 "results/READING.md": "/about/reading/"}
+        pages = {"results/COVERAGE.md": "/bibliography/", "FORMALIZATION.md": "/browse/"}
         return pages.get(path) or f"{REPOSITORY}/blob/{self.commit}/{path}"
 
     def permalink(self, d):
+        """The page of a main result; of another declaration the place in its file."""
+        if d.main and self.names[d.name] is d:
+            return f"/result/{quote(d.name)}/"
         return f"/{d.file.path}/#{quote(d.name)}"
 
     def lean(self, f, line=None):
@@ -193,7 +230,7 @@ class Site:
     @staticmethod
     def note(tag):
         note = text.without_credits(tag.note or "")
-        return note if len(note) < 60 else ""
+        return text.typeset(note) if len(note) < 60 and text.is_plain(note) and not re.search(r"[a-z][A-Z]", note) else ""
 
     def reference(self, d):
         """The results of the papers that a declaration carries."""
@@ -220,12 +257,14 @@ class Site:
     def split(self, d):
         """The statement that a docstring quotes from a paper, and the rest of the docstring."""
         doc = _LABEL.sub("", self.clean(d.doc, d)) if d.papers else self.clean(d.doc, d)
+        for t in d.papers:                  # its own number in the paper stands beside the result
+            doc = doc.replace(f" ({' '.join(self.library.numbers.get((t.key, t.label), '?'))})", "")
         m = _QUOTE.search(doc)
         if not m or not d.papers:
             return "", doc
         start = m.end()
         if doc[start:start + 1] == '"':
-            close = re.compile(r'"(?=[\s.,;)]|$)').search(doc, start + 1)
+            close = re.compile(r'"(?=[\s.,:;)]|$)').search(doc, start + 1)
             end = close.end() if close else len(doc)
             quoted = doc[start + 1:close.start() if close else end]
         else:
@@ -234,53 +273,101 @@ class Site:
             quoted = doc[start:end]
         rest = (doc[:m.start()].rstrip() + "\n\n" + doc[end:].lstrip(" .")).strip()
         exact = any(not t.note or t.note.startswith("(") for t in d.papers)
+        quoted = re.sub(r"\s*\(`(?:\w+):[^`\s]*`\)", "", re.sub(r"`([a-z]{3,})'(?!`)", "‘\\1’", quoted))
         return (quoted, rest) if exact else ("", rest)
 
-    def prose(self, value, limit=700):
-        """A text, folded after the paragraph where it passes `limit` characters."""
-        paragraphs = [p for p in re.split(r"\n\s*\n", value) if p.strip()]
-        size = cut = 0
-        for i, p in enumerate(paragraphs):
-            size += len(p)
-            following = paragraphs[i + 1].lstrip() if i + 1 < len(paragraphs) else ""
-            if size >= limit and not p.rstrip().endswith((":", ",")) and not re.match(r"[a-z*-]", following):
-                cut = i + 1
-                break
-        if not cut or sum(len(p) for p in paragraphs[cut:]) < 200:
-            return self.renderer.render(value)
-        return (self.renderer.render("\n\n".join(paragraphs[:cut])) + "<details><summary>More</summary>"
-                + self.renderer.render("\n\n".join(paragraphs[cut:])) + "</details>")
+    def place(self, key, label):
+        """The page of the declaration that states the result with this label."""
+        found = self.tagged.get((key, label))
+        return self.permalink(min(found, key=lambda x: bool(x[1].note))[0]) if found else None
 
-    def body(self, d):
+    def said(self, d):
+        """The statement of a declaration, whether it is TeX quoted from a paper, and what is only in the Lean source."""
         quoted, rest = self.split(d)
-        if quoted:
-            key = d.papers[0].key
-            shown = f'<div class="statement">{self.renderer.render(quoted, tex=True, key=key)}</div>'
-            return shown + (f'<div class="formal"><h4>In Lean</h4>{self.prose(rest, 500)}</div>' if rest else "")
-        if rest:
-            return f'<div class="statement">{self.prose(rest)}</div>'
-        return '<div class="statement none"><p>No description; see the Lean source.</p></div>'
+        if quoted and text.is_plain(quoted):
+            return quoted, True, []
+        if d.main and (own := self.sentences.get(self.own_key(d))):
+            return own, False, []
+        said, unclear = text.statement(self.numbered(rest, d), self.sentences)
+        return said, False, unclear
+
+    @staticmethod
+    def own_key(d):
+        """The key in `sentences.tsv` of the whole statement of a main result, for a description that gives none: it changes with
+        the description and with the statement in Lean."""
+        return text.key(d.doc + "\n" + re.split(r"\s:=|\swhere\b", d.code)[0])
+
+    def numbered(self, value, own):
+        """`value` with the numbers of main results in place of their Lean names."""
+        def number(m):
+            d = self.named(m[1])
+            if not d or d is own or not d.number:
+                return m[0]
+            return f"[{self.kind(d)} {d.number}]({self.permalink(d)})"
+        return re.sub(r"(?<![`\[])`([^`\s]{6,})`(?![`\]])", number, value)
+
+    def statement(self, d):
+        said, tex, unclear = self.said(d)
+        shown = self.renderer.render(said, tex=tex, key=d.papers[0].key if tex else None) if said else ""
+        if unclear if said else d.main:
+            what = "Part of this statement is given only" if said else "The statement is given"
+            shown += f'<p class="note">{what} in the <a href="{self.lean(d.file, d.line)}">Lean source</a>.</p>'
+        return f'<div class="statement">{shown}</div>' if shown else ""
+
+    def source(self, d):
+        return f'<p class="lean"><a href="{self.lean(d.file, d.line)}">Lean source</a>'
 
     def result(self, d):
+        """A result in the list of its section."""
         reference = self.reference(d)
-        return (f'<article id="{esc(d.name)}"><h3><a href="{self.permalink(d)}" title="Permanent link">'
+        return (f'<article id="{esc(d.name)}"><h3><a href="{self.permalink(d)}">'
                 f"{self.kind(d)} {d.number}</a>{f' <span class=ref>{reference}</span>' if reference else ''}</h3>"
-                f'{self.body(d)}<p class="lean"><code>{esc(d.name)}</code> '
-                f'<a href="{self.lean(d.file, d.line)}">Lean source</a></p></article>')
+                f'{self.statement(d)}{self.source(d)}'
+                + (f' <a href="{self.permalink(d)}">Proof</a>' if self.is_proved(d) else "") + "</p></article>")
+
+    def is_proved(self, d):
+        return d.kind in ("theorem", "lemma") or any(self.printed(t) for t in d.papers)
+
+    def printed(self, t):
+        return self.library.proofs.get((t.key, self.library.numbers.get((t.key, t.label), ("", ""))[1].split(" ")[0]))
+
+    def result_page(self, d):
+        """The page of a main result: the result, its Lean source and, if it has one, its proof."""
+        if self.names[d.name] is not d:
+            return
+        section, name, reference = d.file.section, f"{self.kind(d)} {d.number}", self.reference(d)
+        proofs = list(dict.fromkeys((t.key, x) for t in d.papers if (x := self.printed(t))))
+        shown = "".join(self.renderer.render(self.clean_proof(x, d), tex=True, key=k) for k, x in proofs)
+        shown = shown or f'<p>The proof is in the <a href="{self.lean(d.file, d.line)}">Lean source</a>.</p>'
+        i = section.results.index(d)
+        links = [f'<a rel="{r}" href="{self.permalink(x)}">{a}{self.kind(x)} {x.number}{b}</a>' if x else "<span></span>"
+                 for r, x, a, b in (("prev", section.results[i - 1] if i else None, "‹ ", ""),
+                                    ("next", (section.results[i + 1:] or [None])[0], "", " ›"))]
+        self.write(f"/result/{d.name}/", name,
+                   f"<h1>{name}{f' <span class=ref>{reference}</span>' if reference else ''}</h1>{self.statement(d)}"
+                   f'{self.source(d)}</p>'
+                   + (f'<h2>Proof</h2><div class="proof">{shown}</div>' if self.is_proved(d) else "") +
+                   f'<nav class="turn" aria-label="Previous and next">{"".join(links)}</nav>',
+                   self.crumbs(d.file.chapter, section) + [(section.url, f"{section.number} {esc(section.title)}")],
+                   source=self.lean(d.file, d.line))
 
     def declaration(self, d):
         name = "instance" if d.anonymous else esc(d.name)
-        number = (f' <a class="ref" href="{d.file.section.url}#{quote(d.name)}">{self.kind(d)} {d.number}</a>'
-                  if d.main else "")
+        number = f' <a class="ref" href="{self.permalink(d)}">{self.kind(d)} {d.number}</a>' if d.main else ""
         return (f'<article class="small" id="{esc(d.name)}"><p class="lean"><span class="kind">{d.kind}</span> '
-                f'<code>{name}</code> <a href="{self.lean(d.file, d.line)}">Lean source</a>{number}</p>'
-                f"{self.body(d) if d.doc else ''}</article>")
+                f'<a href="{self.lean(d.file, d.line)}">{name}</a>{number}</p>'
+                f"{self.statement(d) if d.doc else ''}</article>")
 
     def heading(self, d):
-        """What a list shows of a result: its first bold phrase, else its Lean name."""
-        doc = _LABEL.sub("", self.clean(d.doc, d))
-        m = re.match(r"\*\*(.{8,160}?)[.:]?\*\*", doc, re.S)
-        return self.renderer.inline(m[1]) if m else f"<code>{esc(d.name.rsplit('.', 1)[-1])}</code>"
+        """What a list shows of a result: its first bold phrase, else its first sentence."""
+        said, tex, _ = self.said(d)
+        if tex:
+            rest = text.statement(self.numbered(self.split(d)[1], d), self.sentences)[0]
+            if m := re.match(r"\*\*(.{8,160}?)[.:]?\*\*", rest, re.S):
+                said, tex = m[0], False
+        if m := re.match(r"\*\*(.{8,160}?)[.:]?\*\*", said, re.S):
+            return self.renderer.inline(m[1])
+        return self.renderer.inline(text.opening(said), tex=tex, key=d.papers[0].key if tex else None)
 
     # ------------------------------------------------------------ pages of the library
     def side(self, chapter, current):
@@ -292,7 +379,7 @@ class Site:
     def chapter_page(self, chapter):
         rows = []
         for s in chapter.sections:
-            results = "".join(f'<li><a href="{s.url}#{quote(d.name)}">{self.kind(d)} {d.number}</a> '
+            results = "".join(f'<li><a href="{self.permalink(d)}">{self.kind(d)} {d.number}</a> '
                               f"{self.heading(d)}</li>" for d in s.results)
             count = plural(len(s.results), "main result") if s.results else plural(len(s.files), "file")
             inner = f"<details><summary>{count}</summary><ul>{results}</ul></details>" if results else (
@@ -312,8 +399,6 @@ class Site:
         total = sum(len(f.decls) for f in section.files)
         listing = (f'<details class="files"{"" if results else " open"}><summary>All {plural(total, "declaration")}, '
                    f'in {plural(len(section.files), "file")}</summary><ul>{files}</ul></details>')
-        if len(section.files) == 1 and not results:
-            results = self.renderer.render(self.clean(section.files[0].summary))
         everything = [s for c in self.library.chapters for s in c.sections]
         turn = self.neighbours(everything, section, lambda s: f"{s.number} {esc(s.title)}")
         self.write(section.url, f"{section.number} {esc(section.title)}",
@@ -323,12 +408,10 @@ class Site:
 
     def file_page(self, f):
         title = self.renderer.inline(f.title)
-        summary = self.prose(self.clean(f.summary)) if f.summary else ""
         body = "".join(self.declaration(d) for d in f.decls) or (
             '<p class="note">This file has no public declaration.</p>')
         self.write(f"/{f.path}/", title,
-                   f'<h1>{title}</h1><p class="lean"><code>library/{esc(f.path)}.lean</code> '
-                   f'<a href="{self.lean(f)}">Lean source</a></p>{summary}{body}',
+                   f'<h1>{title}</h1><p class="lean"><a href="{self.lean(f)}">Lean source</a></p>{body}',
                    self.crumbs(f.chapter, f.section) + [(f.section.url, f"{f.section.number} {esc(f.section.title)}")],
                    source=self.lean(f))
 
@@ -374,32 +457,12 @@ class Site:
         m = re.search(rf"^## {re.escape(heading)}\n(.*?)(?=^## |\Z)", full, re.S | re.M)
         return m[1].strip() if m else ""
 
-    def about(self):
-        parts = "".join(f"<h2>{t}</h2>{self.documents.render(self.readme(h))}" for t, h in (
-            ("Objectives", "Objectives"), ("How it is done", "How we do it"),
-            ("How to check it", "How to check this formalization"), ("Building", "Building")) if self.readme(h))
-        self.write("/about/", "About", '<h1>About</h1><p>To read the Lean statements, see '
-                   '<a href="/about/reading/">How to read a statement</a>.  The site shows the public declarations '
-                   "of the library with their descriptions; the main results are numbered, and each links to its "
-                   f"Lean source.</p>{parts}", source=f"{REPOSITORY}/blob/{self.commit}/README.md")
-        reading = (self.library.source / "results" / "READING.md").read_text(encoding="utf-8")
-        reading = re.sub(r"^# .*\n", "", reading)
-        reading = re.sub(r"\s*A number such as\s+\w+ is a tag of the Stacks Project;", "", reading)
-        self.write("/about/reading/", "How to read a statement", "<h1>How to read a statement</h1>"
-                   + self.documents.render(self.uncredited(reading)), [("/about/", "About")],
-                   source=f"{REPOSITORY}/blob/{self.commit}/results/READING.md")
-
-    @staticmethod
-    def uncredited(document):
-        return re.sub(r"\s*\((?:0[0-9A-Z]{3})(?:, 0[0-9A-Z]{3})*\)", "", document)
-
     def attribution(self):
-        licence = self.documents.render(self.readme("Licence"))
-        self.write("/attribution/", "Attribution", "<h1>Attribution</h1>"
-                   + self.documents.render(self.readme("Attribution"))
-                   + "<p>The Lean source of each statement names the result of the Stacks Project it states.  This site "
-                   'typesets formulas with <a href="https://katex.org">KaTeX</a> (MIT licence).</p>'
-                   f"<h2>Licence</h2>{licence}", source=f"{REPOSITORY}/blob/{self.commit}/README.md")
+        """The works the library credits in its `README.md`, each with its address and licence only."""
+        works = [m[0] for m in re.finditer(r"^- \*\*.+?\*\* \(<[^>]+>[^)]*\)", self.readme("Attribution"), re.S | re.M)]
+        works.append("- **KaTeX** (<https://katex.org>, MIT)")
+        self.write("/attribution/", "Attribution", "<h1>Attribution</h1>" + self.documents.render("\n".join(works)),
+                   source=f"{REPOSITORY}/blob/{self.commit}/README.md")
 
     def entry(self, key):
         e = self.library.sources[key]
@@ -415,13 +478,9 @@ class Site:
 
     def bibliography(self):
         sources = self.library.sources
-        ours = [k for k in sources if k in self.library.coverage and sources[k].get("formalization") != "cited"]
-        rest = sorted((k for k in sources if k not in ours), key=lambda k: (sources[k]["authors"][0].split()[-1], k))
-
-        def listing(keys):
-            return '<dl class="bib">' + "".join(f'<dt id="{k}">[{k}]</dt><dd>{self.entry(k)}</dd>' for k in keys) + "</dl>"
-        self.write("/bibliography/", "Bibliography", "<h1>Bibliography</h1><h2>Formalized preprints</h2>"
-                   f"{listing(ours)}<h2>Other works</h2>{listing(rest)}",
+        listing = "".join(f'<dt id="{k}">[{k}]</dt><dd>{self.entry(k)}</dd>'
+                          for k in sorted(sources, key=lambda k: (sources[k]["authors"][0].split()[-1], k)))
+        self.write("/bibliography/", "Bibliography", f'<h1>Bibliography</h1><dl class="bib">{listing}</dl>',
                    source=f"{REPOSITORY}/blob/{self.commit}/sources.toml")
         for key in sources:
             if self.has_page(key):
@@ -434,7 +493,7 @@ class Site:
                 if d.name not in seen:
                     seen.add(d.name)
                     note = f" {self.renderer.inline(self.note(t))}" if self.note(t) else ""
-                    out.append(f'<a href="{d.file.section.url}#{quote(d.name)}">{d.number}</a>{note}')
+                    out.append(f'<a href="{self.permalink(d)}">{d.number}</a>{note}')
             return ", ".join(out)
         rows = []
         if key in self.library.coverage:
@@ -459,6 +518,19 @@ class Site:
                    "</table>", [("/bibliography/", "Bibliography")],
                    source=f"{REPOSITORY}/blob/{self.commit}/results/COVERAGE.md")
 
+    def excerpt(self, d):
+        """The first sentences of a result, without links, for the list that a search shows."""
+        said, tex, _ = self.said(d)
+        rest = re.sub(r"\s*(?:\\begin\{|\\\[|\$\$).*", " …", re.split(r"\n\s*\n", said.strip())[0], flags=re.S)
+        rest = " ".join(rest.split())
+        first, last = "", "Let"
+        while (len(first) < 120 or len(first) < 500 and re.match(r"\W*(?:Let|Assume|Suppose|Consider|Denote|Pick|Fix)\b", last)) and (
+                more := rest[len(first):].strip()):
+            last = text.opening(more)
+            first = f"{first} {last}".strip()
+        found = self.renderer.inline(first, tex=tex, key=d.papers[0].key if tex else None)
+        return re.sub(r"</?a\b[^>]*>", "", found)
+
     def search(self):
         def plain(value, size):
             value = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", value)
@@ -469,11 +541,10 @@ class Site:
             for s in c.sections:
                 entries.append(["Section", f"{s.number} {s.title}", s.url, c.title, ""])
                 for d in s.results:
-                    quoted, rest = self.split(d)
                     tags = " ".join(f"{t.key} {' '.join(self.library.numbers.get((t.key, t.label), ()))} {t.label}"
                                     for t in d.papers)
-                    entries.append([f"{self.kind(d)} {d.number}", d.name, f"{s.url}#{quote(d.name)}", tags,
-                                    plain(rest or quoted, 220)])
+                    entries.append([f"{self.kind(d)} {d.number}", d.name, self.permalink(d), tags,
+                                    plain(self.said(d)[0], 220), self.excerpt(d)])
         for k, e in self.library.sources.items():
             entries.append(["Bibliography", f"[{k}] {e['title']}", self.cite(k), ", ".join(e["authors"]), ""])
         names = [[f.path, plain(f.title, 160), [d.name for d in f.decls if not d.main and not d.anonymous]]
@@ -497,13 +568,14 @@ class Site:
     def write_all(self):
         global site
         site = self
-        for page in (self.index, self.browse, self.about, self.attribution, self.bibliography, self.search,
+        for page in (self.index, self.browse, self.attribution, self.bibliography, self.search,
                      self.missing):
             page()
         chapters = self.library.chapters
         jobs = [("chapter", i) for i in range(len(chapters))]
         jobs += [("section", i) for i in range(sum(len(c.sections) for c in chapters))]
         jobs += [("file", i) for i in range(len(self.files))]
+        jobs += [("result", i) for i in range(sum(len(s.results) for c in chapters for s in c.sections))]
         with Pool(initializer=_prepare) as pool:
             pool.map(_page, jobs, 32)
 
@@ -511,7 +583,9 @@ class Site:
 def _prepare():
     """The lists a worker takes its pages from; the workers inherit `site`."""
     chapters = site.library.chapters
-    site.lists = {"chapter": chapters, "section": [s for c in chapters for s in c.sections], "file": site.files}
+    sections = [s for c in chapters for s in c.sections]
+    site.lists = {"chapter": chapters, "section": sections, "file": site.files,
+                  "result": [d for s in sections for d in s.results]}
 
 
 def _page(job):

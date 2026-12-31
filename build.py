@@ -21,6 +21,12 @@ def results(path):
     return {tag: (kind, target, phrase) for tag, kind, target, phrase in rows}
 
 
+def sentences(path):
+    """The rows of `sentences.tsv`: what stands for a sentence that names Lean code."""
+    rows = [line.split("\t") for line in path.read_text(encoding="utf-8").splitlines() if line and line[0] != "#"]
+    return {key: sentence for key, _, sentence in rows}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("source", type=Path, help="a checkout of lankp/Formalization-Project")
@@ -38,7 +44,8 @@ def main():
     (options.out / ".site").touch()
     shutil.copytree(HERE / "static", options.out / "static")
     library = Library(options.source, HERE / "sections.toml")
-    site = Site(library, commit, options.out, results(HERE / "results.tsv"))
+    site = Site(library, commit, options.out, results(HERE / "results.tsv"),
+                sentences(HERE / "sentences.tsv"))
     report = site.report()
     site.write_all()
 

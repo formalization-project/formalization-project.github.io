@@ -39,6 +39,7 @@ class Decl:
     main: bool = False
     anonymous: bool = False
     stacks: list = field(default_factory=list)      # the results of the Stacks Project it states, with the part
+    code: str = ""                                  # its Lean text, of main results
 
 
 @dataclass
@@ -118,6 +119,27 @@ def _closing(masked, start):
     return len(masked)
 
 
+_NEXT = re.compile(r"\n(?=[^\s|})\]⟩])(?!(?:where|by|termination_by|decreasing_by|deriving)\b)")
+_CREDIT = re.compile(r"[Ss]tacks|\b0[0-9A-Z]{3}\b")
+
+
+def _code(text, masked, start):
+    """The declaration at `start`, without its comments that cite the Stacks Project."""
+    m = _NEXT.search(masked, start)
+    end = start + len(masked[start:m.start() if m else len(text)].rstrip())
+    out, pos = [], start
+    for c in re.finditer(r"--[^\n]*(?:\n[ \t]*--[^\n]*)*|/-.*?-/", text[start:end], re.S):
+        a, b = start + c.start(), start + c.end()
+        if a < pos or masked[a:b].strip() or not _CREDIT.search(c[0]):
+            continue
+        line = text.rfind("\n", 0, a)
+        if not text[line + 1:a].strip():          # the comment has its lines for itself
+            a = max(line, pos)
+        out.append(text[pos:a].rstrip(" "))
+        pos = b
+    return ("".join(out) + text[pos:end]).rstrip()
+
+
 def parse(path, text):
     """The file at `path` (relative to `library/`, without `.lean`)."""
     masked, docs = mask(text)
@@ -179,9 +201,13 @@ def parse(path, text):
                     doc = text[a + 3:b - 2].strip()
                 break
         papers, main = _tags(text[start:m.start()])
-        decls.append(Decl(name, kind, line, doc, papers, main, anonymous, _STACKS.findall(text[start:m.start()])))
+        decls.append(Decl(name, kind, line, doc, papers, main, anonymous, _STACKS.findall(text[start:m.start()]),
+                          _code(text, masked, m.start())))
     for name, papers, stacks in later:
         for d in decls:
             if d.name == name or d.name.endswith("." + name):
                 d.main, d.papers, d.stacks = True, d.papers + papers, d.stacks + stacks
+    for d in decls:
+        if not d.main:
+            d.code = ""
     return File(path, title, summary, imports, decls)

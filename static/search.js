@@ -20,7 +20,7 @@ function item(url, title, note, snippet) {
   a.href = url; a.textContent = title;
   span.className = "note"; span.textContent = " " + note;
   li.append(a, span);
-  if (snippet) { const p = document.createElement("p"); p.textContent = snippet; li.append(p); }
+  if (snippet) { const p = document.createElement("p"); p.innerHTML = snippet; typeset(p); li.append(p); }
   return li;
 }
 async function search() {
@@ -38,9 +38,9 @@ async function search() {
       if (s) found.push([s + (bonus[r[0]] ?? 0), r]);
     }
     found.sort((a, b) => b[0] - a[0]);
-    for (const [, [kind, title, url, note, snippet]] of found.slice(0, LIMIT)) {
+    for (const [, [kind, title, url, note, , snippet]] of found.slice(0, LIMIT)) {
       const plain = kind in bonus;
-      list.append(plain ? item(url, title, kind, "") : item(url, kind, title, snippet));
+      list.append(plain ? item(url, title, kind, "") : item(url, kind, "", snippet));
     }
     names ??= await load("names");
     if (query !== field.value.trim()) return;
