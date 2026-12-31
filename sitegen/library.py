@@ -5,7 +5,7 @@ import subprocess
 import sys
 import tomllib
 import unicodedata
-from collections import defaultdict
+from collections import Counter, defaultdict
 from dataclasses import dataclass, field
 from multiprocessing import Pool
 from pathlib import Path
@@ -27,15 +27,14 @@ class Section:
 
 @dataclass
 class Chapter:
-    folder: str
     title: str
-    group: str
+    area: str = ""
     number: int = 0
     sections: list = field(default_factory=list)
 
     @property
     def url(self):
-        return f"/{self.folder}/"
+        return f"/chapter/{slug(self.title)}/"
 
 
 @dataclass
@@ -126,7 +125,8 @@ def _places(tex):
 
 
 class Library:
-    def __init__(self, source, table):
+    def __init__(self, source, table, contents, known=None):
+        """`known` is a file with some results of each folder, by which a renamed folder is recognized."""
         self.source = Path(source)
         root = self.source / "library"
         paths = sorted(str(p.relative_to(root))[:-5] for p in root.rglob("*.lean"))
@@ -142,8 +142,12 @@ class Library:
         self.cited = self._cited()
         self.proofs = self._proofs()
         self.coverage = self._coverage()
-        self.parts = self._parts(tomllib.loads(Path(table).read_text(encoding="utf-8"))["chapter"])
-        self._place(files)
+        folders = tomllib.loads(Path(table).read_text(encoding="utf-8"))["folder"]
+        self.changes, self.outside, self.moved = [], [], {}
+        self.renamed = self._renamed(files, folders, Path(known)) if known else {}
+        self.parts = self._contents(self._sorted(files, folders), folders,
+                                    tomllib.loads(Path(contents).read_text(encoding="utf-8"))["chapter"])
+        self._number()
 
     def _order(self, files):
         """Numbers the files so that each comes after those it imports."""
@@ -240,62 +244,155 @@ class Library:
                 out[key].append((m[1].strip(), m[2], m[3]))
         return out
 
-    def _parts(self, table):
-        """The parts and their chapters, from `FORMALIZATION.md` and the table of sections."""
-        lines = (self.source / "FORMALIZATION.md").read_text(encoding="utf-8").splitlines()
-        parts, folders = [], {}
-        for line in lines:
-            if m := re.match(r"\| (\d+) \| \[([^\]]+)\]\(library/(\w+)/\)", line):
-                part = Part(int(m[1]), m[2], [])
-                parts.append(part)
-                folders[m[3]] = part
-        listed = [c["folder"] for c in table]
-        extra = []
-        for line in lines:
-            if m := re.match(r"\| \[`[^`]+`\]\(library/([^)]+?)/?\)", line):
-                folder = m[1]
-                covered = any(folder == c or folder.startswith(c + "/") and "/" in c for c in listed)
-                if not covered and not folder.endswith("/Tags"):
-                    extra.append({"folder": folder, "title": _words(folder.rsplit("/", 1)[-1]), "sections": []})
-        self.unlisted = [c["folder"] for c in extra]
-        for entry in table + extra:
-            if not (self.source / "library" / entry["folder"]).is_dir():
+    def _sorted(self, files, table):
+        """The files of each section of `sections.toml`, by folder and title, in the order of their imports.  The files of a
+        folder that is not there form one section."""
+        listed = {c["path"]: [(s[0], [re.compile(p) for p in s[1:]]) for s in c["sections"]] for c in table}
+        paths = {**{c: c for c in listed if c not in self.renamed.values()}, **self.renamed}
+        by_length, found = sorted(paths, key=lambda c: -len(c)), {}
+        for f in sorted(files, key=lambda f: self.order[f.path]):
+            folder = next((c for c in by_length if f.path.startswith(c + "/")), None)
+            if folder:
+                inside = f.path[len(folder) + 1:]
+                folder = paths[folder]
+                title = self._section(listed[folder], inside, f.title)
+            else:
+                folder = self._folder(f.path, listed)
+                title = _words(folder.rsplit("/", 1)[-1])
+                if folder.endswith("/Tags"):
+                    self.outside.append(f.path)
+                    continue
+            f.folder = folder
+            found.setdefault((folder, title), []).append(f)
+        return found
+
+    @staticmethod
+    def _folder(path, listed):
+        """The folder that a file outside the listed ones belongs to: that of its chapter in the library."""
+        levels = path.split("/")[:-1]
+        return "/".join(levels[:3 if any(c.startswith("/".join(levels[:2]) + "/") for c in listed) else 2])
+
+    def _renamed(self, files, table, known):
+        """The new names of listed folders that the library no longer has: a folder that is not listed is a listed one when it
+        has at least a third of the results that `known` names for that."""
+        listed, unknown = [c["path"] for c in table], defaultdict(set)
+        gone = {c for c in listed if not (self.source / "library" / c).is_dir()}
+        for f in files:
+            if not any(f.path.startswith(c + "/") for c in listed):
+                unknown[self._folder(f.path, listed)].update(d.name for d in f.decls)
+        rows = [line.split("\t") for line in known.read_text(encoding="utf-8").splitlines()] if known.exists() else []
+        out = {}
+        for folder, names in rows:
+            names = names.split()
+            if folder in gone and names:
+                new, share = max(((u, sum(n in x for n in names)) for u, x in unknown.items()), key=lambda x: x[1], default=("", 0))
+                if 3 * share >= len(names) and new not in out:
+                    out[new] = folder
+                    self.changes.append(f"`{new}` has the results of `{folder}` and keeps its place; "
+                                        "write its new name in `sections.toml` and `contents.toml`")
+        return out
+
+    def known(self):
+        """For each listed folder up to 24 of its results, for `_renamed`."""
+        names = defaultdict(list)
+        for f in self.by_path.values():
+            if hasattr(f, "folder"):
+                names[f.folder] += [d.name for d in f.decls if not d.anonymous]
+        return "".join(f"{folder}\t{' '.join(sorted(x)[::max(1, len(x) // 24)][:24])}\n" for folder, x in sorted(names.items()))
+
+    @staticmethod
+    def _section(sections, path, title):
+        for level in range(2):
+            for value in (path, title):
+                for name, patterns in sections:
+                    if len(patterns) > level and patterns[level].search(value):
+                        return name
+        return OTHER
+
+    def _contents(self, found, table, contents):
+        """The parts with their chapters, as `contents.toml` lists them.  What it does not name goes, by machine, to the
+        chapter of the rest of its folder; a new folder is a chapter of its own."""
+        titles = {c["path"]: [s[0] for s in c["sections"]] + [OTHER] for c in table}
+        chapters, place, whole = [], {}, {}
+        for entry in contents:
+            chapter = Chapter(entry["title"], entry["area"])
+            chapter.part = entry["part"]
+            chapters.append(chapter)
+            for name in entry["from"]:
+                folder, _, title = name.partition("#")
+                if not any(k[0] == folder for k in found):
+                    self.changes.append(f"`contents.toml` names `{folder}`, which the library does not have")
+                elif not title:
+                    whole[folder] = chapter
+                elif title not in titles.get(folder, ()):
+                    self.changes.append(f"`contents.toml` names `{name}`, which is not in `sections.toml`")
+                else:
+                    place[folder, title] = chapter
+        for key in found:
+            if key in place or key[0] in whole:
                 continue
-            part = folders[entry["folder"].split("/")[0]]
-            chapter = Chapter(entry["folder"], entry["title"], entry.get("group", ""))
-            chapter.patterns = [[re.compile(p) for p in s[1:]] for s in entry["sections"]]
-            chapter.sections = [Section(s[0]) for s in entry["sections"]] + [Section(OTHER)]
-            part.chapters.append(chapter)
+            chapter = next((c for k, c in place.items() if k[0] == key[0]), None)
+            if chapter:
+                place[key] = chapter
+            else:
+                chapter = whole[key[0]] = self._beside(key[0], chapters, whole, place)
+            self.changes.append(f"`{key[0]}`{f', section “{key[1]}”,' if key[0] in titles else ''} is not in `contents.toml`; "
+                                f"it stands in the chapter “{chapter.title}”")
+        order = [(e["title"], *n.partition("#")[::2]) for e in contents for n in e["from"]]
+        for title, folder, only in order:
+            chapter = next(c for c in chapters if c.title == title)
+            for name in [only] if only else titles.get(folder, []):
+                if (place.get((folder, name)) or whole.get(folder)) is chapter and (folder, name) in found:
+                    self._add(chapter, folder, name, found.pop((folder, name)))
+        for (folder, name), files in found.items():
+            self._add(place.get((folder, name)) or whole[folder], folder, name, files)
+        parts = []
+        for chapter in chapters:
+            if not chapter.sections:
+                continue
+            chapter.sections.sort(key=lambda s: s.title == OTHER)
+            if not parts or parts[-1].title != chapter.part:
+                parts.append(Part(len(parts) + 1, chapter.part, []))
+            parts[-1].chapters.append(chapter)
         return parts
+
+    def _put(self, chapter, title, files):
+        """The section of a chapter with this title, with these files added to it."""
+        section = next((s for s in chapter.sections if s.title == title), None)
+        if not section:
+            section = Section(title)
+            chapter.sections.append(section)
+        section.files = sorted(section.files + files, key=lambda f: self.order[f.path])
+        return section
+
+    @staticmethod
+    def _beside(folder, chapters, whole, place):
+        """A new chapter for a folder, after the last one with a folder that shares the most of its path."""
+        def shared(other):
+            return next((i for i, (a, b) in enumerate(zip(folder.split("/"), other.split("/"))) if a != b), 0)
+        held = [(shared(name), chapters.index(c)) for name, c in [*whole.items(), *((k[0], c) for k, c in place.items())]]
+        at = max(held)[1] if held else len(chapters) - 1
+        chapter = Chapter(_words(folder.rsplit("/", 1)[-1]), chapters[at].area)
+        chapter.part = chapters[at].part
+        chapters.insert(at + 1, chapter)
+        return chapter
+
+    def _add(self, chapter, folder, title, files):
+        """Adds files to the section of a chapter with this title."""
+        section = self._put(chapter, title, files)
+        self.moved[f"/{folder}/section/{slug(title)}/"] = section
+        self.moved.setdefault(f"/{folder}/", chapter)
 
     @property
     def chapters(self):
         return [c for p in self.parts for c in p.chapters]
 
-    def _section(self, chapter, f):
-        path = f.path[len(chapter.folder) + 1:]
-        for level in range(2):
-            for value in (path, f.title):
-                for section, patterns in zip(chapter.sections, chapter.patterns):
-                    if len(patterns) > level and patterns[level].search(value):
-                        return section
-        return chapter.sections[-1]
-
-    def _place(self, files):
-        by_length = sorted(self.chapters, key=lambda c: -len(c.folder))
-        self.outside = []
-        for f in sorted(files, key=lambda f: self.order[f.path]):
-            chapter = next((c for c in by_length if f.path.startswith(c.folder + "/")), None)
-            if chapter:
-                self._section(chapter, f).files.append(f)
-            else:
-                self.outside.append(f.path)
+    def _number(self):
         for n, chapter in enumerate(self.chapters, 1):
             chapter.number = n
-            chapter.sections = [s for s in chapter.sections if s.files]
             for k, section in enumerate(chapter.sections, 1):
                 section.number = f"{n}.{k}"
-                section.url = f"{chapter.url}section/{slug(section.title)}/"
+                section.url = f"{chapter.url}{slug(section.title)}/"
                 for f in section.files:
                     f.section, f.chapter = section, chapter
                     for d in f.decls:
@@ -303,3 +400,9 @@ class Library:
                         if d.main:
                             section.results.append(d)
                             d.number = f"{section.number}.{len(section.results)}"
+
+    def forward(self):
+        """How many imports lead to a later chapter, and how many there are."""
+        pairs = [(f.chapter.number, g.chapter.number) for f in self.by_path.values() if hasattr(f, "chapter")
+                 for name in f.imports if hasattr(g := self.by_path.get(name.replace(".", "/")), "chapter")]
+        return sum(b > a for a, b in pairs), len(pairs)

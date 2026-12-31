@@ -1,0 +1,545 @@
+# The table of contents: the parts, their areas and chapters, in order.
+#
+# part, area  where the chapter stands; a new name begins a new part or area
+# title       its title, which is also its address
+# from        its subjects: folders of `library/`, or single sections of one as "folder#section".  The sections are those
+#             of `sections.toml`.  A folder without "#" stands for all of its sections that no chapter names.
+#
+# What the library has and this file does not name stands beside its neighbours in the library, and the workflow reports it.
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Sets and categories"
+from = [
+  "Preliminaries/SetTheory",
+  "Preliminaries/Categories",
+  "Preliminaries/Combinatorics",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Topology"
+from = [
+  "Preliminaries/Topology",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Abelian categories and complexes"
+from = [
+  "Preliminaries/HomologicalAlgebra",
+  "Preliminaries/SimplicialMethods",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Sheaves and stacks"
+from = [
+  "Preliminaries/SheavesOnSpaces",
+  "Preliminaries/SitesAndSheaves",
+  "Preliminaries/Stacks",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Derived categories"
+from = [
+  "Preliminaries/Injectives",
+  "Preliminaries/DerivedCategories",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Sheaves of modules"
+from = [
+  "Preliminaries/SheavesOfModules",
+  "Preliminaries/ModulesOnSites",
+  "Preliminaries/DifferentialGradedSheaves",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Cohomology on ringed sites"
+from = [
+  "Preliminaries/CohomologyOnSites",
+  "Preliminaries/Hypercoverings",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Cohomology on ringed spaces"
+from = [
+  "Preliminaries/CohomologyOfSheaves",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
+title = "Derived functors on sheaves of modules"
+from = [
+  "Preliminaries/CohomologyOfSheaves#The derived category of modules",
+  "Preliminaries/CohomologyOfSheaves#K-flat complexes and derived pullback",
+  "Preliminaries/CohomologyOfSheaves#Derived pushforward",
+  "Preliminaries/CohomologyOfSheaves#Derived internal Hom",
+  "Preliminaries/CohomologyOfSheaves#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOfSheaves#Invertible objects",
+  "Preliminaries/CohomologyOnSites#Derived tensor products",
+  "Preliminaries/CohomologyOnSites#Derived pullback and pushforward",
+  "Preliminaries/CohomologyOnSites#Derived internal Hom",
+  "Preliminaries/CohomologyOnSites#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOnSites#Unbounded complexes and derived limits",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Commutative algebra"
+from = [
+  "Preliminaries/CommutativeAlgebra#Modules, ideals and linear algebra",
+  "Preliminaries/CommutativeAlgebra#Localization and spectra",
+  "Preliminaries/CommutativeAlgebra#Tensor products and base change",
+  "Preliminaries/CommutativeAlgebra#Polynomial and graded rings",
+  "Preliminaries/CommutativeAlgebra#Finite presentation",
+  "Preliminaries/CommutativeAlgebra#Further results",
+  "Preliminaries/Fields",
+  "Preliminaries/CommutativeAlgebra#Flat modules",
+  "Preliminaries/CommutativeAlgebra#Integral and finite extensions",
+  "Preliminaries/CommutativeAlgebra#Dimension theory",
+  "Preliminaries/CommutativeAlgebra#Regular sequences, depth and Cohen–Macaulay modules",
+  "Preliminaries/CommutativeAlgebra#Regular local rings",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Smooth and Henselian algebras"
+from = [
+  "Preliminaries/CommutativeAlgebra#Differentials, smooth and étale algebras",
+  "Preliminaries/CommutativeAlgebra#Completion and Henselian rings",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Derived algebra over a ring"
+from = [
+  "Preliminaries/MoreOnAlgebra",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Differential graded algebra"
+from = [
+  "Preliminaries/DifferentialGradedAlgebra",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Divided powers and Tate resolutions"
+from = [
+  "Preliminaries/DividedPowerAlgebra",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Dualizing complexes over a ring"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/DualizingComplexes",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Triangulated categories"
+title = "Triangulated categories and generation"
+from = [
+  "TriangulatedCategories",
+  "TriangulatedCategories/Generation",
+  "TriangulatedCategories/Linear",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Triangulated categories"
+title = "Mates and the 2-category of triangulated categories"
+from = [
+  "TriangulatedCategories/TwoCategory",
+  "TriangulatedCategories/Mates",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Triangulated categories"
+title = "Verdier quotients"
+from = [
+  "TriangulatedCategories/VerdierLocalization",
+  "TriangulatedCategories/OrthogonalDecomposition",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Triangulated categories"
+title = "Recollements and weak approximability"
+from = [
+  "TriangulatedCategories/TStructure",
+  "TriangulatedCategories/PreferredEquivalence",
+  "TriangulatedCategories/WeakApproximability",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Schemes and quasi-coherent sheaves"
+from = [
+  "SchemeTheory/Schemes",
+  "SchemeTheory/ConstructionsOfSchemes",
+  "SchemeTheory/PropertiesOfSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Topologies and descent"
+from = [
+  "SchemeTheory/TopologiesOnSchemes",
+  "SchemeTheory/Descent",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Morphisms of schemes"
+from = [
+  "SchemeTheory/MorphismsOfSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Cohomology of schemes and limits"
+from = [
+  "SchemeTheory/CohomologyOfSchemes",
+  "SchemeTheory/LimitsOfSchemes",
+  "SchemeTheory/FunctorsAndMorphisms",
+  "SchemeTheory/AdequateModules",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Divisors and blowups"
+from = [
+  "SchemeTheory/Divisors",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Families of schemes and étale localization"
+from = [
+  "SchemeTheory/MoreOnMorphisms",
+  "SchemeTheory/MoreOnFlatness",
+  "SchemeTheory/EtaleMorphismsOfSchemes",
+  "SchemeTheory/EtaleCohomology",
+  "SchemeTheory/ProEtaleCohomology",
+  "SchemeTheory/FundamentalGroupsOfSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Groupoid schemes"
+from = [
+  "SchemeTheory/GroupoidSchemes",
+  "SchemeTheory/MoreOnGroupoidSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Formal geometry and surfaces"
+from = [
+  "SchemeTheory/DeRhamCohomology",
+  "SchemeTheory/LocalCohomology",
+  "SchemeTheory/AlgebraicAndFormalGeometry",
+  "SchemeTheory/ResolutionOfSurfaces",
+  "SchemeTheory/SemistableReduction",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Cycles and intersections"
+from = [
+  "SchemeTheory/ChowHomologyAndChernClasses",
+  "SchemeTheory/IntersectionTheory",
+  "SchemeTheory/RelativeCycles",
+  "SchemeTheory/WeilCohomologyTheories",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Varieties and curves"
+from = [
+  "SchemeTheory/Varieties",
+  "SchemeTheory/DiscriminantsAndDifferents",
+  "SchemeTheory/AlgebraicCurves",
+  "SchemeTheory/PicardSchemesOfCurves",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
+title = "Toric schemes"
+from = [
+  "Preliminaries/ConvexGeometry",
+  "SchemeTheory/ToricSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Algebraic spaces and their morphisms"
+from = [
+  "AlgebraicSpaceTheory/AlgebraicSpaces",
+  "AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces",
+  "AlgebraicSpaceTheory/MorphismsOfAlgebraicSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Decent algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/DecentAlgebraicSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Descent and groupoids in algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/TopologiesOnAlgebraicSpaces",
+  "AlgebraicSpaceTheory/DescentAndAlgebraicSpaces",
+  "AlgebraicSpaceTheory/GroupoidsInAlgebraicSpaces",
+  "AlgebraicSpaceTheory/MoreOnGroupoidsInSpaces",
+  "AlgebraicSpaceTheory/Bootstrap",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Families of algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/MoreOnMorphismsOfSpaces",
+  "AlgebraicSpaceTheory/FlatnessOnAlgebraicSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Divisors and cycles on algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/DivisorsOnAlgebraicSpaces",
+  "AlgebraicSpaceTheory/AlgebraicSpacesOverFields",
+  "AlgebraicSpaceTheory/ChowGroupsOfSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Cohomology of algebraic spaces and limits"
+from = [
+  "AlgebraicSpaceTheory/CohomologyOfAlgebraicSpaces",
+  "AlgebraicSpaceTheory/LimitsOfAlgebraicSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
+title = "Glueing and formal algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/PushoutsOfAlgebraicSpaces",
+  "AlgebraicSpaceTheory/SimplicialSpaces",
+  "AlgebraicSpaceTheory/FormalAlgebraicSpaces",
+  "AlgebraicSpaceTheory/AlgebraizationOfFormalSpaces",
+  "AlgebraicSpaceTheory/ResolutionOfSurfacesRevisited",
+  "AlgebraicSpaceTheory/ToricSpaces",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "The derived category of a scheme"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfSchemes",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "The derived category of an algebraic space"
+from = [
+  "DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "Weak approximability in geometry"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/WeakApproximability",
+  "DerivedCategoriesInGeometry/AlgebraicSpace/PreferredEquivalence",
+  "DerivedCategoriesInGeometry/AlgebraicSpace/WeakApproximability",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "Derived categories of varieties"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfVarieties",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "Relatively perfect complexes"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/RelativelyPerfect",
+  "TopicsForDerivedCategoriesInGeometry/RelativelyQuasiPerfect",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "Perfect complexes"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/Perfectness",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
+title = "Base change"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/BaseChange",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Duality"
+title = "Duality for schemes"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/DualityForSchemes",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Duality"
+title = "Duality for algebraic spaces"
+from = [
+  "DerivedCategoriesInGeometry/AlgebraicSpace/DualityForSpaces",
+  "TopicsForDerivedCategoriesInGeometry/Duality",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Duality"
+title = "Derived reflexivity"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/Reflexivity",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Duality"
+title = "Canonical divisors"
+from = [
+  "DerivedCategoriesInGeometry/Scheme/CanonicalDivisors",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Fourier–Mukai theory"
+title = "Integral transforms and base change"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Integral transforms",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Base change",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Fourier–Mukai theory"
+title = "Equivalences and the openness of their locus"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Equivalences",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Openness of the Fourier–Mukai locus",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#The main theorems",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Fourier–Mukai theory"
+title = "Fourier–Mukai invariants"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Invariants of Fourier–Mukai partners",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Fourier–Mukai theory"
+title = "Partners over a field"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Partners over a field",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Projective schemes",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Determinantal partners",
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Further results",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Fourier–Mukai theory"
+title = "Examples of Fourier–Mukai partners"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Examples",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Singularities"
+title = "Complete intersections"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Local rings",
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Complete intersections",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Singularities"
+title = "Singularity categories"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Singularity categories",
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Examples",
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Further results",
+]
+
+[[chapter]]
+part = "Topics in geometry"
+area = "Singularities"
+title = "Bondal–Orlov localization"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Rational singularities",
+  "TopicsForDerivedCategoriesInGeometry/DirectImageLocalization",
+]

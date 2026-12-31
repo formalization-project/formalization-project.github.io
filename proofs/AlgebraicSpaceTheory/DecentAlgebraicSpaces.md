@@ -1,6 +1,6 @@
 ## AlgebraicGeometry.Space.surjOn_fibrePoints_baseChange 8af071cc7a
 
-Let `w ∈ F_{x, z}`, that is, a point of `|W|` with image `x` in `|X|` and `z` in `|Z|`. Since `z` is the image of `z'`, the points `w ∈ |W|` and `z' ∈ |Z'|` have the same image in `|Z|`. As `W' = W ×_Z Z'`, [[exists_points_of_isPullback]] gives a point `w' ∈ |W'|` with image `w` in `|W|` and `z'` in `|Z'|`.
+Let `w ∈ F_{x, z}`, that is, a point of `|W|` with image `x` in `|X|` and `z` in `|Z|`. Since `z` is the image of `z'`, the points `w ∈ |W|` and `z' ∈ |Z'|` have the same image in `|Z|`. As `W' = W ×_Z Z'`, there is [[a point of the fibre product over them|exists_points_of_isPullback]], that is, a point `w' ∈ |W'|` with image `w` in `|W|` and `z'` in `|Z'|`.
 
 The map `W' ⟶ X` is the composite of `W' ⟶ W` and `W ⟶ X`, so it sends `w'` to the image of `w`, which is `x`. Hence `w' ∈ F_{x, z'}`, and `w'` is mapped to `w`.
 
@@ -21,16 +21,6 @@ Since `g` is quasi-finite at `z`, the local homomorphism `𝒪_{Y,y} ⟶ 𝒪_{Z
 Denote the square by `p : W ⟶ X`, `q : W ⟶ Z`, `f : X ⟶ Y` and `g : Z ⟶ Y`. The morphism `q` is a base change of `f`, so it is of finite type by [[isFiniteType_isStableUnderBaseChange]]. By [[finite_setOf_mapsTo_and_isQuasiFiniteAt]], only finitely many points of `|W|` over `z` are points at which `q` is quasi-finite.
 
 It remains to see that every `w ∈ |W|` over `x` and `z` is such a point. By [[setOf_isQuasiFiniteAt_eq_preimage_of_isPullback]], the morphism `q` is quasi-finite at `w` if and only if `f` is quasi-finite at the image of `w` in `|X|`. This image is `x`, and `f` is quasi-finite at `x` by assumption.
-
-## AlgebraicGeometry.Space.stacksSober_points_of_isDecentSpace 16b3e72730
-
-Let `X` be a decent algebraic space over `S`. The space `|X|` is Kolmogorov by [[t0Space_points_of_isDecentSpace]]. In a Kolmogorov space an irreducible closed subset has at most one generic point, so it remains to find a generic point of every irreducible closed subset `T ⊆ |X|`.
-
-Let `Z ⊆ X` be the reduced closed subspace supported on `T`, see [[isClosedSubspace_reducedClosedSubspace]]. By [[isEmbedding_pointsMap_of_isImmersion]] and [[range_pointsMap_ι_reducedClosedSubspace]], the map `|Z| ⟶ |X|` is a homeomorphism onto the closed subset `T`. The inclusion of `Z` is representable, so `Z` is decent by [[isDecentSpace_of_relativelyRepresentable]]. By [[exists_denseRange_isRepresentable_isOpenSubspace_of_isDecentSpace]] there is a dense open subspace `G ⊆ Z` which is a scheme.
-
-Let `R ⊆ |X|` be the image of `|G|`. Since `|G|` is dense in `|Z|`, the closure of `R` is `T`. The inclusion of `G` into `X` is an immersion, so `R` with the subspace topology is homeomorphic to `|G|`, the underlying space of a scheme. Hence every irreducible closed subset of `R` has a generic point.
-
-The set `R` is non-empty and irreducible, because its closure `T` is. So `R` has a generic point `ξ`. The closure of `ξ` in `|X|` contains `R`, hence it contains the closure `T` of `R`; it lies in `T` because `ξ ∈ T` and `T` is closed. Therefore `ξ` is a generic point of `T`.
 
 ## AlgebraicGeometry.Space.exists_jacobson_atlas_iff_jacobsonSpace_points 74baf614cb
 

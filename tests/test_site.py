@@ -1,9 +1,14 @@
 """Tests of the reader and of the renderer: `python3 -m unittest`."""
+import tempfile
 import unittest
+from pathlib import Path
+from types import SimpleNamespace
 
 from sitegen.formula import formula
 from sitegen.lean import parse
-from sitegen.text import Renderer, key, opening, statement, title, typeset, without_credits
+from sitegen.library import Library
+from sitegen.pages import Site
+from sitegen.text import Renderer, cited, in_words, key, opening, statement, title, typeset, without_credits
 from sitegen.typed import tikzcd
 
 SOURCE = '''module
@@ -159,6 +164,98 @@ class Rendering(unittest.TestCase):
         out = self.r.render("\\begin{displaymath}\\begin{tikzcd} A \\arrow[r, \"f\"] & B \\end{tikzcd}\\end{displaymath}")
         self.assertIn(">f</span>", out)
         self.assertEqual(out.count("marker-end"), 1)
+
+
+class InWords(unittest.TestCase):
+    """What stands for a citation of a later result fits the sentence."""
+
+    def test_words_fit_the_sentence(self):
+        said = "the theorem that X is open"
+        for before, expected in (("<p>It holds by ", said), ("<p>", "The theorem that X is open"), ("<p>So it is. ", "The theorem that X is open"),
+                                 ("<p>Then X is dense ", f"(by {said})"), ("<p>Then X is dense (", f"by {said}"), ("<p>By 3, ", said),
+                                 ("<p>By <a>Lemma 2</a> and ", said)):
+            self.assertEqual(in_words(before, said), expected)
+
+
+class Cited(unittest.TestCase):
+    """A citation behind a word is in brackets, or joined to the thing that it defines."""
+
+    def test_brackets(self):
+        a, b = '<a href="/result/x/">Theorem 1.2.3</a>', '<a href="/result/y/">the finiteness of <span>X</span></a>'
+        for before, expected in ((f"<p>K is perfect {a}. Hence", f"<p>K is perfect ({a}). Hence"), (f"<p>By {a}, X is", None),
+                                 (f"<p>It is finite {b}, and", f"<p>It is finite ({b}), and"), (f"<p>Assume {a}.", None),
+                                 (f"<p>It is finite {a}, {b}.", f"<p>It is finite ({a}, {b})."), (f"<p>Hence, {a} applies.", None),
+                                 (f"<p>The functor {a} is full.", f"<p>The functor of {a} is full."), (f"<p>Done</p><p>By {a}, X", None),
+                                 (f"<p>It is finite ({a}), {b}.", f"<p>It is finite ({a}, {b})."),
+                                 (f"<p>(e.g. finite {a})", f"<p>(e.g. finite, {a})")):
+            self.assertEqual(cited(before), expected or before)
+
+
+class Renaming(unittest.TestCase):
+    """A result that is renamed keeps its earlier address."""
+
+    @staticmethod
+    def site(source, known=None):
+        file = parse("A/B", source)
+        section = SimpleNamespace(files=[file])
+        library = SimpleNamespace(chapters=[SimpleNamespace(sections=[section])], numbers={}, cited={})
+        return Site(library, "", "", {}, addresses=known)
+
+    HEAD = "module\n\n/-!\n# Title\n-/\n\n@[expose] public section\n\n"
+
+    def test_by_statement_and_by_source(self):
+        before = self.site(self.HEAD + '/-- Text. -/\n@[paper GL26 "a"]\ntheorem old (n : Nat) : n = n := rfl\n').addresses
+        for theorem, label in (("new (n : Nat) : n = n", "b"), ("new (n : Int) : n = n", "a")):
+            after = self.site(self.HEAD + f'/-- Text. -/\n@[paper GL26 "{label}"]\ntheorem {theorem} := rfl\n', before)
+            self.assertEqual(after.renamed, {"old": "new"})
+            self.assertEqual(self.site(self.HEAD + f'/-- Text. -/\n@[paper GL26 "{label}"]\ntheorem {theorem} := rfl\n',
+                                       after.addresses).renamed, {"old": "new"})
+        self.assertEqual(self.site(self.HEAD + '/-- Text. -/\n@[paper GL26 "c"]\ntheorem x : True := trivial\n', before).renamed, {})
+
+
+class Contents(unittest.TestCase):
+    """The table of contents follows the folders of the library."""
+
+    SECTIONS = '[[folder]]\npath = "A/Old"\nsections = [["All", \'\']]\n\n[[folder]]\npath = "A/Base"\nsections = [["All", \'\']]\n'
+    CONTENTS = ('[[chapter]]\npart = "P"\narea = "P"\ntitle = "First"\nfrom = ["A/Base"]\n\n'
+                '[[chapter]]\npart = "P"\narea = "P"\ntitle = "Second"\nfrom = ["A/Old"]\n')
+
+    def library(self, files):
+        with tempfile.TemporaryDirectory() as folder:
+            root = Path(folder)
+            (root / "sections.toml").write_text(self.SECTIONS)
+            (root / "contents.toml").write_text(self.CONTENTS)
+            (root / "folders.tsv").write_text("A/Base\tbase\nA/Old\tone two\n")
+            for name in ("sources.toml", "FORMALIZATION.md", "scripts/source_table.py", "results/COVERAGE.md"):
+                (root / name).parent.mkdir(exist_ok=True)
+                (root / name).write_text("")
+            for path, (needs, names) in files.items():
+                target = root / "library" / f"{path}.lean"
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text("module\n\n" + "".join(f"public import {n}\n" for n in needs) + "\n/-!\n# Title\n-/\n\n@[expose] public section\n\n"
+                                  + "".join(f"/-- Text. -/\ntheorem {n} : True := trivial\n\n" for n in names))
+            found = Library(root, root / "sections.toml", root / "contents.toml", root / "folders.tsv")
+            return {c.title: [f.path for s in c.sections for f in s.files] for c in found.chapters}, found.changes
+
+    def test_as_listed(self):
+        self.assertEqual(self.library({"A/Base/X": ([], ["base"]), "A/Old/Y": (["A.Base.X"], ["one", "two"])}),
+                         ({"First": ["A/Base/X"], "Second": ["A/Old/Y"]}, []))
+
+    def test_renamed_folder_keeps_its_chapter(self):
+        chapters, changes = self.library({"A/Base/X": ([], ["base"]), "A/New/Y": (["A.Base.X"], ["one", "two"])})
+        self.assertEqual(chapters, {"First": ["A/Base/X"], "Second": ["A/New/Y"]})
+        self.assertEqual(len(changes), 1)
+
+    def test_new_folder_is_a_chapter_of_its_own(self):
+        chapters, changes = self.library({"A/Base/X": ([], ["base"]), "A/Old/Y": ([], ["one"]),
+                                          "A/Fresh/Z": (["A.Base.X"], ["three"])})
+        self.assertEqual(chapters, {"First": ["A/Base/X"], "Second": ["A/Old/Y"], "Fresh": ["A/Fresh/Z"]})
+        self.assertEqual(len(changes), 1)
+
+    def test_removed_folder(self):
+        chapters, changes = self.library({"A/Base/X": ([], ["base"])})
+        self.assertEqual(chapters, {"First": ["A/Base/X"]})
+        self.assertEqual(len(changes), 1)
 
 
 if __name__ == "__main__":
