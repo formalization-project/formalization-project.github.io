@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 43.2.6 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/perfect-complexes/">43. Perfect complexes</a> › <a href="/chapter/perfect-complexes/the-perfect-and-regular-loci/">43.2 The perfect and regular loci</a></p>
+<h1>Lemma 43.2.6 <span class=ref><a href="/bibliography/Lan26g/">[Lan26g, Lemma 3.6]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a Noetherian algebraic space.  If <span class="m">D^b_{\operatorname{coh}}(X)</span> admits a classical generator, then <span class="m">\operatorname{reg}(X)</span> is open.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/RegularLocus.lean#L83">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Choose a classical generator <span class="m">G</span> for <span class="k"><span class="m">D^b_{\operatorname{coh}}(X)</span>.</span> Pick an étale presentation <span class="m">s\colon U \to X</span> from an affine scheme. By [Lank 2026, Proposition 1.4],</p><div class="M">\mathbf{L}s^\ast \colon D^b_{\operatorname{coh}}(X) \to D^b_{\operatorname{coh}}(U)</div><p>is essentially dense. Hence, <span class="m">\mathbf{L}s^\ast G</span> is a classical generator for <span class="k"><span class="m">D^b_{\operatorname{coh}}(U)</span>.</span> By [<a href="/bibliography/IT19/">IT19</a>, Lemma 2.9], <span class="m">\operatorname{reg}(U)</span> is open. By <a href="/result/DCAG.AlgebraicSpace.tfae_mem_regularLocus/">Remark 3.5</a>, <span class="k"><span class="m">|s|(\operatorname{reg}(U))=\operatorname{reg}(X)</span>.</span> Since <span class="m">s</span> is étale, <span class="m">|s|</span> is an open morphism. This completes the proof.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Perfectness.isJ1_of_generates_singularityCategory/">‹ Theorem 43.2.5</a><a rel="next" href="/result/DCAG.Perfectness.isRegularSpace_iff_perf_eq_dbCoh/">Lemma 43.2.7 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2043.2.6&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Perfectness.isOpen_regularLocus_of_exists_triangEnvelope_singleton_eq/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/RegularLocus.lean%23L83%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

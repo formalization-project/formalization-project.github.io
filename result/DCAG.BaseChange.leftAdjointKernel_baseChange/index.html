@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Proposition 49.2.18 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#fourier-mukai-theory">Fourier–Mukai theory</a> › <a href="/chapter/integral-transforms-and-base-change/">49. Integral transforms and base change</a> › <a href="/chapter/integral-transforms-and-base-change/base-change/">49.2 Base change</a></p>
+<h1>Proposition 49.2.18 <span class=ref><a href="/bibliography/GL26/">[GL26, Proposition 9.6]</a></span></h1><div class="statement"><p>The formation of the left-adjoint kernel (9.12) commutes with quasi-affine base change.  Precisely: Consider <a href="/result/DCAG.BaseChange.IsFMCubeSetup/">Setup 2.20</a> with <span class="m">t</span> quasi-affine.  Let <span class="m">K\in D_{\operatorname{qc}}(Y_1\times_{S} Y_2)</span> be pseudocoherent and relatively perfect over <span class="k"><span class="m">Y_1</span>.</span>  Then <span class="k"><span class="m">(K^\ell)_T\cong (K_T)^\ell</span>,</span> and this is a bounded pseudocoherent complex; let us denote it by <span class="k"><span class="m">K_T^\ell</span>.</span>  Therefore, we have <span class="m">\Phi_{K_T^\ell}\dashv \Phi_{K_T}</span> on <span class="k"><span class="m">D_{\operatorname{qc}}</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/BaseChange/Adjoints/AdjointKernel.lean#L336">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/DCAG.Duality.nonempty_upperTimes_iso_upperShriek_of_isProperHom/">Lemma 2.22</a>, we have <span class="m">b^\times \cong b^!</span> on <span class="m">D_{\operatorname{qc}}</span> for any proper morphism <span class="m">b</span> of Noetherian algebraic spaces. By <a href="/result/DCAG.BaseChange.isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae/">Theorem 6.16</a>, <span class="m">\mathbf{L} (t^\prime)^\ast K</span> is relatively perfect over <span class="k"><span class="m">Y_1 \times_{S} T</span>.</span> The isomorphism <span class="m">(K^\ell)_T\cong (K_T)^\ell</span> means</p><div class="M">\mathbf{L} (t^\prime)^\ast ( \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} ( K, (p_1)^! \mathcal{O}_{Y_1})) \cong \operatorname{\mathbf{R}\mathcal{H}\! \mathit{om}} ( \mathbf{L} (t^\prime)^\ast K, (q_1)^! \mathcal{O}_{Y_1\times_{S} T}),</div><p>which holds by <a href="/result/DCAG.BaseChange.isIso_relativeDualBaseChange_of_isFlat/">Lemma 9.2</a>. Thus, from <a href="/result/DCAG.BaseChange.exists_adjunction_leftAdjointKernel/">Lemma 9.5</a> we obtain that <span class="m">K^\ell_T</span> is bounded pseudocoherent and that <span class="m">\Phi_{K_T^\ell}\dashv \Phi_{K_T}</span> on <span class="k"><span class="m">D_{\operatorname{qc}}</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.BaseChange.rightAdjointKernel_baseChange/">‹ Proposition 49.2.17</a><a rel="next" href="/result/DCAG.BaseChange.dbCoh_obj_of_rightAdjointKernel/">Corollary 49.2.19 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Proposition%2049.2.18&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.BaseChange.leftAdjointKernel_baseChange/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/BaseChange/Adjoints/AdjointKernel.lean%23L336%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

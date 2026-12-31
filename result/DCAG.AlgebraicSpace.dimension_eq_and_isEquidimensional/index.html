@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 31.9.27 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/">31. Algebraic spaces and their morphisms</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/local-properties/">31.9 Local properties</a></p>
+<h1>Lemma 31.9.27 <span class=ref><a href="/bibliography/Lan26k/">[Lan26k, Lemma 6.13]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a nonempty algebraic space finitely presented over a field <span class="k"><span class="m">k</span>.</span> If there exists an integer <span class="m">e</span> such that <span class="m">\dim_z^{\mathrm{loc}}(X) = e</span> for every closed point <span class="k"><span class="m">z \in |X|</span>,</span> then <span class="m">\dim X = e</span> and <span class="m">X</span> is equidimensional.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/CohenMacaulay/Equidimensional.lean#L65">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Fix <span class="k"><span class="m">x\in|X|</span>.</span> Choose an étale germ <span class="m">(U,u)\to(X,x)</span> with <span class="m">U</span> affine. For each irreducible component <span class="m">Z</span> of <span class="m">U</span> containing <span class="k"><span class="m">u</span>,</span> <a href="/result/DCAG.AlgebraicSpace.topologicalKrullDim_le_dimension/">Lemma 2.4</a>(3) yields some <span class="m">v\in Z</span> mapping to a closed point <span class="m">z\in|X|</span> where <span class="k"><span class="m">\dim(\mathcal{O}_{U,v})=\dim Z</span>.</span> By <a href="/result/AlgebraicGeometry.Space.localRingDepth/">Definition 3.4</a>, the hypothesis implies <span class="k"><span class="m">\dim Z=\dim_z^{\mathrm{loc}}(X)=e</span>.</span> Hence, every irreducible component of <span class="m">U</span> containing <span class="m">u</span> has dimension <span class="k"><span class="m">e</span>.</span> Applying <a href="/result/AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen/">Theorem 29.1.2</a>, it follows that <span class="k"><span class="m">\dim_x(X)=\dim_u(U)=e</span>.</span> As <span class="m">x</span> was arbitrary, <span class="m">\dim X=e</span> and <span class="m">X</span> is equidimensional.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.AlgebraicSpace.EtaleGerm/">‹ Definition 31.9.26</a><a rel="next" href="/result/DCAG.AlgebraicSpace.isEquidimensional_of_isCohenMacaulay/">Lemma 31.9.28 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2031.9.27&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.AlgebraicSpace.dimension_eq_and_isEquidimensional/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/CohenMacaulay/Equidimensional.lean%23L65%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

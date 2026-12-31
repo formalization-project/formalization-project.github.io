@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Remark 3.2: the cone and cocone triangles of a composition — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-1">Preliminaries</a> › <a href="/browse/#triangulated-categories">Triangulated categories</a> › <a href="/chapter/recollements-and-weak-approximability/">19. Recollements and weak approximability</a> › <a href="/chapter/recollements-and-weak-approximability/recollements-and-glued-t-structures/">19.4 Recollements and glued t-structures</a></p>
+<h1>Remark 3.2: the cone and cocone triangles of a composition</h1><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/WeakApproximability/Octahedron.lean">Lean source</a></p><article class="small" id="DCAG.WeakApproximability.exists_distTriang_cones_comp"><p class="lean"><span class="kind">theorem</span> <a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/WeakApproximability/Octahedron.lean#L78">DCAG.WeakApproximability.exists_distTriang_cones_comp</a> <a class="ref" href="/result/DCAG.WeakApproximability.exists_distTriang_cones_comp/">Remark 19.4.7</a></p><div class="statement"><p>Choose distinguished triangles <span class="k"><span class="m">X\xrightarrow{f} Y\to C_f\to X[1]</span>,</span> <span class="m">Y\xrightarrow{g} Z\xrightarrow{p_g} C_g\to Y[1]</span> and <span class="k"><span class="m">X\xrightarrow{gf} Z\xrightarrow{p_{gf}} C_{gf}\to X[1]</span>.</span> There is a distinguished triangle <span class="m">C_f\to C_{gf}\xrightarrow{h} C_g\to C_f[1]</span> with <span class="k"><span class="m">h\circ p_{gf} = p_g</span>.</span></p></div></article><article class="small" id="DCAG.WeakApproximability.exists_distTriang_cocones_comp"><p class="lean"><span class="kind">theorem</span> <a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/WeakApproximability/Octahedron.lean#L108">DCAG.WeakApproximability.exists_distTriang_cocones_comp</a> <a class="ref" href="/result/DCAG.WeakApproximability.exists_distTriang_cocones_comp/">Remark 19.4.8</a></p><div class="statement"><p>Let <span class="m">X\xrightarrow{f} Y\xrightarrow{g} Z</span> be composable. […] Choose distinguished triangles <span class="k"><span class="m">F_f\to X\xrightarrow{f} Y\to F_f[1]</span>,</span> <span class="m">F_g\to Y\xrightarrow{g} Z\to F_g[1]</span> and <span class="k"><span class="m">F_{gf}\to X\xrightarrow{gf} Z\to F_{gf}[1]</span>.</span> There is a distinguished triangle <span class="k"><span class="m">F_f\to F_{gf}\to F_g\to F_f[1]</span>.</span> Indeed, take the distinguished triangle <span class="m">C_f\to C_{gf}\xrightarrow{h} C_g\to C_f[1]</span> and shift by <span class="k"><span class="m">[-1]</span>.</span> Here we use that <span class="k"><span class="m">F_? \cong C_?[-1]</span>.</span></p></div></article>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Remark%203.2%3A%20the%20cone%20and%20cocone%20triangles%20of%20a%20composition&amp;body=Page%3A%20https%3A//formalization-project.github.io/TriangulatedCategories/WeakApproximability/Octahedron/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/WeakApproximability/Octahedron.lean%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

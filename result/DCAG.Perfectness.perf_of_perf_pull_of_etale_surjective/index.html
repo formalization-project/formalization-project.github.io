@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 43.1.6 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/perfect-complexes/">43. Perfect complexes</a> › <a href="/chapter/perfect-complexes/pointwise-criteria/">43.1 Pointwise criteria</a></p>
+<h1>Lemma 43.1.6 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 3.5 (second claim)]</a></span></h1><div class="statement"><p>Moreover, for any algebraic space <span class="k"><span class="m">X</span>,</span> any \'{e}tale surjective morphism <span class="m">s\colon U \to X</span> of algebraic spaces and any <span class="k"><span class="m">E\in D(X)</span>,</span> if <span class="m">\mathbf{L}s^\ast E</span> is perfect in <span class="k"><span class="m">D(U)</span>,</span> then <span class="m">E</span> is perfect.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/Locality/Etale.lean#L143">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/AlgebraicGeometry.SmallEtale.isPerfectSmallEtale_of_isPerfectZariski/">Theorem 39.1.9</a>, perfectness of complexes can be detected on the small Zariski site or small étale site of a scheme. Let <span class="m">E\in D(X)</span> be perfect. Choose any étale presentation <span class="k"><span class="m">s\colon U \to X</span>.</span> By the preservation of perfect complexes by the derived pullback along a morphism of ringed sites, <span class="m">\mathbf{L}s^\ast E</span> is perfect. We check the converse.</p><p>We prove the second claim, which contains the converse. Let <span class="m">X</span> be any algebraic space, and let <span class="m">s\colon U \to X</span> be an étale surjective morphism of algebraic spaces such that <span class="m">\mathbf{L}s^\ast E</span> is perfect in <span class="m">D(U)</span> (e.g. an étale presentation). Choose an étale morphism <span class="m">t\colon V \to X</span> from a scheme <span class="k"><span class="m">V</span>.</span> Consider the projections <span class="m">p\colon V\times_X U \to V</span> and <span class="m">q\colon V\times_X U \to U</span> from the fiber product. Since <span class="m">\mathbf{L}s^\ast E</span> is perfect, it follows that <span class="m">\mathbf{L}(s\circ q)^\ast E</span> is perfect. Hence, <span class="m">\mathbf{L}(t\circ p)^\ast E</span> is perfect. Let <span class="m">r\colon W \to V\times_X U</span> be a surjective étale morphism from a scheme <span class="k"><span class="m">W</span>.</span> Then <span class="m">\mathbf{L}(t\circ p \circ r)^\ast E</span> is perfect. However, <span class="m">p\circ r</span> is an étale covering of <span class="m">V</span> in <span class="k"><span class="m">X_{\textrm{étale}}</span>,</span> and so <span class="m">\mathbf{L}t^\ast E</span> is perfect the étale localization of the small étale topos, <a href="/result/AlgebraicGeometry.RingedSite.IsPerfectComplex/">Definition 9.5.42</a>.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Perfectness.homBounded_of_fibreBounded/">‹ Lemma 43.1.5</a><a rel="next" href="/result/DCAG.Perfectness.perf_iff_exists_isEtalePresentation_perf_pull/">Lemma 43.1.7 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2043.1.6&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Perfectness.perf_of_perf_pull_of_etale_surjective/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/Locality/Etale.lean%23L143%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

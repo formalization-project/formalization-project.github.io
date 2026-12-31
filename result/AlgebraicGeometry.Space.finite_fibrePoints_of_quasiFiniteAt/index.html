@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 32.1.6 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/decent-algebraic-spaces/">32. Decent algebraic spaces</a> › <a href="/chapter/decent-algebraic-spaces/points-of-algebraic-spaces/">32.1 Points of algebraic spaces</a></p>
+<h1>Theorem 32.1.6</h1><div class="statement"><p>Only finitely many points of <span class="m">W=X\times _{Y}Z</span> lie above <span class="m">x</span> and <span class="m">z</span> if <span class="m">Z\to Y</span> is quasi-finite at <span class="k"><span class="m">z</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/DecentAlgebraicSpaces/PointsOfFibresSchemes.lean#L298">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Let <span class="m">g\colon Z\to Y</span> be the lower horizontal morphism and <span class="k"><span class="m">y=g(z)</span>.</span> By <a href="/result/AlgebraicGeometry.Space.finite_fibrePoints_of_finite_residueField_right/">Theorem 32.1.5</a> it suffices that the extension <span class="m">\kappa (y)\subset \kappa (z)</span> is finite.</p><p>Since <span class="m">g</span> is quasi-finite at <span class="k"><span class="m">z</span>,</span> the local homomorphism <span class="m">\mathcal{O}_{Y,y}\to \mathcal{O}_{Z,z}</span> is quasi-finite. The quotient map <span class="m">\mathcal{O}_{Z,z}\to \kappa (z)</span> is finite, hence quasi-finite, and so the composite <span class="m">\mathcal{O}_{Y,y}\to \kappa (z)</span> is quasi-finite. It factors through <span class="k"><span class="m">\kappa (y)</span>,</span> so <span class="m">\kappa (z)</span> is quasi-finite over <span class="k"><span class="m">\kappa (y)</span>.</span> A quasi-finite algebra over a field is a finite-dimensional vector space, which proves the claim.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/AlgebraicGeometry.Space.finite_fibrePoints_of_finite_residueField_right/">‹ Theorem 32.1.5</a><a rel="next" href="/result/AlgebraicGeometry.Space.finite_fibrePoints_of_mono_of_isQuasiFiniteAt/">Theorem 32.1.7 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Theorem%2032.1.6&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/AlgebraicGeometry.Space.finite_fibrePoints_of_quasiFiniteAt/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/DecentAlgebraicSpaces/PointsOfFibresSchemes.lean%23L298%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

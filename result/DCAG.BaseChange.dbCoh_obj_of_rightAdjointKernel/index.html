@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corollary 49.2.19 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#fourier-mukai-theory">Fourier–Mukai theory</a> › <a href="/chapter/integral-transforms-and-base-change/">49. Integral transforms and base change</a> › <a href="/chapter/integral-transforms-and-base-change/base-change/">49.2 Base change</a></p>
+<h1>Corollary 49.2.19 <span class=ref><a href="/bibliography/GL26/">[GL26, Corollary 9.4 (restriction to <span class="k"><span class="m">D^{b}_{\mathrm{coh}}</span>)</span>]</a></span></h1><div class="statement"><p>Let <span class="m">f_i\colon Y_i\to S</span> be proper flat morphisms of Noetherian algebraic spaces with <span class="k"><span class="m">i=1,2</span>.</span>  Suppose <span class="m">K\in D_{\operatorname{qc}}(Y_1\times_{S} Y_2)</span> is pseudocoherent and relatively perfect over each <span class="k"><span class="m">Y_i</span>.</span>  The integral transform <span class="m">\Phi_{K^r}\colon D_{\operatorname{qc}}(Y_2)\to D_{\operatorname{qc}}(Y_1)</span> from <a href="/result/DCAG.BaseChange.exists_adjunction_rightAdjointKernel/">Proposition 9.3 (1)</a> restricts to <span class="k"><span class="m">D^b_{\operatorname{coh}}</span>.</span>  Therefore, <span class="m">\Phi_K\dashv\Phi_{K^r}</span> on <span class="k"><span class="m">D^b_{\operatorname{coh}}</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/BaseChange/Adjoints/AdjointKernel.lean#L438">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Since <span class="m">K</span> is <span class="m">p_2</span>-quasi-perfect, <a href="/result/DCAG.RelativelyQuasiPerfect.isQuasiPerfect_qcHom_upperTimes/">Lemma 5.10</a> implies that <span class="m">K^r</span> is <span class="m">p_2</span>-quasi-perfect. Hence, by <a href="/result/DCAG.BaseChange.isRelativelyPerfect_iff_transformOver_preserves/">Corollary 1.4</a>, both <span class="m">\Phi_K</span> and <span class="m">\Phi_{K^r}</span> preserve <span class="k"><span class="m">D_{\operatorname{coh}}^b</span>.</span> Therefore, the adjunction <span class="m">\Phi_K\dashv\Phi_{K^r}</span> on <span class="m">D_{\operatorname{qc}}</span> coming from <a href="/result/DCAG.BaseChange.exists_adjunction_rightAdjointKernel/">Proposition 9.3 (1)</a> restricts to an adjunction on <span class="k"><span class="m">D^b_{\operatorname{coh}}</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.BaseChange.leftAdjointKernel_baseChange/">‹ Proposition 49.2.18</a><a rel="next" href="/result/DCAG.BaseChange.dbCoh_obj_of_adjunction_transformOver/">Theorem 49.2.20 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Corollary%2049.2.19&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.BaseChange.dbCoh_obj_of_rightAdjointKernel/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/BaseChange/Adjoints/AdjointKernel.lean%23L438%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

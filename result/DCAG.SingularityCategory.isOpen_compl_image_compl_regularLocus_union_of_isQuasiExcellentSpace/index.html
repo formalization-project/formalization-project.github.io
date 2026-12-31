@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corollary 55.1.15 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#singularities">Singularities</a> › <a href="/chapter/singularity-categories/">55. Singularity categories</a> › <a href="/chapter/singularity-categories/singularity-categories/">55.1 Singularity categories</a></p>
+<h1>Corollary 55.1.15 <span class=ref><a href="/bibliography/Lan26g/">[Lan26g, Corollary 8.2 (open)]</a></span></h1><div class="statement"><p>Openness: for <span class="m">S&#x27;</span> quasi-excellent, the subset <span class="m">|S&#x27;|\setminus (|f_{1}|(|Y_{1}|\setminus \operatorname{reg}(Y_{1}))\cup |f_{2}|(|Y_{2}|\setminus \operatorname{reg}(Y_{2})))</span> is open.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/SingularityTheory/SingularityCategory/RegularTotalSpaces.lean#L114">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/DCAG.SingularityCategory.nonempty_transformSg_adjunction/">Setup 4.2</a>, each <span class="m">D^b_{\operatorname{coh}}(Y_i)</span> admits a classical generator. Hence, <a href="/result/DCAG.Perfectness.isOpen_regularLocus_of_exists_triangEnvelope_singleton_eq/">Lemma 3.6</a> implies each <span class="m">\operatorname{reg}(Y_i)</span> is open. Since each <span class="m">|f_i|</span> is closed,</p><div class="M">|S|\setminus(|f_1|(|Y_1|\setminus\operatorname{reg}(Y_1))\cup|f_2|(|Y_2|\setminus\operatorname{reg}(Y_2)))</div><p>is open. Choose <span class="m">p</span> in this subset. Fix an étale germ <span class="k"><span class="m">(U,u)\to(S,p)</span>.</span> By <a href="/result/DCAG.AlgebraicSpace.EtaleGerm.isRegularSpace_pullback_localHom_iff/">Lemma 8.1</a>, each <span class="m">Y_i\times_S\operatorname{Spec}(\mathcal{O}_{U,u})</span> is regular. By [<a href="/bibliography/GL26b/">GL26b</a>, Lemma 5.6], their singularity categories are trivial. Hence, the induced functor between them is an equivalence, and so <span class="k"><span class="m">p\in\operatorname{FM}_{\operatorname{sg}}(E)</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.SingularityCategory.compl_image_compl_regularLocus_subset_equivalenceLocus/">‹ Corollary 55.1.14</a><a rel="next" href="/result/DCAG.Examples.ArithmeticConic.exists_not_isZero_dsg_conic/">Example 55.1.16 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Corollary%2055.1.15&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.SingularityCategory.isOpen_compl_image_compl_regularLocus_union_of_isQuasiExcellentSpace/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/SingularityTheory/SingularityCategory/RegularTotalSpaces.lean%23L114%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

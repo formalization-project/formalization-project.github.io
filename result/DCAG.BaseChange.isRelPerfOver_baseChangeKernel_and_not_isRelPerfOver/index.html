@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Example 44.2.9 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/base-change/">44. Base change</a> › <a href="/chapter/base-change/bounded-coherent-complexes/">44.2 Bounded coherent complexes</a></p>
+<h1>Example 44.2.9 <span class=ref><a href="/bibliography/GL26/">[GL26, Example 6.17]</a></span></h1><div class="statement"><p>Set <span class="k"><span class="m">S=\operatorname{Spec}(\mathbb{Z})</span>.</span> Let <span class="m">Y_1=Y_2=S</span> with <span class="m">f_1</span> and <span class="m">f_2</span> the identity. Choose an infinite sequence of prime numbers <span class="k"><span class="m">p_1 &lt; p_2 &lt; \cdots</span>.</span> For each <span class="k"><span class="m">n\geq 1</span>,</span> denote by <span class="m">t_n\colon \operatorname{Spec}(\mathbb{F}_{p_n}) \to S</span> the associated closed immersion. Consider <span class="m">K := \mathcal{O}_S \oplus \bigoplus_{n\geq 1} (t_n)_\ast \mathcal{O}_{\operatorname{Spec}(\mathbb{F}_{p_n})} [n] \in D^-_{\operatorname{coh}}(S)</span>. Let <span class="m">t\colon \operatorname{Spec}(k)\to S</span> be a representative of a point <span class="k"><span class="m">p\in |S|</span>.</span> If <span class="k"><span class="m">p\not\in \{p_1,p_2,\dots\}</span>,</span> then <span class="k"><span class="m">\mathbf{L}t^\ast K\cong \mathcal{O}_{\operatorname{Spec}(k)}</span>.</span> If <span class="k"><span class="m">p=p_n</span>,</span> then <span class="m">\mathbf{L}t^\ast K\cong \mathcal{O}_{\operatorname{Spec}(k)} \oplus \mathcal{O}_{\operatorname{Spec}(k)}[n] \oplus \mathcal{O}_{\operatorname{Spec}(k)}[n+1]</span>. In either case, <span class="m">\mathbf{L}t^\ast K \in D^b_{\operatorname{coh}}(\operatorname{Spec}(k))</span>, and so <span class="m">\mathbf{L}t^\ast K</span> is relatively perfect over each factor <span class="k"><span class="m">\operatorname{Spec}(k)</span>.</span> However, <span class="m">K</span> is not bounded below, and so it is not relatively perfect over either factor <span class="m">S</span> (take <span class="m">A = \mathcal{O}_S</span> in <a href="/result/DCAG.RelativelyPerfect.IsRelativelyPerfect/">Definition 4.1</a>). Thus, the boundedness hypothesis in <a href="/bibliography/GL26/">Proposition 6.15</a> (2), (3) and <a href="/result/DCAG.BaseChange.isRelPerfOverFst_baseChangeKernel_quasiAffine_tfae/">Theorem 6.16</a> cannot be dropped.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/BaseChange/BoundedCoherent/UnboundedCounterexample.lean#L250">Lean source</a></p><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.BaseChange.isRelativelyPerfect_iff_transformOver_preserves/">‹ Corollary 44.2.8</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Example%2044.2.9&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.BaseChange.isRelPerfOver_baseChangeKernel_and_not_isRelPerfOver/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/BaseChange/BoundedCoherent/UnboundedCounterexample.lean%23L250%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

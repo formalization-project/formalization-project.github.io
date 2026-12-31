@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 39.2.27 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/the-derived-category-of-an-algebraic-space/">39. The derived category of an algebraic space</a> › <a href="/chapter/the-derived-category-of-an-algebraic-space/derived-pullback-pushforward-and-base-change/">39.2 Derived pullback, pushforward and base change</a></p>
+<h1>Lemma 39.2.27 <span class=ref><a href="/bibliography/Lan26m/">[Lan26m, Lemma 2.10 (1) (cohomology sheaves)]</a></span></h1><div class="statement"><p>For <span class="k"><span class="m">E \in D_{\operatorname{qc}}(X)</span>,</span> we have <span class="m">\mathcal{H}^i(\mathbf{L}g^\ast E) \cong g^\ast\mathcal{H}^i(E)</span> for all <span class="k"><span class="m">i</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces/FlatPullback.lean#L107">Lean source</a></p><h2>Proof</h2><div class="proof"><ul><li>By <a href="/result/AlgebraicGeometry.Space.isFlat_iff_smallEtaleRingedToposHom_isFlat/">Theorem 6.11.21</a>, the morphism of ringed sites <span class="m">(X^\prime_{\textrm{étale}}, \mathcal{O}_{X^\prime}) \to (X_{\textrm{étale}}, \mathcal{O}_X)</span> induced by <span class="m">g</span> is flat. Moreover, <span class="m">g^\ast</span> is exact on <span class="m">\mathcal{O}_X</span>-modules (<a href="/result/DCAG.Sheaves.RingedToposModules.pullbackModules_exact_of_isFlatMap/">Theorem 6.9.20</a>). Hence, <span class="m">\mathbf{L}g^\ast</span> is computed by applying <span class="m">g^\ast</span> termwise, and it commutes with taking cohomology sheaves.</li></ul><ul><li>Recall that on a locally Noetherian algebraic space the coherent modules are the modules of finite presentation (<a href="/result/AlgebraicGeometry.Space.isCoherent_iff_isQuasicoherentOnSite_and_isFiniteType/">Theorem 36.3.2</a>). The functor <span class="m">g^\ast</span> preserves modules of finite presentation (<a href="/result/DCAG.Sheaves.FinitePresentation.isFinitePresentation_pullbackModules/">Instance 6.11.23</a>). Together with (1), this gives the claims on <span class="m">D^-_{\operatorname{coh}}</span> and <span class="k"><span class="m">D^b_{\operatorname{coh}}</span>.</span> Moreover, <span class="m">\mathbf{L}g^\ast</span> commutes with restriction to <span class="m">X \setminus T</span> and to <span class="m">X^\prime \times_X (X \setminus T) = X^\prime \setminus |g|^{-1}(T)</span>. See Lemma 2.4(4) and Section 2.1.3. Hence, supports are preserved.</li></ul></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.AlgebraicSpace.nonempty_singleFunctor_comp_pull_iso/">‹ Lemma 39.2.26</a><a rel="next" href="/result/DCAG.AlgebraicSpace.isLE_and_isGE_pull_of_isFlatHom/">Lemma 39.2.28 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2039.2.27&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.AlgebraicSpace.nonempty_pull_comp_homologyFunctor_iso/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces/FlatPullback.lean%23L107%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 31.9.15 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/">31. Algebraic spaces and their morphisms</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/local-properties/">31.9 Local properties</a></p>
+<h1>Lemma 31.9.15 <span class=ref><a href="/bibliography/Lan26k/">[Lan26k, Lemma 2.1]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a decent algebraic space (e.g. quasi-separated, by the theorem that quasi-separated algebraic spaces are Zariski locally quasi-separated). Pick an étale morphism <span class="m">a\colon U \to X</span> with <span class="m">U</span> an affine scheme. If <span class="m">u \in U</span> maps to a closed point of <span class="k"><span class="m">|X|</span>,</span> then <span class="m">u</span> is a closed point of <span class="k"><span class="m">|U|</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Dimension/Charts.lean#L109">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Since <span class="m">U</span> is quasi-compact, the closure of <span class="m">\{u\}</span> in <span class="m">U</span> contains a point <span class="m">u^\prime</span> which is closed in <span class="m">U</span> the existence of a closed point in a nonempty quasi-compact Kolmogorov space. Then <span class="m">a(u^\prime)</span> lies in the closure of <span class="k"><span class="m">\{a(u)\}</span>.</span> Hence, by hypothesis, the closure of <span class="m">\{a(u)\}</span> is <span class="k"><span class="m">\{a(u)\}</span>.</span> Thus, <span class="m">u</span> and <span class="m">u^\prime</span> map to the same point of <span class="k"><span class="m">|X|</span>,</span> and <span class="m">u</span> specializes to <span class="k"><span class="m">u^\prime</span>.</span> Therefore, the theorem that two points of an étale chart of a decent algebraic space with the same image are equal if one is a specialization of the other implies <span class="k"><span class="m">u=u^\prime</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.AlgebraicSpace.IsEquidimensional/">‹ Definition 31.9.14</a><a rel="next" href="/result/DCAG.AlgebraicSpace.topologicalKrullDim_le_dimension/">Lemma 31.9.16 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2031.9.15&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.AlgebraicSpace.isClosed_singleton_of_chartPoint/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Dimension/Charts.lean%23L109%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

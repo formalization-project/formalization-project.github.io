@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Groupoid schemes — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#schemes">Schemes</a> › <a href="/chapter/groupoid-schemes/">26. Groupoid schemes</a> › <a href="/chapter/groupoid-schemes/groupoids-in-the-category-of-spaces/">26.5 Groupoids in the category of spaces</a></p>
+<h1>Groupoid schemes</h1><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/GroupoidSchemes/Basic.lean">Lean source</a></p><article class="small" id="DCAG.Groupoids.GroupoidScheme"><p class="lean"><span class="kind">structure</span> <a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/GroupoidSchemes/Basic.lean#L43">DCAG.Groupoids.GroupoidScheme</a> <a class="ref" href="/result/DCAG.Groupoids.GroupoidScheme/">Definition 26.5.5</a></p><div class="statement"><p>A groupoid scheme over <span class="m">S</span> consists of schemes <span class="m">U</span> (the objects) and <span class="m">R</span> (the arrows) over <span class="m">S</span> and morphisms over <span class="k"><span class="m">S</span>,</span> the source <span class="k"><span class="m">s\colon R\to U</span>,</span> the target <span class="k"><span class="m">t\colon R\to U</span>,</span> the composition <span class="k"><span class="m">c\colon R\times _{s,U,t}R\to R</span>,</span> the identity <span class="m">e\colon U\to R</span> and the inverse <span class="k"><span class="m">i\colon R\to R</span>,</span> which satisfy the axioms of a groupoid.</p></div></article><article class="small" id="DCAG.Groupoids.identity_left_comp_source_left"><p class="lean"><span class="kind">theorem</span> <a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/GroupoidSchemes/Basic.lean#L85">DCAG.Groupoids.identity_left_comp_source_left</a> <a class="ref" href="/result/DCAG.Groupoids.identity_left_comp_source_left/">Theorem 26.5.6</a></p><div class="statement"><p>For a groupoid scheme with objects <span class="k"><span class="m">U</span>,</span> arrows <span class="k"><span class="m">R</span>,</span> source <span class="m">s\colon R\to U</span> and identity <span class="k"><span class="m">e\colon U\to R</span>,</span> one has <span class="k"><span class="m">s\circ e=\operatorname{id}_{U}</span>.</span></p></div></article><article class="small" id="DCAG.Groupoids.identity_left_comp_target_left"><p class="lean"><span class="kind">theorem</span> <a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/GroupoidSchemes/Basic.lean#L91">DCAG.Groupoids.identity_left_comp_target_left</a> <a class="ref" href="/result/DCAG.Groupoids.identity_left_comp_target_left/">Theorem 26.5.7</a></p><div class="statement"><p>For a groupoid scheme with objects <span class="k"><span class="m">U</span>,</span> arrows <span class="k"><span class="m">R</span>,</span> target <span class="m">t\colon R\to U</span> and identity <span class="k"><span class="m">e\colon U\to R</span>,</span> one has <span class="k"><span class="m">t\circ e=\operatorname{id}_{U}</span>.</span></p></div></article>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Groupoid%20schemes&amp;body=Page%3A%20https%3A//formalization-project.github.io/SchemeTheory/GroupoidSchemes/Basic/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/GroupoidSchemes/Basic.lean%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

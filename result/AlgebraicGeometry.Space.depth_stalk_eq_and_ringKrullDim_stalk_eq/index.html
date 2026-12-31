@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 31.9.12 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/">31. Algebraic spaces and their morphisms</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/local-properties/">31.9 Local properties</a></p>
+<h1>Lemma 31.9.12 <span class=ref><a href="/bibliography/Lan26k/">[Lan26k, Lemma 3.3]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a locally Noetherian algebraic space.  Choose <span class="k"><span class="m">x\in|X|</span>.</span>  If <span class="m">a\colon U\to X</span> is an étale morphism from a scheme and <span class="m">u\in U</span> maps to <span class="k"><span class="m">x</span>,</span> then <span class="m">\operatorname{depth}(\mathcal{O}_{U,u})</span> and <span class="m">\dim(\mathcal{O}_{U,u})</span> are independent of the pair <span class="k"><span class="m">(U,u)</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/LocalRingDepth.lean#L140">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/AlgebraicGeometry.Space.hasChartLocalRingDimension_iff_allChartsLocalRingDimension/">Theorem 31.9.6</a>, independence of the Krull dimension of the local ring follows. We prove the claim for depth. Fix an integer <span class="k"><span class="m">d\geq0</span>.</span> Consider the property of a germ <span class="m">(U,u)\to (X,x)</span> that <span class="k"><span class="m">\operatorname{depth}(\mathcal{O}_{U,u})=d</span>.</span> By shrinking, we may assume the germs are affine, and hence, Noetherian. If <span class="m">(V,v)\to(U,u)</span> is an étale morphism of Noetherian scheme germs, the induced local homomorphism <span class="m">\mathcal{O}_{U,u}\to\mathcal{O}_{V,v}</span> is étale the agreement of the two definitions of étale morphisms over a locally Noetherian base. By <a href="/result/RingHom.depth_eq_of_isEtaleLocalHom/">Theorem 25.14.2</a>, the two local rings have the same depth. Hence, the property is étale local in the sense of <a href="/result/AlgebraicGeometry.GermOfScheme.IsEtaleLocal/">Definition 21.8.40</a>. Applying <a href="/result/AlgebraicGeometry.Space.forall_etale_chart_iff_exists_etale_chart/">Theorem 31.5.37</a>, the value of <span class="m">d</span> is independent of the chosen étale germ about <span class="k"><span class="m">x</span>.</span> This completes the proof.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.AlgebraicSpace.IsCohenMacaulay/">‹ Definition 31.9.11</a><a rel="next" href="/result/AlgebraicGeometry.Space.dimension_eq_iSup_localRingDimension/">Theorem 31.9.13 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2031.9.12&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/AlgebraicGeometry.Space.depth_stalk_eq_and_ringKrullDim_stalk_eq/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/LocalRingDepth.lean%23L140%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Theorem 56.2.35 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#singularities">Singularities</a> › <a href="/chapter/bondal-orlov-localization/">56. Bondal–Orlov localization</a> › <a href="/chapter/bondal-orlov-localization/reductions-to-local-and-affine-cases/">56.2 Reductions to local and affine cases</a></p>
+<h1>Theorem 56.2.35 <span class=ref><a href="/bibliography/Lan26m/">[Lan26m, Theorem 11.8]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a Noetherian algebraic space. Consider a proper morphism <span class="m">f\colon Y \to X</span> with <span class="m">Y</span> a regular Noetherian algebraic space and <span class="k"><span class="m">\mathcal{O}_X \cong \mathbf{R}f_\ast\mathcal{O}_Y</span>.</span> Suppose that <span class="m">Z \subseteq |X|</span> is a closed subset. Assume further that, for every point <span class="m">x \in Z</span> at which <span class="m">X</span> is not regular, <span class="m">\widehat{\mathcal{O}_{X,\overline{x}}}</span> has property <span class="m">(\textrm{FF})</span> for some, equivalently every, geometric point <span class="m">\overline{x}</span> lying over <span class="k"><span class="m">x</span>.</span> Then <span class="m">\Phi^Z_f</span> is fully faithful with dense image. Moreover, if <span class="m">d(Y \times_X \operatorname{Spec}(\kappa(x))) = 1</span> for every <span class="m">x \in Z</span> (e.g. if every <span class="m">x \in Z</span> satisfies one of the conditions of [Proposition A.11]), then <span class="m">\Phi^Z_f</span> is an equivalence.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/DirectImageLocalization/LocalReduction/Criterion.lean#L151">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Let <span class="m">x \in Z</span> be a point at which <span class="m">X</span> is not regular and <span class="m">\overline{x}</span> be a geometric point lying over <span class="k"><span class="m">x</span>.</span> Pick a surjective étale morphism <span class="m">U \to X</span> from a scheme and a point <span class="m">u \in U</span> over <span class="k"><span class="m">x</span>.</span> By Lemma 2.18(5), <span class="m">\widehat{(\widehat{\mathcal{O}_{U,u}})^{\textrm{sh}}}</span> is isomorphic to <span class="k"><span class="m">\widehat{\mathcal{O}_{X,\overline{x}}}</span>.</span> Hence, it has property <span class="k"><span class="m">(\textrm{FF})</span>.</span> Thus, <a href="/result/DCAG.DirectImageLocalization.full_and_faithful_quotientPush_of_afterCompletion/">Theorem 5.10</a> applies.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.DirectImageLocalization.full_and_faithful_quotientPush_of_afterCompletion/">‹ Theorem 56.2.34</a><a rel="next" href="/result/DCAG.DirectImageLocalization.full_and_faithful_quotientPush_of_etaleLocalRing_of_comp/">Theorem 56.2.36 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Theorem%2056.2.35&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.DirectImageLocalization.full_and_faithful_quotientPush_of_etaleLocalRing/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/DirectImageLocalization/LocalReduction/Criterion.lean%23L151%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

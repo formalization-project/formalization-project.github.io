@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 49.1.3 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#fourier-mukai-theory">Fourier–Mukai theory</a> › <a href="/chapter/integral-transforms-and-base-change/">49. Integral transforms and base change</a> › <a href="/chapter/integral-transforms-and-base-change/integral-transforms/">49.1 Integral transforms</a></p>
+<h1>Lemma 49.1.3 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 2.26]</a></span></h1><div class="statement"><p>With the above notation, assume moreover that <span class="m">f_1</span> is proper and flat. Then there exists an isomorphism on <span class="m">D_{\operatorname{qc}}</span></p><div class="M">\Phi_{K_2} \circ \Phi_{K_1}\cong \Phi_{K_2 \star K_1}.</div></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/IntegralTransform/Kernels/Composition.lean#L73">Lean source</a></p><h2>Proof</h2><div class="proof"><p>The proof is formally identical to [Huybrechts 2006, Proposition 5.10] (stated for projective varieties). It only requires the projection formula, valid for quasi-compact quasi-separated morphisms of algebraic spaces (<a href="/result/AlgebraicGeometry.Space.isIso_smallEtaleProjectionFormulaMap/">Theorem 39.1.17</a>); and the base change isomorphism, valid for a tor-independent fibered square whose pushed-forward morphism is quasi-compact and quasi-separated (<a href="/result/AlgebraicGeometry.Space.isIso_smallEtaleDerivedBaseChangeMap_of_torIndependent/">Theorem 39.1.20</a>), see also <a href="/result/DCAG.Mates.tfae_isIso_theta_isIso_upperTimesXi_torIndep/">Lemma 7.20</a>. The only base change needed is that of <span class="k"><span class="m">Y_1\times_S Y_2 \to Y_2</span>,</span> which is proper and flat as a base change of <span class="k"><span class="m">f_1</span>,</span> along <span class="k"><span class="m">Y_2\times_S Y_3 \to Y_2</span>;</span> tor-independence comes from flatness of <span class="k"><span class="m">f_1</span>.</span> The projection formula is applied to base changes of <span class="m">f_1</span> and <span class="k"><span class="m">f_2</span>,</span> which are proper.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.IntegralTransform.nonempty_transformOver_diagKernel_iso/">‹ Lemma 49.1.2</a><a rel="next" href="/result/DCAG.CompleteIntersection.areFourierMukaiPartners_of_isEquivalence/">Theorem 49.1.4 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2049.1.3&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.IntegralTransform.nonempty_transformOver_comp_iso_convolution/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory/IntegralTransform/Kernels/Composition.lean%23L73%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

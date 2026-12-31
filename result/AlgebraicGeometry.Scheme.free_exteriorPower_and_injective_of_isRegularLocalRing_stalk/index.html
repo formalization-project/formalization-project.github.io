@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 29.6.3 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#schemes">Schemes</a> › <a href="/chapter/varieties-and-curves/">29. Varieties and curves</a> › <a href="/chapter/varieties-and-curves/canonical-forms-and-birational-invariants/">29.6 Canonical forms and birational invariants</a></p>
+<h1>Lemma 29.6.3 <span class=ref><a href="/bibliography/Lan26n/">[Lan26n, Lemma 4.3]</a></span></h1><div class="statement"><p>Let <span class="m">k</span> be an algebraically closed field, <span class="m">Z</span> a variety over <span class="m">k</span> of Krull dimension <span class="k"><span class="m">d</span>,</span> and <span class="m">z</span> a regular point of <span class="k"><span class="m">Z</span>.</span> Then the <span class="m">\mathcal{O}_{Z,z}</span>-module <span class="m">\Omega^d_{\mathcal{O}_{Z,z}/k}</span> is free of rank one, and the inclusion of <span class="m">\mathcal{O}_{Z,z}</span> into <span class="m">k(Z)</span> induces an injective map from <span class="m">\Omega^d_{\mathcal{O}_{Z,z}/k}</span> to <span class="k"><span class="m">\Omega^d_{k(Z)/k}</span>.</span> Its image depends only on the subring <span class="m">\mathcal{O}_{Z,z}</span> of <span class="k"><span class="m">k(Z)</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/Varieties/RegularForms.lean#L256">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Since <span class="m">z</span> is a regular point and <span class="m">k</span> is algebraically closed, <span class="m">Z</span> is smooth over <span class="m">k</span> at <span class="k"><span class="m">z</span>.</span> By <a href="/result/AlgebraicGeometry.topologicalKrullDim_eq_of_isOpen/">Theorem 29.1.2</a>, the dimension of <span class="m">Z</span> at <span class="m">z</span> is <span class="k"><span class="m">d</span>.</span> Hence, by <a href="/result/AlgebraicGeometry.Scheme.Hom.isFiniteLocallyFree_relativeDifferentials/">Theorem 22.3.69</a>, <a href="/result/DCAG.AlgebraicGeometry.AffineDifferentialsIso.existsUnique_affineDifferentialsIso/">Theorem 22.1.10</a>, <a href="/result/bijective_map_of_isLocalization_base/">Theorem 10.3.2</a>, <span class="m">\Omega^1_{\mathcal{O}_{Z,z}/k}</span> is a free <span class="m">\mathcal{O}_{Z,z}</span>-module of rank <span class="k"><span class="m">d</span>,</span> and the inclusion of <span class="m">\mathcal{O}_{Z,z}</span> into <span class="m">k(Z)</span> induces an isomorphism from <span class="m">\Omega^1_{\mathcal{O}_{Z,z}/k} \otimes_{\mathcal{O}_{Z,z}} k(Z)</span> to <span class="k"><span class="m">\Omega^1_{k(Z)/k}</span>.</span> Taking exterior powers gives the claims on <span class="k"><span class="m">\Omega^d_{\mathcal{O}_{Z,z}/k}</span>.</span> Moreover, the inclusion of <span class="m">\mathcal{O}_{Z,z}</span> into <span class="m">k(Z)</span> determines the resulting map and its image.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/AlgebraicGeometry.Scheme.finrank_kaehlerDifferential_functionField/">‹ Theorem 29.6.2</a><a rel="next" href="/result/AlgebraicGeometry.Scheme.exists_genericSection_mem_canonicalForms_iff/">Lemma 29.6.4 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2029.6.3&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/AlgebraicGeometry.Scheme.free_exteriorPower_and_injective_of_isRegularLocalRing_stalk/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/Varieties/RegularForms.lean%23L256%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

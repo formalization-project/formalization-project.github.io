@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 10.2.87 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-1">Preliminaries</a> › <a href="/browse/#algebra">Algebra</a> › <a href="/chapter/commutative-algebra/">10. Commutative algebra</a> › <a href="/chapter/commutative-algebra/localization-and-spectra/">10.2 Localization and spectra</a></p>
+<h1>Lemma 10.2.87 <span class=ref><a href="/bibliography/Lan26g/">[Lan26g, Lemma 8.4]</a></span></h1><div class="statement"><p>Lemma 8.4. Let <span class="m">A</span> be a regular local ring with maximal ideal <span class="m">\mathfrak{m}</span> and <span class="m">h</span> a nonzero element of <span class="k"><span class="m">\mathfrak{m}</span>.</span> Then <span class="m">A/(h)</span> is regular if and only if <span class="k"><span class="m">h \notin \mathfrak{m}^2</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/Preliminaries/CommutativeAlgebra/RegularLocalRing/Hypersurface.lean#L55">Lean source</a></p><h2>Proof</h2><div class="proof"><p>If <span class="k"><span class="m">h\notin\mathfrak{m}^2</span>,</span> then <span class="m">A/(h)</span> is regular [Matsumura 1989, Theorem 14.2]. Suppose <span class="k"><span class="m">h\in\mathfrak{m}^2</span>.</span> Then <span class="m">\mathfrak{m}/\mathfrak{m}^2</span> is the cotangent space of <span class="k"><span class="m">A/(h)</span>.</span> Hence, the maximal ideals of <span class="m">A/(h)</span> and <span class="m">A</span> have the same minimal number of generators (i.e. <span class="k"><span class="m">\dim A</span>).</span> By [Matsumura 1989, Theorem 14.3], <span class="m">A</span> is an integral domain. As <span class="k"><span class="m">h\neq 0</span>,</span> every chain of prime ideals of <span class="m">A</span> containing <span class="m">h</span> can be lengthened by adjoining the zero ideal. It follows that <span class="k"><span class="m">\dim A/(h)&lt;\dim A</span>,</span> and so <span class="m">A/(h)</span> is not regular.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/Module.projectiveDimension_localizedModule_le/">‹ Theorem 10.2.86</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2010.2.87&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/IsRegularLocalRing.quotient_span_singleton_iff/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/Preliminaries/CommutativeAlgebra/RegularLocalRing/Hypersurface.lean%23L55%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

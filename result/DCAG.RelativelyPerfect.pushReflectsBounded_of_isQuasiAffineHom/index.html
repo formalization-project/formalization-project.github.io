@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 42.1.7 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/relatively-perfect-complexes/">42. Relatively perfect complexes</a> › <a href="/chapter/relatively-perfect-complexes/relatively-perfect-complexes/">42.1 Relatively perfect complexes</a></p>
+<h1>Lemma 42.1.7 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 4.4]</a></span></h1><div class="statement"><p>Let <span class="m">f\colon Y \to X</span> be a quasi-affine morphism of quasi-compact quasi-separated algebraic spaces. If <span class="m">E\in D_{\operatorname{qc}}(Y)</span> satisfies <span class="k"><span class="m">\mathbf{R}f_\ast E \in D^b_{\operatorname{qc}}(X)</span>,</span> then <span class="k"><span class="m">E\in D^b_{\operatorname{qc}}(Y)</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/RelativelyPerfect/QuasiAffine.lean#L181">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/AlgebraicSpaceTheory/MorphismsOfAlgebraicSpaces/Spaces/DirectImageSpecFactorization/#AlgebraicGeometry.Space.toDirectImageSpec">the canonical factorization of a morphism <span class="m">f</span> through the relative spectrum of <span class="m">f_*O</span></a>, <span class="m">f</span> has a canonical factorization</p><div class="M">Y \xrightarrow{j} \underline{\operatorname{Spec}}_X (f_\ast \mathcal{O}_Y) \xrightarrow{f^\prime} X.</div><p>Here <span class="m">j</span> is an open immersion and <span class="m">f^\prime</span> is affine. Since <span class="m">\mathbf{R}f_\ast E \in D^b_{\operatorname{qc}}(X)</span> and <span class="m">f^\prime</span> is affine, it follows that <span class="m">\mathbf{R}j_\ast E\in D^b_{\operatorname{qc}}(\underline{\operatorname{Spec}}_X (f_\ast \mathcal{O}_Y))</span>. Indeed, by <a href="/result/DCAG.AlgebraicSpace.isZero_of_isZero_push_of_isQuasiAffineHom/">Lemma 3.2</a> and <a href="/result/AlgebraicGeometry.Space.isZero_rightDerived_modulePushforward_of_isAffineHom_of_isQuasicoherentOnSite/">Theorem 36.2.2</a>, <span class="m">\mathbf{R}f^\prime_\ast</span> is conservative and <span class="m">t</span>-exact with respect to the standard <span class="m">t</span>-structures. However, <span class="m">j</span> is an open immersion, and so the counit <span class="m">\mathbf{L}j^\ast \mathbf{R}j_\ast E \to E</span> is an isomorphism. See <a href="/result/DCAG.WeakApproximability.exists_recollement_dqcZ_of_isOpenImmersion/">Lemma A.4</a>. As <span class="m">j</span> is flat and <span class="m">\mathbf{R}j_\ast E\in D^b_{\operatorname{qc}}(\underline{\operatorname{Spec}}_X (f_\ast \mathcal{O}_Y))</span>, it follows that <span class="k"><span class="m">E\in D^b_{\operatorname{qc}}(Y)</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.RelativelyPerfect.isQuasiPerfectHom_iff_isQuasiPerfect_structureDerived/">‹ Remark 42.1.6</a><a rel="next" href="/result/DCAG.RelativelyPerfect.isRelativelyPerfect_of_pull_of_isPullback/">Proposition 42.1.8 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2042.1.7&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.RelativelyPerfect.pushReflectsBounded_of_isQuasiAffineHom/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/RelativelyPerfect/QuasiAffine.lean%23L181%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

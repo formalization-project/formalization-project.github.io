@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 30.2.19 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#schemes">Schemes</a> › <a href="/chapter/toric-schemes/">30. Toric schemes</a> › <a href="/chapter/toric-schemes/cones-and-fans/">30.2 Cones and fans</a></p>
+<h1>Lemma 30.2.19 <span class=ref><a href="/bibliography/Lan26n/">[Lan26n, Lemma 5.5 (the last claim)]</a></span></h1><div class="statement"><p>In particular, <span class="m">\sigma^\vee \cap \operatorname{X}^\ast(T)</span> generates the group <span class="k"><span class="m">\operatorname{X}^\ast(T)</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/ToricSchemes/RayGenerator.lean#L407">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By [<a href="/bibliography/#CLS11">CLS11</a>, Proposition 1.2.12], <span class="m">\{0\}</span> is a face of <span class="k"><span class="m">\sigma</span>.</span> Hence, there exists an element <span class="m">u</span> of <span class="m">\operatorname{X}^\ast(T) \otimes_{\mathbb{Z}} \mathbb{R}</span> which is nonnegative on <span class="m">\sigma</span> and vanishes on <span class="m">\sigma</span> only at <span class="k"><span class="m">0</span>.</span> In particular, <span class="m">\langle u, w \rangle &gt; 0</span> for all ray generators <span class="m">w</span> of <span class="k"><span class="m">\sigma</span>.</span> Since these are finitely many open conditions on <span class="k"><span class="m">u</span>,</span> we may choose <span class="m">u</span> in <span class="k"><span class="m">\operatorname{X}^\ast(T) \otimes_{\mathbb{Z}} \mathbb{Q}</span>.</span> In fact, after multiplication by a positive integer, <span class="m">u</span> can also be chosen in <span class="k"><span class="m">\operatorname{X}^\ast(T)</span>.</span> Then the integers <span class="m">\langle u, w \rangle</span> are positive, i.e. <span class="k"><span class="m">u \in \operatorname{X}^\ast(T)^+_\sigma</span>.</span> For <span class="m">u \in \operatorname{X}^\ast(T)^+_\sigma</span> and <span class="k"><span class="m">u^\prime \in \operatorname{X}^\ast(T)</span>,</span> if <span class="m">b \geq |\langle u^\prime, w \rangle|</span> for all ray generators <span class="m">w</span> of <span class="k"><span class="m">\sigma</span>,</span> then (5.1) holds. Since <span class="m">u^\prime = (u^\prime + b u) - b u</span> and <span class="k"><span class="m">u \in \sigma^\vee \cap \operatorname{X}^\ast(T)</span>,</span> the last claim follows.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Toric.IsRationalCone.exists_add_nsmul_mem_dualMonoid/">‹ Lemma 30.2.18</a><a rel="next" href="/result/DCAG.Toric.exists_isFan/">Theorem 30.2.20 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2030.2.19&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Toric.IsRationalCone.closure_dualMonoid/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/ToricSchemes/RayGenerator.lean%23L407%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>
