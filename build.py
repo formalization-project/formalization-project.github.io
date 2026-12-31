@@ -41,12 +41,19 @@ def proofs(folder):
     return found
 
 
+def known(path):
+    """The addresses of the last build: by the name of a result, the key of its statement, or "=" and its later name."""
+    return dict(line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()) if path.exists() else {}
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("source", type=Path, help="a checkout of lankp/Formalization-Project")
     parser.add_argument("out", type=Path, help="the folder of the site; it must not exist, or hold an earlier build")
     parser.add_argument("--commit", help="the commit the links to the source point to")
     parser.add_argument("--report", type=Path, help="write the citations without a result to this file; empty if none")
+    parser.add_argument("--remember", action="store_true", 
+                        help="write `folders.tsv` and `addresses.tsv`, by which renamed folders and results are recognized")
     options = parser.parse_args()
     commit = options.commit or subprocess.run(["git", "rev-parse", "HEAD"], cwd=options.source, check=True,
                                               capture_output=True, text=True).stdout.strip()
@@ -57,9 +64,9 @@ def main():
     options.out.mkdir(parents=True)
     (options.out / ".site").touch()
     shutil.copytree(HERE / "static", options.out / "static")
-    library = Library(options.source, HERE / "sections.toml")
+    library = Library(options.source, HERE / "sections.toml", HERE / "contents.toml", HERE / "folders.tsv")
     site = Site(library, commit, options.out, results(HERE / "results.tsv"),
-                sentences(HERE / "sentences.tsv"), proofs(HERE / "proofs"))
+                sentences(HERE / "sentences.tsv"), proofs(HERE / "proofs"), known(HERE / "addresses.tsv"))
     report = site.report()
     site.write_all()
 
@@ -69,11 +76,13 @@ def main():
           f"{sum(len(c.sections) for c in library.chapters)} sections")
     if report:
         print(report)
+    if options.remember:
+        (HERE / "folders.tsv").write_text(library.known(), encoding="utf-8")
+        (HERE / "addresses.tsv").write_text("".join(f"{n}\t{k}\n" for n, k in sorted(site.addresses.items())), encoding="utf-8")
     if options.report:
         options.report.write_text(report, encoding="utf-8")
     print(f"under “{OTHER}”: {sum(len(s.files) for c in library.chapters for s in c.sections if s.title == OTHER)}")
-    if library.unlisted:
-        print("chapters without sections in sections.toml:", ", ".join(library.unlisted))
+    print("imports from a later chapter: {} of {}".format(*library.forward()))
     if library.outside:
         print("files in no chapter:", ", ".join(library.outside))
 

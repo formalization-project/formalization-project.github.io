@@ -2,12 +2,13 @@
 import html
 import json
 import re
-from collections import defaultdict
+from collections import Counter, defaultdict
 from multiprocessing import Pool
 from pathlib import Path
 from urllib.parse import quote
 
 from . import text
+from .library import slug
 
 NAME = "Formalization Project"
 REPOSITORY = "https://github.com/lankp/Formalization-Project"
@@ -30,8 +31,7 @@ def plural(n, word):
 
 
 class Site:
-    def __init__(self, library, commit, out, results, sentences={}, proofs={}):
-        self.proofs = proofs
+    def __init__(self, library, commit, out, results, sentences={}, proofs={}, addresses=None):
         self.library, self.commit, self.out = library, commit, Path(out)
         self.names, self.short = {}, defaultdict(list)
         self.tagged = defaultdict(list)
@@ -42,6 +42,8 @@ class Site:
                     self.short[d.name.rsplit(".", 1)[-1]].append(d)
                 for t in d.papers:
                     self.tagged[t.key, t.label].append((d, t))
+        self.addresses, self.renamed = self._renamed(addresses or {})
+        self.proofs = {self.renamed.get(name, name): (key, body, name) for name, (key, body) in proofs.items()}
         self.stated = defaultdict(list)
         for f in self.files:
             for d in f.decls:
@@ -107,6 +109,10 @@ class Site:
             lines += ["\nThese sentences name Lean code, and the site leaves them out.  Write them in plain mathematics in the "
                       "library, or add a row to `sentences.tsv`.\n"]
             lines += [f"- `{k}` `{name}`: {sentence}" for k, (name, sentence) in self.unclear.items()]
+        if self.library.changes:
+            lines += ["\nThe table of contents does not fit the library.  The site is complete, for a machine placed what is named "
+                      "here.  Confirm or change it in `contents.toml`, and give a new folder its sections in `sections.toml`.\n"]
+            lines += [f"- {change}" for change in self.library.changes]
         lapsed = [f"- `{name}`: {why}" for name in sorted(self.proofs) if (why := self.lapsed(name))]
         if lapsed:
             lines += ["\nThese proofs in `proofs/` no longer belong to the library, and the site leaves them out.  Read them against "
@@ -220,6 +226,8 @@ class Site:
     def crumbs(self, chapter, section=None):
         part = next(p for p in self.library.parts if chapter in p.chapters)
         out = [("/browse/", "Contents"), (f"/browse/#part-{part.number}", esc(part.title))]
+        if chapter.area != part.title:
+            out.append((f"/browse/#{slug(chapter.area)}", esc(chapter.area)))
         if section:
             out.append((chapter.url, f"{chapter.number}. {esc(chapter.title)}"))
         return out
@@ -331,19 +339,51 @@ class Site:
                 + (f' <a href="{self.permalink(d)}">Proof</a>' if self.proof(d) else "") + "</p></article>")
 
     @staticmethod
-    def proof_key(d):
-        """The key of the statement of a result in Lean: a proof in `proofs/` lapses when it changes."""
-        return text.key(re.split(r"\s:=", d.code)[0])
+    def proof_key(d, name=None):
+        """The key of the statement of a result in Lean, under an earlier name if one is given: a proof in `proofs/` lapses
+        when it changes."""
+        head = re.split(r"\s:=", d.code)[0]
+        if name:
+            new, old = (x.rsplit(".", 1)[-1] for x in (d.name, name))
+            head = re.sub(rf"(?<![\w.']){re.escape(new)}(?![\w'])", lambda m: old, head, count=1)
+        return text.key(head)
+
+    def _renamed(self, known):
+        """The keys of the statement and of the source of each main result, and where the results went that had an address and have it
+        no more: to their place in their file, else to the one new result with the same statement, else to the one with the
+        same source.  `known` is what the last build returned."""
+        now, new, moved = {}, defaultdict(list), {}
+        for d in (d for f in self.files for d in f.decls if d.main and self.names[d.name] is d):
+            source = ";".join(sorted([f"{t.key}:{t.label}:{t.note}" for t in d.papers] + [f"{t}:{p}" for t, p in d.stacks]))
+            now[d.name] = f"{self.proof_key(d, '_')} {text.key(source)}"
+            if d.name not in known:
+                for mark in now[d.name].split():
+                    new[mark].append(d.name)
+        for name, value in known.items():
+            if value.startswith("="):
+                moved[name] = value[1:]
+            elif name not in now and name not in self.names:
+                found = next((x for mark in value.split() if len(x := new.get(mark, [])) == 1), None)
+                if found:
+                    moved[name] = found[0]
+        for name in moved:
+            for _ in moved:                    # a result that was renamed more than once
+                if moved[name] not in moved:
+                    break
+                moved[name] = moved[moved[name]]
+        moved = {old: name for old, name in moved.items() if name in self.names and old not in self.names}
+        same = {name: "=" + name for name in known if name not in now and name in self.names}
+        return now | {old: "=" + name for old, name in moved.items()} | same, moved | {name: name for name in same}
 
     _RESULT = re.compile(r"\[\[(?:([^\]|]+)\|)?([^\]|]+)\]\]")
 
     def lapsed(self, name):
         """Why a proof in `proofs/` cannot be shown; empty if it can."""
-        key, body = self.proofs[name]
+        key, body, written = self.proofs[name]
         d = self.names.get(name)
         if not d:
             return "the library has no such result"
-        if key != self.proof_key(d):
+        if key not in (self.proof_key(d), self.proof_key(d, written)):
             return f"the statement has changed; its key is `{self.proof_key(d)}`"
         lost = [m[2] for m in self._RESULT.finditer(body)
                 if not (x := self.named(m[2])) or not (x.number or m[1])]
@@ -418,9 +458,8 @@ class Site:
             rows.append(f'<li><a class="t" href="{s.url}"><span>{s.number}</span> {esc(s.title)}</a>{inner}</li>')
         turn = self.neighbours(self.library.chapters, chapter, lambda c: f"{c.number}. {esc(c.title)}")
         self.write(chapter.url, f"Chapter {chapter.number}: {esc(chapter.title)}",
-                   f"<h1><span>Chapter {chapter.number}</span> {esc(chapter.title)}</h1>"
-                   f'<ol class="sections">{"".join(rows)}</ol>{turn}', self.crumbs(chapter),
-                   source=f"{REPOSITORY}/tree/{self.commit}/library/{chapter.folder}")
+                   f"<h1><span>Chapter {chapter.number}</span> {esc(chapter.title)}</h1>{self.renderer.render(chapter.opening)}"
+                   f'<ol class="sections">{"".join(rows)}</ol>{turn}', self.crumbs(chapter), source=self.folder(chapter))
 
     def section_page(self, section):
         chapter = section.files[0].chapter
@@ -435,7 +474,13 @@ class Site:
         self.write(section.url, f"{section.number} {esc(section.title)}",
                    f"<h1><span>{section.number}</span> {esc(section.title)}</h1>{results}{listing}{turn}",
                    self.crumbs(chapter, section), self.side(chapter, section),
-                   f"{REPOSITORY}/tree/{self.commit}/library/{chapter.folder}")
+                   self.folder(section))
+
+    def folder(self, item):
+        """The folder of the library with most files of a chapter or a section."""
+        files = item.files if hasattr(item, "files") else [f for s in item.sections for f in s.files]
+        folder = Counter(f.path.rsplit("/", 1)[0] for f in files).most_common(1)[0][0]
+        return f"{REPOSITORY}/tree/{self.commit}/library/{folder}"
 
     def file_page(self, f):
         title = self.renderer.inline(f.title)
@@ -450,11 +495,11 @@ class Site:
     def browse(self):
         out = []
         for p in self.library.parts:
-            rows, group = [], ""
+            rows, area = [], p.title
             for c in p.chapters:
-                if c.group != group:
-                    group = c.group
-                    rows.append(f'<li class="group">{esc(group)}</li>')
+                if c.area != area or c is p.chapters[0]:
+                    area = c.area
+                    rows.append(f'<li class="group" id="{slug(area)}">{esc(area)}</li>')
                 sections = "".join(f'<li><a href="{s.url}"><span>{s.number}</span> {esc(s.title)}</a></li>'
                                    for s in c.sections)
                 rows.append(f'<li><details><summary><span>{c.number}</span> <a href="{c.url}">{esc(c.title)}</a>'
@@ -589,6 +634,19 @@ class Site:
                    "<noscript><p>The search needs JavaScript.</p></noscript>",
                    scripts='\n<script defer src="/static/search.js"></script>')
 
+    def redirects(self):
+        """Pages at the addresses that the folders of the library give chapters and sections, and at the earlier ones of renamed
+        results, which lead to where these stand."""
+        moves = [(url, item.url, item.title) for url, item in self.library.moved.items()]
+        moves += [(f"/result/{old}/", self.permalink(self.names[new]), "Result") for old, new in self.renamed.items()]
+        for url, to, title in moves:
+            target = self.out / url.strip("/") / "index.html"
+            if not target.exists():
+                target.parent.mkdir(parents=True, exist_ok=True)
+                target.write_text(f'<!DOCTYPE html><html lang="en"><meta charset="utf-8"><title>{esc(title)}</title>'
+                                  f'<meta http-equiv="refresh" content="0; url={to}"><a href="{to}">{esc(title)}</a>',
+                                  encoding="utf-8")
+
     def missing(self):
         page = '<h1>Page not found</h1><p>The page may have moved with a change of the library.  Try the ' \
                '<a href="/search/">search</a> or the <a href="/browse/">table of contents</a>.</p>'
@@ -609,6 +667,7 @@ class Site:
         jobs += [("result", i) for i in range(sum(len(s.results) for c in chapters for s in c.sections))]
         with Pool(initializer=_prepare) as pool:
             pool.map(_page, jobs, 32)
+        self.redirects()
 
 
 def _prepare():
