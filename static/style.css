@@ -1,0 +1,94 @@
+:root { color-scheme: light dark;
+  --text: light-dark(#1b1b1b, #dedede); --soft: light-dark(#5f5f5f, #a2a2a2); --back: light-dark(#fff, #161718);
+  --line: light-dark(#ddd, #35373a); --link: light-dark(#0b4f8a, #8dbbe8); --shade: light-dark(#f6f6f4, #202224); }
+* { box-sizing: border-box; }
+html { scroll-padding-top: 1rem; -webkit-text-size-adjust: 100%; }
+body { margin: 0; background: var(--back); color: var(--text); font: 1.0625rem/1.6 Charter, "Bitstream Charter", Cambria, Georgia, serif; }
+a { color: var(--link); text-decoration: none; }
+a:hover, a:focus-visible { text-decoration: underline; }
+code, pre { font: .84em/1.5 ui-monospace, Menlo, Consolas, "DejaVu Sans Mono", monospace; }
+code { overflow-wrap: anywhere; }
+header { display: flex; flex-wrap: wrap; gap: .25rem 1.75rem; align-items: baseline; padding: .8rem 1.25rem; border-bottom: 1px solid var(--line); }
+header .name { font-weight: 700; color: var(--text); }
+header nav { display: flex; flex-wrap: wrap; gap: .1rem 1.1rem; font-size: .95rem; }
+[aria-current] { color: var(--text); font-weight: 600; }
+.page { max-width: 47rem; margin: 0 auto; padding: 1.25rem 1.25rem 3rem; }
+.with-side { max-width: 66rem; display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 0 3rem; }
+main { min-width: 0; }
+aside { position: sticky; top: 0; align-self: start; max-height: 100vh; overflow: auto; font-size: .87rem; line-height: 1.4; padding: .4rem 0 1rem; }
+aside p { margin: 0 0 .5rem; font-weight: 600; }
+aside ol { list-style: none; margin: 0; padding: 0; }
+aside li { margin: .4rem 0; padding-left: 2.8rem; text-indent: -2.8rem; }
+aside li span { display: inline-block; width: 2.8rem; text-indent: 0; color: var(--soft); }
+.crumbs { font-size: .87rem; color: var(--soft); margin: 0 0 1rem; }
+h1 { font-size: 1.7rem; line-height: 1.25; margin: 0 0 1.2rem; overflow-wrap: anywhere; }
+h1 > span { color: var(--soft); font-weight: 400; margin-right: .35rem; }
+h2 { font-size: 1.22rem; margin: 2rem 0 .6rem; }
+h3 { font-size: 1.05rem; margin: 0; }
+h4 { font-size: .82rem; margin: 0; color: var(--soft); font-weight: 600; }
+p { margin: .6rem 0; }
+.note, .lean, .ref { color: var(--soft); font-size: .87rem; }
+.ref { font-weight: 400; }
+article { margin: 0 0 1.9rem; }
+article h3 { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 0 1rem; }
+article h3 > a { color: var(--text); }
+article:target { outline: 2px solid var(--line); outline-offset: .5rem; }
+.lean { margin: .3rem 0 0; }
+.lean a { white-space: nowrap; margin-left: .4rem; }
+.small { border-top: 1px solid var(--line); padding-top: .7rem; margin-bottom: 1rem; }
+.small .lean code { color: var(--text); }
+.kind { font-style: italic; }
+.formal { border-left: 2px solid var(--line); padding-left: .9rem; margin: .7rem 0; font-size: .95rem; }
+.formal h4 + p, .formal h4 + div { margin-top: .2rem; }
+.none { color: var(--soft); }
+summary { cursor: pointer; color: var(--soft); font-size: .9rem; }
+.files { border-top: 1px solid var(--line); padding-top: .8rem; margin-top: 2rem; }
+.files ul { padding-left: 1.1rem; font-size: .95rem; }
+pre, .M, .scroll, .cd { overflow-x: auto; }
+pre { background: var(--shade); padding: .7rem .9rem; margin: .7rem 0; }
+.M { margin: .7rem 0; padding: .15rem 0; text-align: center; }
+.katex { font-size: 1.07em; }
+.turn { display: flex; justify-content: space-between; gap: 1.5rem; margin-top: 2.2rem; font-size: .92rem; }
+.turn a:last-child { text-align: right; }
+footer { border-top: 1px solid var(--line); margin-top: 1.5rem; padding-top: .7rem; font-size: .87rem; }
+.chapters, .sections, .parts { list-style: none; padding: 0; }
+.chapters > li { margin: .15rem 0; }
+.chapters summary { color: inherit; font-size: 1em; }
+.chapters summary > span { display: inline-block; min-width: 2rem; color: var(--soft); }
+.chapters ol { list-style: none; padding-left: 3.2rem; margin: .1rem 0 .7rem; font-size: .95rem; }
+.chapters ol span, .sections .t span { color: var(--soft); display: inline-block; min-width: 3.3rem; }
+.chapters .group { margin-top: .7rem; font-weight: 600; }
+.sections > li { margin: .8rem 0; }
+.sections details, .sections p { margin: .1rem 0 0 3.4rem; }
+.sections ul { padding-left: 1.1rem; font-size: .93rem; }
+form { display: flex; gap: .5rem; margin: 1.4rem 0; }
+input, button { font: inherit; color: inherit; background: var(--back); border: 1px solid var(--soft); border-radius: 3px; padding: .35rem .7rem; }
+input { flex: 1; min-width: 0; }
+button { cursor: pointer; }
+.tools button { font-size: .87rem; }
+#found { list-style: none; padding: 0; }
+#found li { margin: 0 0 1rem; }
+#found p { margin: .1rem 0; font-size: .93rem; overflow-wrap: anywhere; }
+table { border-collapse: collapse; font-size: .95rem; }
+.results { width: 100%; }
+td, th { text-align: left; vertical-align: top; padding: .3rem .8rem .3rem 0; border-bottom: 1px solid var(--line); }
+th[colspan] { padding-top: 1.1rem; }
+.bib { display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: .55rem 1rem; }
+.bib dt { color: var(--soft); }
+.bib dd { margin: 0; }
+@media (max-width: 52rem) {
+  .with-side { display: block; max-width: 47rem; }
+  aside { display: none; }
+  .bib { display: block; } .bib dd { margin: 0 0 .8rem; }
+}
+@media print { header, aside, footer, .turn { display: none; } }
+.n { list-style: none; padding-left: 0; }
+.n > li { padding-left: 2rem; }
+.n > li > span:first-child { display: inline-block; min-width: 2rem; margin-left: -2rem; }
+.cd > div { position: relative; margin: 0 auto; }
+.cd svg { position: absolute; inset: 0; overflow: visible; }
+.cd path { fill: none; stroke: currentColor; stroke-width: 1.1; }
+.cd .m { position: absolute; transform: translate(-50%, -50%); white-space: nowrap; }
+.cd .l { font-size: .8em; }
+.cd .on { background: var(--back); padding: 0 .2rem; }
+.cd { padding: .8rem 0; }

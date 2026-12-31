@@ -1,0 +1,50 @@
+#!/usr/bin/env python3
+"""Builds the site from a checkout of the library: `build.py SOURCE OUT [--commit SHA]`.
+
+It reads the Lean files as text, so neither Lean nor a build of the library is needed.
+"""
+import argparse
+import multiprocessing
+import shutil
+import subprocess
+from pathlib import Path
+
+from sitegen.library import OTHER, Library
+from sitegen.pages import Site
+
+HERE = Path(__file__).resolve().parent
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
+    parser.add_argument("source", type=Path, help="a checkout of lankp/Formalization-Project")
+    parser.add_argument("out", type=Path, help="the folder of the site; it must not exist, or hold an earlier build")
+    parser.add_argument("--commit", help="the commit the links to the source point to")
+    options = parser.parse_args()
+    commit = options.commit or subprocess.run(["git", "rev-parse", "HEAD"], cwd=options.source, check=True,
+                                              capture_output=True, text=True).stdout.strip()
+    if options.out.exists():
+        if not (options.out / ".site").exists():
+            parser.error(f"{options.out} exists and is not an earlier build")
+        shutil.rmtree(options.out)
+    options.out.mkdir(parents=True)
+    (options.out / ".site").touch()
+    shutil.copytree(HERE / "static", options.out / "static")
+    library = Library(options.source, HERE / "sections.toml")
+    site = Site(library, commit, options.out)
+    site.write_all()
+
+    files = site.files
+    print(f"{len(files)} files, {sum(len(f.decls) for f in files)} public declarations, "
+          f"{sum(d.main for f in files for d in f.decls)} main results, {len(library.chapters)} chapters, "
+          f"{sum(len(c.sections) for c in library.chapters)} sections")
+    print(f"under “{OTHER}”: {sum(len(s.files) for c in library.chapters for s in c.sections if s.title == OTHER)}")
+    if library.unlisted:
+        print("chapters without sections in sections.toml:", ", ".join(library.unlisted))
+    if library.outside:
+        print("files in no chapter:", ", ".join(library.outside))
+
+
+if __name__ == "__main__":
+    multiprocessing.set_start_method("fork")
+    main()
