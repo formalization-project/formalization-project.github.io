@@ -18,6 +18,7 @@ _COMMAND = re.compile(
     r"|(?P<attr>attribute\s*\[))[ \t]*", re.M)
 _PREFIX = re.compile(r"(?:open|omit|include|set_option|variable)\b.* in$")
 _TAG = re.compile(r'\bpaper\s+(\w+)\s+"([^"]*)"((?:\s*"[^"]*")*)')
+_STACKS = re.compile(r'\bstacks\s+([0-9A-Z]{4})\b(?:\s*"([^"]*)")?')
 
 
 @dataclass
@@ -37,6 +38,7 @@ class Decl:
     papers: list = field(default_factory=list)
     main: bool = False
     anonymous: bool = False
+    stacks: list = field(default_factory=list)      # the results of the Stacks Project it states, with the part
 
 
 @dataclass
@@ -136,7 +138,8 @@ def parse(path, text):
             end = _closing(masked, m.end())
             names = masked[end + 1:masked.find("\n", end + 1)].split()
             papers, main = _tags(text[m.end():end])
-            later += [(n, papers) for n in names] if main else []
+            stacks = _STACKS.findall(text[m.end():end])
+            later += [(n, papers, stacks) for n in names] if main else []
             continue
         kind = m["kind"]
         public = "public" in modifiers or (not module) or any(s[2] for s in scopes)
@@ -176,9 +179,9 @@ def parse(path, text):
                     doc = text[a + 3:b - 2].strip()
                 break
         papers, main = _tags(text[start:m.start()])
-        decls.append(Decl(name, kind, line, doc, papers, main, anonymous))
-    for name, papers in later:
+        decls.append(Decl(name, kind, line, doc, papers, main, anonymous, _STACKS.findall(text[start:m.start()])))
+    for name, papers, stacks in later:
         for d in decls:
             if d.name == name or d.name.endswith("." + name):
-                d.main, d.papers = True, d.papers + papers
+                d.main, d.papers, d.stacks = True, d.papers + papers, d.stacks + stacks
     return File(path, title, summary, imports, decls)

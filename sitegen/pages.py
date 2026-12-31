@@ -40,7 +40,13 @@ class Site:
                     self.short[d.name.rsplit(".", 1)[-1]].append(d)
                 for t in d.papers:
                     self.tagged[t.key, t.label].append((d, t))
-        self.renderer = text.Renderer(self.cite, self.find, library.numbers)
+        self.stated = defaultdict(list)
+        for f in self.files:
+            for d in f.decls:
+                for tag, part in d.stacks:
+                    self.stated[tag].append((part, d))
+        self.renderer = text.Renderer(self.cite, self.find, library.numbers,
+                                      lambda url: url if url.startswith(("http", "/")) else None)
         self.documents = text.Renderer(self.cite, lambda code: None, library.numbers, self.document_link)
 
     @property
@@ -48,6 +54,18 @@ class Site:
         return [f for c in self.library.chapters for s in c.sections for f in s.files]
 
     # ------------------------------------------------------------ links
+    def clean(self, value, own=None):
+        """`value` with the site's own results in place of those of the Stacks Project."""
+        def result(tag, part):
+            found = [x for x in self.stated.get(tag, ()) if x[1].number]
+            if not found:
+                return None
+            if any(d is own for _, d in found):
+                return "this result"
+            _, d = min(found, key=lambda x: (bool(part) and f"({part})" not in x[0], bool(x[0])))
+            return f"[{self.kind(d)} {d.number}]({self.permalink(d)})"
+        return text.without_credits(value, result)
+
     def cite(self, key):
         if key not in self.library.sources:
             return None
@@ -164,7 +182,7 @@ class Site:
 
     def split(self, d):
         """The statement that a docstring quotes from a paper, and the rest of the docstring."""
-        doc = _LABEL.sub("", text.without_credits(d.doc)) if d.papers else text.without_credits(d.doc)
+        doc = _LABEL.sub("", self.clean(d.doc, d)) if d.papers else self.clean(d.doc, d)
         m = _QUOTE.search(doc)
         if not m or not d.papers:
             return "", doc
@@ -223,7 +241,7 @@ class Site:
 
     def heading(self, d):
         """What a list shows of a result: its first bold phrase, else its Lean name."""
-        doc = _LABEL.sub("", text.without_credits(d.doc))
+        doc = _LABEL.sub("", self.clean(d.doc, d))
         m = re.match(r"\*\*(.{8,160}?)[.:]?\*\*", doc, re.S)
         return self.renderer.inline(m[1]) if m else f"<code>{esc(d.name.rsplit('.', 1)[-1])}</code>"
 
@@ -258,7 +276,7 @@ class Site:
         listing = (f'<details class="files"{"" if results else " open"}><summary>All {plural(total, "declaration")}, '
                    f'in {plural(len(section.files), "file")}</summary><ul>{files}</ul></details>')
         if len(section.files) == 1 and not results:
-            results = self.renderer.render(text.without_credits(section.files[0].summary))
+            results = self.renderer.render(self.clean(section.files[0].summary))
         everything = [s for c in self.library.chapters for s in c.sections]
         turn = self.neighbours(everything, section, lambda s: f"{s.number} {esc(s.title)}")
         self.write(section.url, f"{section.number} {esc(section.title)}",
@@ -268,7 +286,7 @@ class Site:
 
     def file_page(self, f):
         title = self.renderer.inline(f.title)
-        summary = self.prose(text.without_credits(f.summary)) if f.summary else ""
+        summary = self.prose(self.clean(f.summary)) if f.summary else ""
         body = "".join(self.declaration(d) for d in f.decls) or (
             '<p class="note">This file has no public declaration.</p>')
         self.write(f"/{f.path}/", title,
@@ -406,6 +424,7 @@ class Site:
 
     def search(self):
         def plain(value, size):
+            value = re.sub(r"\[([^\]]+)\]\([^)\s]+\)", r"\1", value)
             value = " ".join(re.sub(r"\*\*|`|(?<![\w*])\*(?=\w)|(?<=\w)\*(?![\w*])", "", value).split())
             return value if len(value) <= size else value[:size].rsplit(" ", 1)[0] + " …"
         entries = [["Chapter", f"{c.number} {c.title}", c.url, "", ""] for c in self.library.chapters]

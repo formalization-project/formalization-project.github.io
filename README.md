@@ -34,4 +34,6 @@ python3 -m http.server -d _site
 - A chapter that `FORMALIZATION.md` lists and `sections.toml` does not is added at the end of its part.
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
-- Citations of the Stacks Project are left out of the descriptions; the credit is on the page "Attribution".
+- Mathematics that a description writes in Unicode is typeset; what `sitegen/formula.py` does not recognize stays code.
+- Citations of the Stacks Project are left out of the descriptions; the credit is on the page "Attribution".  A sentence
+  that needs the cited result names this site's own, or else "a known result".

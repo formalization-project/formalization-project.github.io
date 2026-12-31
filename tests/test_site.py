@@ -1,6 +1,7 @@
 """Tests of the reader and of the renderer: `python3 -m unittest`."""
 import unittest
 
+from sitegen.formula import formula
 from sitegen.lean import parse
 from sitegen.text import Renderer, title, without_credits
 
@@ -59,6 +60,11 @@ class Credits(unittest.TestCase):
     def test_code_is_kept(self):
         self.check("Let `g : S' ⟶ S` be flat ([Stacks, Tag 01XZ]).", "Let `g : S' ⟶ S` be flat.")
 
+    def test_own_result(self):
+        self.assertEqual(without_credits("**A.** Text. For a scheme [Stacks, Tag 01XZ] applies.",
+                                         lambda tag, part: f"[Lemma 1.2.3](/a/#{tag})"),
+                         "**A.** Text. For a scheme [Lemma 1.2.3](/a/#01XZ) applies.")
+
     def test_labels(self):
         self.check("**Lemma 7.2** (`lem:mates`). Text (Setup 7.1, `setup:mates`).",
                    "**Lemma 7.2**. Text (Setup 7.1).")
@@ -66,6 +72,16 @@ class Credits(unittest.TestCase):
     def test_title(self):
         self.assertEqual(title("Stacks 01XZ: a title", "A/B"), "A title")
         self.assertEqual(title("", "A/FooBar"), "Foo bar")
+
+
+class Formulas(unittest.TestCase):
+    def test_mathematics(self):
+        self.assertEqual(formula("Rf_*(𝒪_X) ≅ E"), r"Rf_{*}(\mathcal{O}_{X})\cong E")
+        self.assertEqual(formula("Hʲ(K) ⊗[R] M"), r"H^{j}(K)\otimes _{R}M")
+
+    def test_code(self):
+        for code in ("fun x ↦ x", "IsFinite f", "U.ι", "f : M →ₗ N", "Type u", "a^^b", "{x"):
+            self.assertIsNone(formula(code), code)
 
 
 class Rendering(unittest.TestCase):

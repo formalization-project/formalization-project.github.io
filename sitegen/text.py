@@ -2,6 +2,8 @@
 import html
 import re
 
+from .formula import formula
+
 # ---------------------------------------------------------------- credits to the Stacks Project
 # They stand in the Lean files and, for the whole site, on the page Attribution.
 _T = r"0[0-9A-Z]{3}(?![\w])"
@@ -37,8 +39,11 @@ def _without_labels(text):
     return re.sub(r"[,;]\s+" + many + r"(?=[,;)])", "", text)
 
 
-def without_credits(text):
-    """The text without its citations of the Stacks Project and without TeX labels."""
+def without_credits(text, result=lambda tag, part: None):
+    """The text without its citations of the Stacks Project and without TeX labels.
+
+    Where a sentence needs the cited result, `result` gives the site's own, as a Markdown link.
+    """
     text = _without_labels(re.sub(r"~?\\cite(?:\[[^\]]*\])?\{(?:[Ss]tacks[^}]*|0\w{3})\}", "", text))
     if not re.search(r"[Ss]tacks|\b" + _T, text):
         return text
@@ -52,14 +57,14 @@ def without_credits(text):
         code.append(m[0])
         return f"\x03{len(code) - 1}\x03"
     text = re.sub(r"^```.*?^\s*```|(`+).+?\1|(?<!\\)\$[^$]+\$", stash, text, flags=re.S | re.M)
-    paragraphs = [_clean(p, i == 0) for i, p in enumerate(re.split(r"\n\s*\n", text))]
+    paragraphs = [_clean(p, i == 0, result) for i, p in enumerate(re.split(r"\n\s*\n", text))]
     text = "\n\n".join(p for p in paragraphs if p.strip())
     return re.sub(r"\x03(\d+)\x03", lambda m: _in_code(code[int(m[1])]), text)
 
 
 def title(text, path):
     """A file's title without credits; its name in words if nothing is left."""
-    text = re.sub(r"^(?:The standard (?:result|situation|definition|formula))\s*(?:[:,—–-]+\s*|$)", "",
+    text = re.sub(r"^(?:A known result|The standard (?:situation|definition|formula))\s*(?:[:,—–-]+\s*|$)", "",
                   without_credits(text)).strip().rstrip(".")
     if not text:
         text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", path.rsplit("/", 1)[-1]).capitalize()
@@ -67,16 +72,22 @@ def title(text, path):
 
 
 _GRAMMAR = [(re.compile(a), b) for a, b in (
+    (r"\b(?:[Tt]he|[Aa]n?) (?=\[\w+ [\d.]+\]\(/)", ""),
     (r",?\s*the standard result(?=\s*[,;)])", ""),
     (r"\(\s*the standard result\s*[:,;]?\s*", "("),
     (r"\*\*\s+the standard result\s*[:.]", "**"),
     (r"\b(?:[Tt]he|[Aa]n?|[Bb]oth|[Tt]his|[Ii]ts) the standard result\b", "the standard"),
     
     (r"([.!?]\*\*|[.!?]) the standard result", r"\1 The standard result"),
+    (r"(?:\b[Tt]he )?\bthis result(?=\s*[,;)])", ""),
+    (r"([.!?](?:\*\*)?)\s+this result\s*[:.,—]\s*(\w)", lambda m: m[1] + " " + m[2].upper()),
+    (r"([.!?](?:\*\*)?\s+|^\*{0,2})this result", r"\1This result"),
+    (r"^(\*\*)?[Tt]his result\s*[:.,—]\s*", r"\1"),
+    (r"\b(?:This|[Ii]t) is this result(?: for| at)?\b", "This is the statement"),
     (r"^the standard result", "The standard result"))]
 
 
-def _clean(p, first):
+def _clean(p, first, result):
     p = _URL.sub(lambda m: m[1] if m[1] and not re.search(_T, m[1]) and "acks" not in m[1] else m[1] or "", p)
     p = _BARE.sub("", _BRACKETS.sub("", p))
     p = re.sub(r"(?:(?<=[.!?])\s+|^)(?:[^.!?]|\.(?=\S))*(?:@\[stacks|\b[Ss]tacks (?:attribute|tag|label)s?\b(?!\s+`?0))(?:[^.!?]|\.(?=\S))*(?:[.!?](?=\s|$)|$)", "", p)
@@ -94,9 +105,10 @@ def _clean(p, first):
         kept = [s for i, s in enumerate(parts)
                 if (first and i == 0) or not (_ANY.search(s) or _NAMED.search(s)) or _states(s)]
         p = " ".join(kept)
-        p = _NAMED.sub("the literature", _ANY.sub(_noun, p))
+        p = _NAMED.sub("the literature", _ANY.sub(lambda m: _noun(m, result), p))
         for pattern, value in _GRAMMAR:
             p = pattern.sub(value, p)
+        p = p.replace("the standard result", "a known result").replace("The standard result", "A known result")
     p = re.sub(r"\s*\((?:Lemma|Proposition|Theorem|Section) \d+\.\d+\.\d+\)", "", p)
     p = re.sub(r"AxiomMath/Stacks(['’])?", lambda m: "AxiomMath" + ("'s" if m[1] else ""), p)
     p = re.sub(r"\b[Tt]he terminology is that of Stacks and of\b", "The terminology is that of", p)
@@ -120,8 +132,12 @@ def _in_code(code):
     return re.sub(r"\s*(?:(?:of|by) )?(?:\(Stacks 0\w{3}[^)]*\)|\bStacks 0\w{3})", "", code)
 
 
-def _noun(m):
+def _noun(m, result):
     """What stands for a citation in the middle of a sentence."""
+    tag = re.search(r"\b" + _T, m[0])
+    part = re.search(r"\((\w{1,4})\)|\b(?:part|clause|item)s? (\w+)", m[0][tag.end():]) if tag else None
+    if tag and (found := result(tag[0], (part[1] or part[2]) if part else "")):
+        return found
     kind = re.search(r"Situation|Definition|Equation", m[0])
     return "the standard " + (kind[0].lower() if kind else "result")
 
@@ -177,6 +193,8 @@ class Renderer:
         blocks = "".join(self._block(b) for b in re.split(r"\n\s*\n", text) if b.strip())
         while "\x00" in blocks:
             blocks = re.sub(r"\x00(\d+)\x00", lambda m: keep[int(m[1])], blocks)
+        # A short formula keeps the punctuation that follows it on its line.
+        blocks = re.sub(r'(<span class="m">[^<]{1,60}</span>)([.,;:)]+)', r'<span class="k">\1\2</span>', blocks)
         return re.sub(r"<p>(<div class=\"M\".*?</div>|<pre>.*?</pre>)</p>", r"\1", blocks, flags=re.S)
 
     def inline(self, text):
@@ -185,6 +203,8 @@ class Renderer:
     def _code(self, code):
         code = " ".join(code.split())
         link = self.declaration(code)
+        if not link and (tex := formula(code)):
+            return f'<span class="m">{html.escape(tex)}</span>'
         body = f"<code>{html.escape(code)}</code>"
         return f'<a href="{link}">{body}</a>' if link else body
 
