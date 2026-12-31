@@ -10,6 +10,7 @@ when they differ.  The text is the library's, put in plain English: a mistake in
 | `sections.toml` | the chapters and their sections; the one file to edit when the library is reorganized |
 | `results.tsv` | what stands for a cited result that no declaration of the library is tagged with |
 | `sentences.tsv` | plain mathematics for the sentences of the library that name Lean code |
+| `proofs/` | proofs of the results that no manuscript prints, by part and chapter |
 | `build.py` | builds the site |
 | `check.py` | checks links, that no file or declaration is missing, and that the results are in plain English |
 | `sitegen/` | the reader of Lean files, the text renderer, the pages |
@@ -37,7 +38,10 @@ python3 -m http.server -d _site
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
 - Each main result has a page of its own: the statement, the link to its Lean source and its proof.  The proof is that of
-  the manuscript the result comes from; for the others the page links to the proof in Lean.
+  the manuscript the result comes from, else the one in `proofs/`, written from the proof in Lean.  Without either, the
+  page has no heading "Proof".
+- An entry of `proofs/` begins with the Lean name and the key of the statement.  `[[name]]` cites a numbered result,
+  `[[words|name]]` any other declaration.  A proof lapses when the statement in Lean changes; the workflow then lists it.
 - Mathematics that a description writes in Unicode is typeset, and a diagram typed with letters is drawn.
 - The site reads like a printed text.  Sentences on the Lean form or the proof in Lean are left out.  A sentence of the
   statement that names Lean code is replaced by its row in `sentences.tsv`; without one it is left out, and the page says
