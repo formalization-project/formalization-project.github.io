@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 31.8.24 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/">31. Algebraic spaces and their morphisms</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/modules-on-algebraic-spaces/">31.8 Modules on algebraic spaces</a></p>
+<h1>Lemma 31.8.24 <span class=ref><a href="/bibliography/Lan26m/">[Lan26m, Lemma 2.21 (1)]</a></span></h1><div class="statement"><p>Suppose that <span class="m">X</span> is a scheme. Then <span class="m">X</span> is quasi-excellent in the sense of [Definition 2.20] if, and only if, it is a quasi-excellent scheme [...].</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Regularity/QuasiExcellent.lean#L80">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/AlgebraicGeometry.IsQuasiExcellentScheme.restrict/">Theorem 22.8.26</a>, a scheme is quasi-excellent if, and only if, so are the rings of all its affine open subschemes.</p><ul><li>Suppose that <span class="m">X</span> is quasi-excellent in the sense of <a href="/result/DCAG.AlgebraicSpace.isQuasiExcellentSpace_iff_forall_isAffine/">Definition 2.20</a>. Since open immersions are étale, <span class="m">X</span> is a quasi-excellent scheme. Conversely, suppose that <span class="m">X</span> is a quasi-excellent scheme. Note that an affine scheme <span class="m">W</span> étale over <span class="m">X</span> is locally of finite type over <span class="k"><span class="m">X</span>,</span> and hence, quasi-excellent (<a href="/result/AlgebraicGeometry.isQuasiExcellentScheme_and_isExcellentScheme_of_locallyOfFiniteType/">Theorem 22.8.22</a>). Consequently, so is the ring <span class="k"><span class="m">\Gamma(W,\mathcal{O}_W)</span>.</span></li></ul><ul><li>The affine open subschemes of <span class="m">U</span> are étale over <span class="k"><span class="m">X</span>.</span> Hence, the rings of these subschemes are quasi-excellent, and <span class="m">U</span> is a quasi-excellent scheme. Note that every local ring of <span class="m">U</span> is a localization of such a ring. Moreover, localizations of quasi-excellent rings are quasi-excellent (<a href="/result/isQuasiExcellent_and_isExcellent_of_essFiniteType/">Theorem 12.6.80</a>).</li></ul></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.AlgebraicSpace.isQuasiExcellentSpace_iff_forall_etale/">‹ Remark 31.8.23</a><a rel="next" href="/result/DCAG.AlgebraicSpace.isQuasiExcellentSpace_iff_forall_isAffine/">Definition 31.8.25 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2031.8.24&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.AlgebraicSpace.isQuasiExcellentSpace_yonedaSpace_iff/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Regularity/QuasiExcellent.lean%23L80%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

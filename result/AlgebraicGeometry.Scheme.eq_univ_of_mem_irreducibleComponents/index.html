@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 20.13.33 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#schemes">Schemes</a> › <a href="/chapter/schemes-and-quasi-coherent-sheaves/">20. Schemes and quasi-coherent sheaves</a> › <a href="/chapter/schemes-and-quasi-coherent-sheaves/noetherian-normal-and-regular-schemes/">20.13 Noetherian, normal and regular schemes</a></p>
+<h1>Lemma 20.13.33 <span class=ref><a href="/bibliography/Lan26n/">[Lan26n, Lemma 4.16]</a></span></h1><div class="statement"><p>Let <span class="m">S</span> be an irreducible component of a connected Noetherian scheme <span class="m">Z</span> which satisfies Serre's condition <span class="k"><span class="m">(S_2)</span>.</span> Assume that no point <span class="m">z</span> of <span class="m">S</span> such that <span class="m">\mathcal{O}_{Z,z}</span> has Krull dimension at most one lies on another irreducible component of <span class="k"><span class="m">Z</span>.</span> Then <span class="m">Z = S</span> as sets.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/PropertiesOfSchemes/SerreConnected.lean#L85">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Assume that <span class="k"><span class="m">Z \neq S</span>.</span> Denote by <span class="m">W</span> the union of the other irreducible components of <span class="k"><span class="m">Z</span>.</span> Since <span class="m">Z</span> is connected, <span class="m">S \cap W</span> is nonempty. Let <span class="m">z</span> be the generic point of an irreducible component of <span class="k"><span class="m">S \cap W</span>.</span> Since <span class="m">z</span> lies on <span class="m">S</span> and on another irreducible component of <span class="k"><span class="m">Z</span>,</span> the Krull dimension of <span class="m">\mathcal{O}_{Z,z}</span> is at least two. Hence, by <span class="k"><span class="m">(S_2)</span>,</span> the depth of <span class="m">\mathcal{O}_{Z,z}</span> is at least two. Thus, by <a href="/result/DCAG.PuncturedSpectrum.isConnected_puncturedSpectrum_of_two_le_depth/">Theorem 12.8.32</a>, its punctured spectrum is connected. It consists of the points <span class="m">z^\prime \neq z</span> of <span class="m">Z</span> whose closure contains <span class="k"><span class="m">z</span>.</span> By the choice of <span class="k"><span class="m">z</span>,</span> none of these points lies in <span class="k"><span class="m">S \cap W</span>.</span> Hence, the punctured spectrum is the disjoint union of the closed subsets of its points on <span class="m">S</span> and of its points on <span class="k"><span class="m">W</span>.</span> These subsets are nonempty. Indeed, the generic points of <span class="m">S</span> and of another irreducible component of <span class="m">Z</span> which contains <span class="m">z</span> differ from <span class="k"><span class="m">z</span>.</span> This contradicts the connectedness.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/AlgebraicGeometry.isGorenstein_of_isRegular/">‹ Theorem 20.13.32</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2020.13.33&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/AlgebraicGeometry.Scheme.eq_univ_of_mem_irreducibleComponents/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/SchemeTheory/PropertiesOfSchemes/SerreConnected.lean%23L85%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

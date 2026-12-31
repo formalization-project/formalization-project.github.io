@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 17.1.49 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-1">Preliminaries</a> › <a href="/browse/#triangulated-categories">Triangulated categories</a> › <a href="/chapter/mates-and-the-2-category-of-triangulated-categories/">17. Mates and the 2-category of triangulated categories</a> › <a href="/chapter/mates-and-the-2-category-of-triangulated-categories/triangulated-functors-and-transformations/">17.1 Triangulated functors and transformations</a></p>
+<h1>Lemma 17.1.49 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma B.10 (1) (left adjoints)]</a></span></h1><div class="statement"><p>Let <span class="m">(F,\xi)</span> be a triangulated functor of triangulated categories. [...] There is a similar statement for left adjoints.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/TwoCategory/Triangulated.lean#L618">Lean source</a></p><h2>Proof</h2><div class="proof"><p>In <a href="/result/DCAG.CategoricalPreliminaries.Triang.isLeftAdjoint_iff/">Lemma B.10 (1)</a> and <a href="/result/DCAG.CategoricalPreliminaries.isEquivalence_iff_exists_isTrinatural/">Lemma B.10 (2)</a> the converses should be clear.</p><p>We prove the claim in <a href="/result/DCAG.CategoricalPreliminaries.Triang.isLeftAdjoint_iff/">Lemma B.10 (1)</a>. Define <span class="m">\zeta</span> to be the isomorphism arising in <a href="/result/DCAG.CategoricalPreliminaries.Trans.isLeftAdjoint_iff_exists_isTransAdjunction/">Lemma B.5 (1)</a>, so that <span class="m">\eta</span> and <span class="m">\epsilon</span> are transnatural. Let <span class="m">\zeta^\prime\colon GT\cong TG</span> be a natural isomorphism such that <span class="m">\eta</span> is transnatural. By <a href="/result/DCAG.CategoricalPreliminaries.Trans.CatWithTranslation.areMates_tfae/">Lemma B.4</a>, <span class="m">(\xi,(\zeta^\prime)^{-1})</span> are mates under (B.2), and so are <span class="k"><span class="m">(\xi,\zeta^{-1})</span>.</span> Hence, <span class="k"><span class="m">(\zeta^\prime)^{-1} = \zeta^{-1}</span>,</span> i.e. <span class="k"><span class="m">\zeta^\prime = \zeta</span>.</span> The fact that <span class="m">(G,\zeta)</span> is triangulated is shown in the proof of [<a href="/bibliography/Lip09/">Lip09</a>, (3.3.8)]. Therefore, <span class="m">\eta</span> and <span class="m">\epsilon</span> are trinatural by <a href="/result/DCAG.CategoricalPreliminaries.isTrinaturalTriangulated_iff/">Lemma B.7</a>.</p><p>The proof of <a href="/result/DCAG.CategoricalPreliminaries.isEquivalence_iff_exists_isTrinatural/">Lemma B.10 (2)</a> follows from the fact that any equivalence can be promoted to an adjoint equivalence [Riehl 2026, Corollary 4.3.6], so one reduces to <a href="/result/DCAG.CategoricalPreliminaries.Triang.isLeftAdjoint_iff/">Lemma B.10 (1)</a>.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.CategoricalPreliminaries.Triang.eq_leftAdjoint_of_isAdjunctionInTriang/">‹ Lemma 17.1.48</a><a rel="next" href="/result/DCAG.CategoricalPreliminaries.Triang.isEquivalence_iff_exists_triequivalence/">Lemma 17.1.50 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2017.1.49&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.CategoricalPreliminaries.Triang.isRightAdjoint_iff/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/TwoCategory/Triangulated.lean%23L618%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

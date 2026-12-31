@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corollary 43.3.4 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/perfect-complexes/">43. Perfect complexes</a> › <a href="/chapter/perfect-complexes/generators-and-thick-subcategories/">43.3 Generators and thick subcategories</a></p>
+<h1>Corollary 43.3.4 <span class=ref><a href="/bibliography/Lan26g/">[Lan26g, Corollary 3.10]</a></span></h1><div class="statement"><p>For any <span class="m">J</span>-2 quasi-compact quasi-separated algebraic space <span class="k"><span class="m">X</span>,</span> <span class="m">D^b_{\operatorname{coh}}(X)</span> admits a classical generator.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/ClassicalGenerators.lean#L366">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Let <span class="m">i\colon Z \to X</span> be a closed immersion from an integral algebraic space. Choose an étale presentation <span class="k"><span class="m">s\colon V \to Z</span>.</span> Then <span class="m">i\circ s</span> is of finite presentation, and so <span class="m">\operatorname{reg}(V)</span> is open. By <a href="/result/DCAG.AlgebraicSpace.tfae_mem_regularLocus/">Remark 3.5</a>, <span class="m">\operatorname{reg}(Z)</span> is open because <span class="m">|s|</span> is an open morphism. As <span class="m">Z</span> is integral, its generic point is contained in <span class="k"><span class="m">\operatorname{reg}(Z)</span>.</span> Hence, <span class="m">Z</span> is <span class="k"><span class="m">J\textrm{-}0</span>.</span> Thus, the claim follows from <a href="/result/DCAG.Perfectness.exists_triangEnvelope_singleton_eq_of_isJ0/">Proposition 3.9</a>.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Perfectness.forall_isJ0_iff_forall_exists_triangEnvelope_singleton_eq/">‹ Proposition 43.3.3</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Corollary%2043.3.4&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Perfectness.exists_triangEnvelope_singleton_eq_of_isJ2/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/ClassicalGenerators.lean%23L366%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

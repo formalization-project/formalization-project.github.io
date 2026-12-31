@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 40.3.4 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/weak-approximability-in-geometry/">40. Weak approximability in geometry</a> › <a href="/chapter/weak-approximability-in-geometry/the-preferred-equivalence-class-for-algebraic-spaces/">40.3 The preferred equivalence class for algebraic spaces</a></p>
+<h1>Lemma 40.3.4 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma A.9]</a></span></h1><div class="statement"><p>Any quasi-compact quasi-separated algebraic space satisfies P.E.C.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/PreferredEquivalence/Qcqs.lean#L153">Lean source</a></p><h2>Proof</h2><div class="proof"><p>We apply the induction principle (<a href="/result/AlgebraicGeometry.Space.qcqs_induction_on_enlargement/">Theorem 39.7.1</a>), starting from the empty open subspace. The empty algebraic space satisfies P.E.C., as its derived category is zero. Consider an elementary distinguished square <span class="m">j\colon U \to W</span> and <span class="m">f\colon V \to W</span> where <span class="m">U</span> and <span class="m">W</span> are quasi-compact open subspaces of the given algebraic space, <span class="m">V</span> is affine, and <span class="m">U</span> satisfies P.E.C. The affine scheme <span class="m">V</span> satisfies P.E.C. [<a href="/bibliography/Nee24/">Nee24</a>, Theorem 3.2(iii)]. Hence, <span class="m">W</span> satisfies P.E.C. by <a href="/result/DCAG.PreferredEquivalence.pec_of_isElementaryDistinguishedSquare/">Lemma A.8</a>. This completes the proof.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.PreferredEquivalence.stdInPreferredClass_space/">‹ Theorem 40.3.3</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2040.3.4&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.PreferredEquivalence.pec_of_qcqs/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/PreferredEquivalence/Qcqs.lean%23L153%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

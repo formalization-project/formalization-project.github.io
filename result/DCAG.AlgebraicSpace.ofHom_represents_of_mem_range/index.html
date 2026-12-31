@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 31.5.49 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-2">Geometry</a> › <a href="/browse/#algebraic-spaces">Algebraic spaces</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/">31. Algebraic spaces and their morphisms</a> › <a href="/chapter/algebraic-spaces-and-their-morphisms/points/">31.5 Points</a></p>
+<h1>Lemma 31.5.49 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 2.8]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be an algebraic space. If <span class="m">t\colon \operatorname{Spec}(k)\to X</span> is a morphism from a field such that <span class="k"><span class="m">t(\operatorname{Spec}(k))=p</span>,</span> then <span class="m">t</span> represents <span class="k"><span class="m">p</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Points/Residual.lean#L152">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Recall that morphisms <span class="m">a\colon \operatorname{Spec}(K_1) \to X</span> and <span class="m">b\colon \operatorname{Spec}(K_2) \to X</span> from fields are equivalent if there exist a field <span class="m">\Omega</span> and morphisms <span class="m">c_i\colon \operatorname{Spec}(\Omega) \to \operatorname{Spec}(K_i)</span> with <span class="k"><span class="m">a\circ c_1 = b\circ c_2</span>,</span> that <span class="m">|X|</span> is the set of equivalence classes. Moreover, <span class="m">|t|\colon |\operatorname{Spec}(k)|\to |X|</span> sends the class of <span class="m">y\colon \operatorname{Spec}(K) \to \operatorname{Spec}(k)</span> to the class of <span class="m">t\circ y</span> the theory of points of algebraic spaces, <a href="/result/AlgebraicGeometry.Space.points/">Definition 31.5.1</a>. The space <span class="m">|\operatorname{Spec}(k)|</span> is a single point, the class of the identity of <span class="k"><span class="m">\operatorname{Spec}(k)</span>.</span> Indeed, <span class="m">y\circ \operatorname{id}_{\operatorname{Spec}(K)} = \operatorname{id}_{\operatorname{Spec}(k)}\circ y</span>, so <span class="m">y</span> is equivalent to the identity. Hence, <span class="m">t(\operatorname{Spec}(k))</span> consists of the class of <span class="k"><span class="m">t\circ \operatorname{id}_{\operatorname{Spec}(k)} = t</span>.</span> As <span class="k"><span class="m">t(\operatorname{Spec}(k))=p</span>,</span> the class of <span class="m">t</span> is <span class="k"><span class="m">p</span>;</span> that is, <span class="m">t</span> represents <span class="k"><span class="m">p</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/AlgebraicGeometry.Space.geometricPointOfSpecHom/">‹ Definition 31.5.48</a><a rel="next" href="/result/DCAG.AlgebraicSpace.isCohenMacaulayAt_iff_of_chartPoint/">Remark 31.5.50 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2031.5.49&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.AlgebraicSpace.ofHom_represents_of_mem_range/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces/Points/Residual.lean%23L152%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

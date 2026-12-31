@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 46.6.6 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/browse/#duality">Duality</a> › <a href="/chapter/duality-for-algebraic-spaces/">46. Duality for algebraic spaces</a> › <a href="/chapter/duality-for-algebraic-spaces/dualizing-complexes-and-duality-over-a-field/">46.6 Dualizing complexes and duality over a field</a></p>
+<h1>Lemma 46.6.6 <span class=ref><a href="/bibliography/Lan26k/">[Lan26k, Lemma 2.7]</a></span></h1><div class="statement"><p><span class="m">\operatorname{Supp}(f^!\mathcal{O}_{\operatorname{Spec}(k)})=|X|</span>.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Duality/DualizingSupport.lean#L175">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Fix <span class="k"><span class="m">x\in|X|</span>.</span> Choose an étale germ <span class="m">a\colon (U,u)\to (X,x)</span> with <span class="m">U</span> an affine scheme. Denote by <span class="m">f_U\colon U\to\operatorname{Spec}(k)</span> the composite <span class="k"><span class="m">f\circ a</span>.</span> By [<a href="/bibliography/GL26/">GL26</a>, Lemma 2.21], we have <span class="k"><span class="m">(f\circ a)^!\cong a^!f^!</span>.</span> As <span class="m">U</span> is affine and <span class="m">X</span> is quasi-separated, <span class="m">a</span> is quasi-affine [<a href="/bibliography/GL26/">GL26</a>, Lemma 2.19], and in particular, separated. Hence, [<a href="/bibliography/GL26b/">GL26b</a>, Lemma 3.2] applies to the separated étale morphism <span class="m">a</span> of Noetherian algebraic spaces, and gives <span class="k"><span class="m">a^!\cong\mathbf{L}a^{\ast}</span>.</span> Consequently,</p><div class="M">\mathbf{L}a^{\ast}f^!\mathcal{O}_{\operatorname{Spec}(k)} \cong a^!f^!\mathcal{O}_{\operatorname{Spec}(k)} \cong f_U^!\mathcal{O}_{\operatorname{Spec}(k)}.</div><p>By <a href="/result/DCAG.Duality.isDualizingComplex_upperShriek_obj/">Theorem 45.2.13</a>, <span class="m">f_U^!\mathcal{O}_{\operatorname{Spec}(k)}</span> is a dualizing complex on <span class="k"><span class="m">U</span>.</span> Moreover, by <a href="/result/Dualizing.isDualizingComplex_localization/">Theorem 12.9.7</a>, the stalk of <span class="m">f_U^!\mathcal{O}_{\operatorname{Spec}(k)}</span> at <span class="m">u</span> is a dualizing complex for <span class="k"><span class="m">\mathcal{O}_{U,u}</span>.</span> However, a dualizing complex <span class="m">\omega</span> for a nonzero ring <span class="m">A</span> is nonzero (e.g. <a href="/result/Dualizing.IsDualizingComplex/">Definition 12.9.6</a> implies <span class="k"><span class="m">A\cong \mathbf{R}\operatorname{Hom}_A(\omega,\omega)</span>).</span> Thus, <span class="m">x\in\operatorname{Supp}(f^!\mathcal{O}_{\operatorname{Spec}(k)})</span>, which completes the proof.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Duality.isDualizingComplexOnSpace_upperShriek_obj/">‹ Lemma 46.6.5</a><a rel="next" href="/result/DCAG.Duality.isGorenstein_iff_isInvertible_upperShriek_structureQcObj/">Lemma 46.6.7 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2046.6.6&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Duality.supp_upperShriek_fieldSpace/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Duality/DualizingSupport.lean%23L175%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

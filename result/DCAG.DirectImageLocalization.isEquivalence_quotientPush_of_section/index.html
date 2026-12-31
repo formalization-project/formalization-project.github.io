@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Corollary 56.5.40 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-4">Topics in geometry</a> › <a href="/browse/#singularities">Singularities</a> › <a href="/chapter/bondal-orlov-localization/">56. Bondal–Orlov localization</a> › <a href="/chapter/bondal-orlov-localization/the-localization-theorem-and-examples/">56.5 The localization theorem and examples</a></p>
+<h1>Corollary 56.5.40 <span class=ref><a href="/bibliography/Lan26m/">[Lan26m, Corollary 3.12 (rational point)]</a></span></h1><div class="statement"><p>In particular, if <span class="m">X = \operatorname{Spec}(S)</span> for a Noetherian local ring <span class="k"><span class="m">S</span>,</span> <span class="m">Z = \{x\}</span> for the closed point <span class="m">x</span> of <span class="k"><span class="m">X</span>,</span> and <span class="m">Y \times_X \operatorname{Spec}(\kappa(x))</span> has a <span class="m">\kappa(x)</span>-rational point, then <span class="m">\Phi^Z_f</span> is an equivalence.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/DirectImageLocalization/DenseImage.lean#L491">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By <a href="/result/DCAG.DirectImageLocalization.kernel_quotientPush_le_isZero/">Lemma 2.13</a> and Lemma 2.2(3), the essential image of <span class="m">\Phi^Z_f</span> is a triangulated subcategory. As it contains <span class="m">\mathbf{R}f_\ast B = \Phi^Z_f(B)</span> for every <span class="k"><span class="m">B \in D^b_{\operatorname{coh},|f|^{-1}(Z)}(Y)</span>,</span> it contains the subcategory <span class="m">\mathcal{E}</span> of <a href="/result/DCAG.DirectImageLocalization.eq_top_of_forall_hasFibreIndexOne/">Theorem 3.11</a>. By Lemma 2.9(5), <span class="m">f</span> is surjective. Hence, all its fibers are nonempty (see Section 2.1.3). Thus, <a href="/result/DCAG.DirectImageLocalization.eq_top_of_forall_hasFibreIndexOne/">Theorem 3.11</a> gives the first two claims. By Lemma 3.8(3), the last claim holds.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.DirectImageLocalization.isEquivalence_quotientPush_of_forall_hasFibreIndexOne/">‹ Corollary 56.5.39</a><a rel="next" href="/result/DCAG.DirectImageLocalization.isStructureUnitIso_iff_of_isBirational/">Remark 56.5.41 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Corollary%2056.5.40&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.DirectImageLocalization.isEquivalence_quotientPush_of_section/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/DirectImageLocalization/DenseImage.lean%23L491%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

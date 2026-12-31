@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 39.3.15 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/the-derived-category-of-an-algebraic-space/">39. The derived category of an algebraic space</a> › <a href="/chapter/the-derived-category-of-an-algebraic-space/coherence-of-adjoints-and-mates/">39.3 Coherence of adjoints and mates</a></p>
+<h1>Lemma 39.3.15 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 6.10 (first claim)]</a></span></h1><div class="statement"><p>A fibered square of algebraic spaces in which one of the two morphisms to its corner is flat is tor-independent.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces/Mates/TorIndependentOfFlat.lean#L63">Lean source</a></p><h2>Proof</h2><div class="proof"><p>We prove the first claim. Consider a fibered square of algebraic spaces with a flat morphism <span class="m">a\colon P \to B</span> and any morphism <span class="m">b\colon Q \to B</span> to its corner. Let <span class="m">\overline{p}</span> and <span class="m">\overline{q}</span> be geometric points of <span class="m">P</span> and <span class="m">Q</span> with the same image <span class="m">\overline{s}</span> in <span class="k"><span class="m">B</span>.</span> As <span class="m">a</span> is flat, <span class="m">\mathcal{O}_{P,\overline{p}}</span> is a flat <span class="m">\mathcal{O}_{B,\overline{s}}</span>-module, and so</p><div class="M">\operatorname{Tor}_i^{\mathcal{O}_{B,\overline{s}}}(\mathcal{O}_{P,\overline{p}}, \mathcal{O}_{Q,\overline{q}}) = 0 \quad \textrm{for all } i&gt;0.</div><p>That is, <span class="m">P</span> and <span class="m">Q</span> are tor-independent over <span class="m">B</span> (<a href="/result/AlgebraicGeometry.Space.TorIndependent/">Definition 31.16.4</a>).</p><p>For the second claim, each face of (2.1) is a fibered square. The morphisms <span class="m">f_1</span> and <span class="m">f_2</span> are flat by hypothesis, and <span class="k"><span class="m">p_i</span>,</span> <span class="k"><span class="m">g_i</span>,</span> and <span class="m">q_i</span> are flat by base change. In each face, one of the two morphisms to the corner of the square is among these: <span class="m">f_1</span> and <span class="m">f_2</span> for the bottom face, <span class="m">g_1</span> and <span class="m">g_2</span> for the top face, <span class="m">f_1</span> and <span class="m">f_2</span> for the two faces containing <span class="k"><span class="m">t</span>,</span> and <span class="k"><span class="m">p_1</span>,</span> respectively <span class="k"><span class="m">p_2</span>,</span> for the face containing <span class="k"><span class="m">t_1</span>,</span> respectively <span class="k"><span class="m">t_2</span>.</span> Hence, the first claim applies to each face.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.Mates.existsUnique_isAdjointTriple_dqc/">‹ Theorem 39.3.14</a><span></span></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2039.3.15&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Mates.torIndependent_of_isFlat_or_isFlat/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces/Mates/TorIndependentOfFlat.lean%23L63%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

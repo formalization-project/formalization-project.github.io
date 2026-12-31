@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 42.1.4 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/relatively-perfect-complexes/">42. Relatively perfect complexes</a> › <a href="/chapter/relatively-perfect-complexes/relatively-perfect-complexes/">42.1 Relatively perfect complexes</a></p>
+<h1>Lemma 42.1.4 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 4.3]</a></span></h1><div class="statement"><p>Let <span class="m">f\colon Y \to X</span> be a quasi-compact quasi-separated morphism of algebraic spaces with <span class="m">X</span> quasi-compact. Then <span class="m">\mathbf{R}f_\ast D^b_{\operatorname{qc}}(Y)\subseteq D^b_{\operatorname{qc}}(X)</span>.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/RelativelyPerfect/Bounded.lean#L185">Lean source</a></p><h2>Proof</h2><div class="proof"><p>By the truncation triangles for the bounded standard <span class="m">t</span>-structure, every object of <span class="m">D^b_{\operatorname{qc}}(Y)</span> is finitely built by its cohomology sheaves. Hence, we can reduce to checking the claim for every quasi-coherent <span class="m">\mathcal{O}_Y</span>-module. Applying <a href="/result/AlgebraicGeometry.Space.qcohDerived_derivedModulePushforward_obj/">Theorem 39.1.4</a>, we can find some <span class="m">N\geq 0</span> such that <span class="m">\mathbf{R}^i f_\ast M \cong 0</span> for all <span class="m">M\in \operatorname{Qcoh}(Y)</span> and <span class="k"><span class="m">i&gt;N</span>.</span> This completes the proof.</p></div><nav class="turn" aria-label="Previous and next"><a rel="prev" href="/result/DCAG.RelativelyPerfect.HasGlobalFiniteTorDimension/">‹ Definition 42.1.3</a><a rel="next" href="/result/DCAG.RelativelyPerfect.dbqc_of_isRelativelyPerfect/">Remark 42.1.5 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2042.1.4&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.RelativelyPerfect.dbqc_push_of_isQuasiCompact_of_isQuasiSeparated/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/RelativelyPerfect/Bounded.lean%23L185%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

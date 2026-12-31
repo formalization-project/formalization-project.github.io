@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Definition 16.1.1 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-1">Preliminaries</a> › <a href="/browse/#triangulated-categories">Triangulated categories</a> › <a href="/chapter/triangulated-categories-and-generation/">16. Triangulated categories and generation</a> › <a href="/chapter/triangulated-categories-and-generation/exact-functors-and-triangles/">16.1 Exact functors and triangles</a></p>
+<h1>Definition 16.1.1 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 7.2 (2), for functors, the right mate]</a></span></h1><div class="statement"><p>The <b>right mate</b> of <span class="m">\alpha \colon F&#x27;\circ H\to K\circ F</span> with respect to <span class="m">F\dashv G</span> and <span class="m">F&#x27;\dashv G&#x27;</span> (GL26 <b>Lemma 7.2(2)</b>; Definition 7.3): the composite <span class="m">HG\to G&#x27;F&#x27;HG\to G&#x27;KFG\to G&#x27;K</span> of the unit of the second adjunction, <span class="m">\alpha</span> and the counit of the first.</p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/Defs.lean#L160">Lean source</a></p><h2>Proof</h2><div class="proof"><p>The following proof follows [Riehl 2026, Proposition 4.3.8 and footnote 8]. See also [<a href="/bibliography/KS74/">KS74</a>, Proposition 2.1], [<a href="/bibliography/#BS20">BS20</a>, Lemma 4.2], [Cheng, Gurski, Riehl 2014, Sect. 1].</p><p>To prove <a href="/bibliography/GL26/">Lemma 7.2 (1)</a>, observe that given <span class="k"><span class="m">\alpha\colon F^\prime H\to KF</span>,</span> we have</p><div class="M">G^\prime K\epsilon\circ(G^\prime\alpha\circ\eta^\prime H)G =(G^\prime K\epsilon) \circ (G^\prime\alpha G) \circ (\eta^\prime HG) =G^\prime(K\epsilon\circ\alpha G)\circ\eta^\prime HG,\tag{7.3}</div><p>by [Godement 1958, Appendix, §1, (I), (II), (III)]. (Even though Godement states his formulas for the category of categories, these are valid in any <span class="m">2</span>-category) The LHS and RHS are the image of <span class="m">\alpha</span> under the clockwise and counterclockwise composites of the square (7.2), respectively.</p><p>The proof of <a href="/bibliography/GL26/">Lemma 7.2 (2)</a> follows by noting (7.3) is <span class="m">\overline{\alpha}</span> and that the image of <span class="m">\beta\colon HG\to G^\prime K</span> under the inverse commutative square to (7.2) gives the stated formula for <span class="k"><span class="m">\overline{\beta}</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><span></span><a rel="next" href="/result/DCAG.CategoricalPreliminaries.Trans.idIso/">Definition 16.1.2 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Definition%2016.1.1&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.CategoricalPreliminaries.mate/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TriangulatedCategories/Defs.lean%23L160%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>

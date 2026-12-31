@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lemma 43.4.1 — Formalization Project</title>
+<link rel="stylesheet" href="/static/katex/katex.min.css">
+<link rel="stylesheet" href="/static/style.css">
+<script defer src="/static/katex/katex.min.js"></script>
+<script defer src="/static/site.js"></script>
+</head>
+<body>
+<header><a class="name" href="/">Formalization Project</a><nav aria-label="Site"><a href="/attribution/">Attribution</a><a href="/browse/">Table of contents</a><a href="/bibliography/">Bibliography</a><a href="/search/">Search</a></nav></header>
+<div class="page">
+<main>
+<p class="crumbs"><a href="/browse/">Contents</a> › <a href="/browse/#part-3">Derived categories in geometry</a> › <a href="/chapter/perfect-complexes/">43. Perfect complexes</a> › <a href="/chapter/perfect-complexes/affine-spaces-and-closed-immersions/">43.4 Affine spaces and closed immersions</a></p>
+<h1>Lemma 43.4.1 <span class=ref><a href="/bibliography/GL26/">[GL26, Lemma 3.1]</a></span></h1><div class="statement"><p>Let <span class="m">X</span> be a quasi-separated algebraic space. Then <span class="m">\mathbf{R}i_\ast E\in D^b_{\operatorname{qc}}(X)</span> for all <span class="m">E\in D^b_{\operatorname{qc}}(\operatorname{Spec}(k))</span> where <span class="m">i\colon \operatorname{Spec}(k) \to X</span> represents some <span class="k"><span class="m">p\in |X|</span>.</span></p></div><p class="lean"><a href="https://github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/Affine.lean#L304">Lean source</a></p><h2>Proof</h2><div class="proof"><p>Since <span class="m">X</span> is quasi-separated it follows that <span class="m">\mathbf{R} i_\ast \mathcal{O}_{\operatorname{Spec}(k)}\in D^b_{\operatorname{qc}}(X)</span>. Indeed, <span class="m">i</span> must be an affine morphism (<a href="/result/AlgebraicGeometry.Space.isAffineHom_of_isArtinianRing/">Theorem 31.11.71</a>), so <span class="m">\mathbf{R}^j i_\ast \mathcal{O}_{\operatorname{Spec}(k)}\cong 0</span> for <span class="k"><span class="m">j\not=0</span>.</span></p><p>Now, any <span class="m">E\in D^b_{\operatorname{qc}}(\operatorname{Spec}(k))</span> is a small coproduct of shifts of <span class="k"><span class="m">\mathcal{O}_{\operatorname{Spec}(k)}</span>.</span> In particular, <span class="m">E\cong \oplus_{\alpha\in I} \mathcal{O}_{\operatorname{Spec}(k)}^{\oplus \alpha}[n_\alpha]</span> where <span class="m">I</span> is some finite set of cardinals. As <span class="m">\mathbf{R} i_\ast \mathcal{O}_{\operatorname{Spec}(k)}^{\oplus \alpha} \in D^b_{\operatorname{qc}}(X)</span> for each <span class="k"><span class="m">\alpha\in I</span>,</span> it follows that <span class="k"><span class="m">\mathbf{R} i_\ast E \in D^b_{\operatorname{qc}}(X)</span>.</span></p></div><nav class="turn" aria-label="Previous and next"><span></span><a rel="next" href="/result/DCAG.Perfectness.dbqc_pull_representative_of_dbqc_tensorObj_push/">Lemma 43.4.2 ›</a></nav>
+<footer><a href="https://github.com/lankp/Formalization-Project/issues/new?title=Site%3A%20Lemma%2043.4.1&amp;body=Page%3A%20https%3A//formalization-project.github.io/result/DCAG.Perfectness.dbqc_push_representative/%0ASource%3A%20https%3A//github.com/lankp/Formalization-Project/blob/9013dd03881d3adb1a6ffb2662439d5832b5f3a7/library/TopicsForDerivedCategoriesInGeometry/Perfectness/Affine.lean%23L304%0ACommit%3A%209013dd03881d3adb1a6ffb2662439d5832b5f3a7%0A%0AThe%20suggested%20change%3A%0A%0A">Suggest a change</a></footer>
+</main>
+</div>
+</body>
+</html>
