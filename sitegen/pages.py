@@ -31,8 +31,9 @@ def plural(n, word):
 
 
 class Site:
-    def __init__(self, library, commit, out, results, sentences={}, proofs={}, addresses=None):
+    def __init__(self, library, commit, out, results, sentences={}, proofs={}, addresses=None, later={}):
         self.library, self.commit, self.out = library, commit, Path(out)
+        self.later = later
         self.names, self.short = {}, defaultdict(list)
         self.tagged = defaultdict(list)
         for f in self.files:
@@ -643,28 +644,62 @@ class Site:
         return at
 
     def settle(self):
-        """Takes out the links that still lead to a later chapter: a result of a manuscript is cited there, any other in words."""
-        at, count = self._targets(), 0
+        """Takes out the links that still lead to a later chapter: a result of a manuscript is cited there, any other is stated in
+        words.  Returns the number of pages, and what `later.tsv` lacks."""
+        at, count, lacking = self._targets(), 0, {}
         pages = [(url, f.chapter) for url, (f, _) in at.items()] + [(s.url, c) for c in self.library.chapters for s in c.sections]
+        self.used = set()
         for url, chapter in pages:
             path = self.out / url.strip("/") / "index.html"
             old = path.read_text(encoding="utf-8")
-            def cite(m):
-                g, d = at.get(unquote(html.unescape(m[1])), (None, None))
-                if not g or g.chapter.number <= chapter.number:
-                    return m[0]
-                if not d or not d.papers:
-                    return text.GONE if re.fullmatch(r"[A-Z][\w-]* [\d.]+", m[3]) else m[3]
-                printed = self.library.numbers.get((d.papers[0].key, d.papers[0].label), ("", ""))[1]
-                own = f"{self.kind(d)} {d.number}" == m[3]
-                words = f"[{d.papers[0].key}{', ' + printed if printed else ''}]" if own else m[3]
-                return f'<a href="{self.cite(d.papers[0].key)}">{words}</a>'
             parts = re.split(r"(<(?:nav|header|aside)\b.*?</(?:nav|header|aside)>)", old, flags=re.S)
-            new = "".join(x if k % 2 else text.without_gone(self._TO.sub(cite, x)) for k, x in enumerate(parts))
+            new = "".join(x if k % 2 else self._in_words(x, chapter.number, at, lacking) for k, x in enumerate(parts))
             if new != old:
                 count += 1
                 path.write_text(new, encoding="utf-8")
-        return count
+        return count, lacking
+
+    def _in_words(self, page, chapter, at, lacking, depth=0):
+        """`page` without its links to a result of a later chapter."""
+        done, end = "", 0
+        for m in self._TO.finditer(page):
+            if m.start() < end:
+                continue
+            g, d = at.get(unquote(html.unescape(m[1])), (None, None))
+            if not g or g.chapter.number <= chapter:
+                continue
+            done += page[end:m.start()]
+            end = m.end()
+            if d and d.papers:
+                printed = self.library.numbers.get((d.papers[0].key, d.papers[0].label), ("", ""))[1]
+                own = f"{self.kind(d)} {d.number}" == m[3]
+                words = f"[{d.papers[0].key}{', ' + printed if printed else ''}]" if own else m[3]
+                done += f'<a href="{self.cite(d.papers[0].key)}">{words}</a>'
+            elif not d or not re.fullmatch(r"[A-Z][\w-]* [\d.]+", m[3]):
+                done += m[3]
+            else:
+                rows = [(p, w) for key, p, w in self.later.get(d.name, ()) if key == self.proof_key(d)]
+                for pattern, words in rows:
+                    before, after = pattern.split("*")
+                    if pattern != "*" and done.endswith(before) and page.startswith(after, end):
+                        done = done[:len(done) - len(before)] + self.renderer.inline(words)
+                        end += len(after)
+                        self.used.add((d.name, pattern))
+                        break
+                else:
+                    words = next((self.renderer.inline(w) for p, w in rows if p == "*"), None)
+                    if words is None:
+                        lacking[d.name] = self.proof_key(d)
+                        said = re.split(r"\n\s*\n", self.said(d)[0].strip())[0].rstrip(".") if depth < 2 else ""
+                        words = "the result “" + (self._in_words(self.renderer.inline(said), chapter, at, lacking, depth + 1)
+                                                  if said else esc(d.file.title)) + "”"
+                    else:
+                        self.used.add((d.name, "*"))
+                    if done.endswith(words + ", "):      # cited twice in a row
+                        done = done[:-2]
+                    else:
+                        done += text.in_words(done, words)
+        return done + page[end:]
 
     def redirects(self):
         """Pages at the addresses that the folders of the library give chapters and sections, and at the earlier ones of renamed

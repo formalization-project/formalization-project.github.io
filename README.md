@@ -12,6 +12,7 @@ when they differ.  The text is the library's, put in plain English: a mistake in
 | `folders.tsv` | some results of each folder, by which a renamed folder is recognized; written by the workflow |
 | `addresses.tsv` | the address of each main result and the key of its statement, by which a renamed result is recognized; written by the workflow |
 | `results.tsv` | what stands for a cited result that no declaration of the library is tagged with |
+| `later.tsv` | what a result of a later chapter states, in words, for the pages that cite it |
 | `sentences.tsv` | plain mathematics for the sentences of the library that name Lean code |
 | `proofs/` | proofs of the results that no manuscript prints, by folder of the library |
 | `build.py` | builds the site |
@@ -54,7 +55,7 @@ The address of a result does not depend on its number or chapter.
 - `contents.toml` puts the sections into chapters.  Every file stands in the chapter of its subject.  The order of the
   chapters follows the imports as far as that allows; `build.py` counts those that lead to a later chapter.
 - No page links to a later chapter, and `check.py` confirms it.  A later result of a manuscript is cited in the manuscript
-  instead, and any other is put in words.
+  instead, and any other is stated in the words of `later.tsv`; without a row there it is quoted in full.
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
 - Each main result has a page of its own: the statement, the link to its Lean source and its proof.  The proof is that of

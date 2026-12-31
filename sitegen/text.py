@@ -634,23 +634,19 @@ def _math(s):
     return s
 
 
-GONE = "\0"          # stands where a citation is taken out
-_LIST = rf"{GONE}(?:\s*\(\w+\))?(?:(?:,| and|, and|;) {GONE}(?:\s*\(\w+\))?)*"
 _NEEDS = ("by of in that with from to than under on for as apply applying applies use uses using and or see is are then invoking "
-          "combining recall via hence thus since proves both like").split()
+          "combining recall via hence thus since because if when where while but both like compare also exactly therefore moreover "
+          "satisfies satisfy proves prove shows show gives give reproduces generalizes extends implies them it").split()
 
 
-def without_gone(page):
-    """A page without the citations that were taken out: the words "another result" stay only where the sentence needs them."""
-    if GONE not in page:
-        return page
-    page = re.sub(rf"\s*\((?:see |cf\. |compare |by |see also )?{_LIST}\)", "", page)
-    page = re.sub(rf"(?:(?<=[.>])|(?<=\. ))\s*(?:See|See also|Compare|Cf\.|This is) {_LIST}\.", "", page)
-    page = re.sub(rf"[,;] (?:see |cf\. |see also ){_LIST}(?=[.;)<])", "", page)
-    page = re.sub(rf"(?<=\w\)) {_LIST}(?=[.;])|, {_LIST}(?=[.;)])", "", page)
-
-    def bare(m):
-        return m[0] if m[1].lower() in _NEEDS else m[1]
-    page = re.sub(rf"\b(\w+) {_LIST}(?=[.;)<]| for | ?<span)", bare, page)
-    page = re.sub(rf"(^|\. |<p>){GONE}", r"\1Another result", page)
-    return page.replace(GONE, "another result")
+def in_words(before, words):
+    """`words`, in place of a citation, as the sentence around them needs them: with a capital at its beginning, and in brackets
+    where the citation only stood behind a word."""
+    before = re.sub(r"<[^>]*>", "", before[-400:].replace("</p>", "\n").replace("<p>", "\n")).replace("\xa0", " ")
+    if not before.strip() or before[-1:] == "\n" or re.search(r"(?<!e\.g)(?<!i\.e)(?<!cf)[.:] ?$", before):
+        return words[:1].upper() + words[1:]
+    last = re.search(r"([\w)\]}]+)\s*$", before)
+    by = "by " if words.startswith("the theorem ") else ""
+    if before.endswith("("):
+        return by + words
+    return f"({by}{words})" if last and last[1].lower() not in _NEEDS else words

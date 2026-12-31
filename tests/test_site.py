@@ -8,7 +8,7 @@ from sitegen.formula import formula
 from sitegen.lean import parse
 from sitegen.library import Library
 from sitegen.pages import Site
-from sitegen.text import GONE, Renderer, key, opening, statement, title, typeset, without_credits, without_gone
+from sitegen.text import Renderer, in_words, key, opening, statement, title, typeset, without_credits
 from sitegen.typed import tikzcd
 
 SOURCE = '''module
@@ -166,18 +166,15 @@ class Rendering(unittest.TestCase):
         self.assertEqual(out.count("marker-end"), 1)
 
 
-class Gone(unittest.TestCase):
-    """A citation that is taken out leaves a sentence that reads well."""
+class InWords(unittest.TestCase):
+    """What stands for a citation of a later result fits the sentence."""
 
-    def test_words_only_where_needed(self):
-        for before, after in ((f"It is dense ({GONE}, {GONE}).", "It is dense."),
-                              (f"Then Y is excellent {GONE}.", "Then Y is excellent."),
-                              (f"Let k be a field. See {GONE}.", "Let k be a field."),
-                              (f"It is flat, {GONE}.", "It is flat."),
-                              (f"Hence, by {GONE}, it is open.", "Hence, by another result, it is open."),
-                              (f"This follows from {GONE}.", "This follows from another result."),
-                              (f"It is so. {GONE} gives the rest.", "It is so. Another result gives the rest.")):
-            self.assertEqual(without_gone(before), after)
+    def test_words_fit_the_sentence(self):
+        said = "the theorem that X is open"
+        for before, expected in (("<p>It holds by ", said), ("<p>", "The theorem that X is open"), ("<p>So it is. ", "The theorem that X is open"),
+                                 ("<p>Then X is dense ", f"(by {said})"), ("<p>Then X is dense (", f"by {said}"), ("<p>By 3, ", said),
+                                 ("<p>By <a>Lemma 2</a> and ", said)):
+            self.assertEqual(in_words(before, said), expected)
 
 
 class Renaming(unittest.TestCase):

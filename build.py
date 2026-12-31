@@ -41,6 +41,17 @@ def proofs(folder):
     return found
 
 
+def later(path):
+    """The rows of `later.tsv`: by a result of a later chapter, the key of its statement, the words that cite it, and what stands for
+    them, longer words first."""
+    found = {}
+    for line in path.read_text(encoding="utf-8").splitlines():
+        if line and line[0] != "#":
+            name, *row = line.split("\t")
+            found.setdefault(name, []).append(row)
+    return {name: sorted(rows, key=lambda row: -len(row[1])) for name, rows in found.items()}
+
+
 def known(path):
     """The addresses of the last build: by the name of a result, the key of its statement, or "=" and its later name."""
     return dict(line.split("\t") for line in path.read_text(encoding="utf-8").splitlines()) if path.exists() else {}
@@ -66,10 +77,13 @@ def main():
     shutil.copytree(HERE / "static", options.out / "static")
     library = Library(options.source, HERE / "sections.toml", HERE / "contents.toml", HERE / "folders.tsv")
     site = Site(library, commit, options.out, results(HERE / "results.tsv"),
-                sentences(HERE / "sentences.tsv"), proofs(HERE / "proofs"), known(HERE / "addresses.tsv"))
+                sentences(HERE / "sentences.tsv"), proofs(HERE / "proofs"), known(HERE / "addresses.tsv"), later(HERE / "later.tsv"))
     report = site.report()
     site.write_all()
-    settled = site.settle()
+    settled, lacking = site.settle()
+    if lacking:
+        report += ("\nThese results are cited before their chapter, and the pages quote them.  Say in words what each states, in "
+                   "`later.tsv`.\n\n" + "".join(f"- `{name}` `{key}`\n" for name, key in sorted(lacking.items())))
 
     files = site.files
     print(f"{len(files)} files, {sum(len(f.decls) for f in files)} public declarations, "
