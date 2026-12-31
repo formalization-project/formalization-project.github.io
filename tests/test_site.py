@@ -1,4 +1,6 @@
 """Tests of the reader and of the renderer: `python3 -m unittest`."""
+import itertools
+import random
 import tempfile
 import unittest
 from pathlib import Path
@@ -8,6 +10,7 @@ from sitegen.formula import formula
 from sitegen.lean import parse
 from sitegen.library import Library
 from sitegen.pages import Site
+from sitegen.places import places
 from sitegen.text import Renderer, key, opening, statement, title, typeset, without_credits
 from sitegen.typed import tikzcd
 
@@ -164,6 +167,38 @@ class Rendering(unittest.TestCase):
         out = self.r.render("\\begin{displaymath}\\begin{tikzcd} A \\arrow[r, \"f\"] & B \\end{tikzcd}\\end{displaymath}")
         self.assertIn(">f</span>", out)
         self.assertEqual(out.count("marker-end"), 1)
+
+
+class Places(unittest.TestCase):
+    """No file stands before one that it needs, and little moves."""
+
+    def test_nothing_moves_without_need(self):
+        self.assertEqual(places([1, 2, 3], [1, 1, 1], [[], [0], [1]], 3), [1, 2, 3])
+
+    def test_the_lighter_file_moves(self):
+        self.assertEqual(places([1, 2], [1, 5], [[1], []], 2), [2, 2])
+        self.assertEqual(places([1, 2], [5, 1], [[1], []], 2), [1, 1])
+
+    def test_files_that_cite_each_other_stand_together(self):
+        self.assertEqual(places([1, 3], [2, 1], [[1], [0]], 3), [1, 1])
+
+    def test_a_citation_moves_little_or_nothing(self):
+        self.assertEqual(places([1, 2], [1, 5], [[], []], 2, [(0, 1)]), [2, 2])
+        self.assertEqual(places([1, 2], [1, 5], [[], []], 2, [(0, 1)], limit=0), [1, 2])
+
+    def test_least_of_all_choices(self):
+        chance = random.Random(1)
+        for _ in range(200):
+            n = chance.randint(2, 6)
+            homes, weights = ([chance.randint(1, 3) for _ in range(n)] for _ in range(2))
+            needs = [[j for j in range(n) if j != i and chance.random() < 0.3] for i in range(n)]
+            def cost(x):
+                return sum(w * abs(a - b) for w, a, b in zip(weights, homes, x))
+            def good(x):
+                return all(x[i] >= x[j] for i in range(n) for j in needs[i])
+            found = places(homes, weights, needs, 3)
+            self.assertTrue(good(found))
+            self.assertEqual(cost(found), min(cost(x) for x in itertools.product((1, 2, 3), repeat=n) if good(x)))
 
 
 class Renaming(unittest.TestCase):

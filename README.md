@@ -7,15 +7,16 @@ when they differ.  The text is the library's, put in plain English: a mistake in
 
 | File | Content |
 |---|---|
-| `contents.toml` | the table of contents: parts, areas, chapters with their openings, and the folders each chapter holds |
+| `contents.toml` | the table of contents: parts, areas, chapters, and the folders that are the subject of each chapter |
 | `sections.toml` | the folders of `library/` and their sections |
 | `folders.tsv` | some results of each folder, by which a renamed folder is recognized; written by the workflow |
 | `addresses.tsv` | the address of each main result and the key of its statement, by which a renamed result is recognized; written by the workflow |
+| `references.tsv` | citations that hold a file behind the file it cites; written by the workflow |
 | `results.tsv` | what stands for a cited result that no declaration of the library is tagged with |
 | `sentences.tsv` | plain mathematics for the sentences of the library that name Lean code |
 | `proofs/` | proofs of the results that no manuscript prints, by folder of the library |
 | `build.py` | builds the site |
-| `check.py` | checks links, that no file or declaration is missing, and that the results are in plain English |
+| `check.py` | checks links, that no file or declaration is missing, that no chapter uses a later one, and that the results are in plain English |
 | `sitegen/` | the reader of Lean files, the text renderer, the pages |
 | `static/` | style, search, and [KaTeX](https://katex.org) (MIT licence) |
 | `.github/workflows/site.yml` | builds, checks and publishes |
@@ -40,6 +41,7 @@ python3 -m http.server -d _site
 | a file is new, changed, moved or removed | its page follows; a new file takes the section its path or title matches | a pattern in `sections.toml` |
 | a folder is renamed | it is recognized by its results and keeps its chapter | the new name in `sections.toml` and `contents.toml` |
 | a result is renamed | it is recognized by its statement, else by its source: its earlier address leads to it, and with the statement unchanged its proof in `proofs/` stays | a proof whose statement changed |
+| a file uses or cites a later chapter | it moves to the nearest chapter where it does not | the order in `contents.toml` |
 | a folder is new | it is one section of the last chapter that it builds on | its sections in `sections.toml`, its place in `contents.toml` |
 | a folder is removed | its sections go, and a chapter with none left goes | its line in `contents.toml` |
 
@@ -51,8 +53,9 @@ The address of a result does not depend on its number or chapter.
 
 - A file belongs to the first section of `sections.toml` that matches its path, else its title.  A new file that
   matches none is listed under "Further results" of its chapter; `build.py` counts these.
-- `contents.toml` puts the sections into chapters, so that later chapters build on earlier ones; `build.py` counts the
-  imports that lead to a later chapter.
+- `contents.toml` puts the sections into chapters.  No chapter uses or links to a later one: `sitegen/places.py` moves the files
+  whose imports or citations stand later than their subject, as few and as little as possible, and `check.py` confirms it.
+  A later result of a manuscript is cited in the manuscript instead, and one whose file would move too much is not named.
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
 - Each main result has a page of its own: the statement, the link to its Lean source and its proof.  The proof is that of

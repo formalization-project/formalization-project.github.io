@@ -5,7 +5,7 @@ import re
 from collections import Counter, defaultdict
 from multiprocessing import Pool
 from pathlib import Path
-from urllib.parse import quote
+from urllib.parse import quote, unquote
 
 from . import text
 from .library import slug
@@ -458,7 +458,7 @@ class Site:
             rows.append(f'<li><a class="t" href="{s.url}"><span>{s.number}</span> {esc(s.title)}</a>{inner}</li>')
         turn = self.neighbours(self.library.chapters, chapter, lambda c: f"{c.number}. {esc(c.title)}")
         self.write(chapter.url, f"Chapter {chapter.number}: {esc(chapter.title)}",
-                   f"<h1><span>Chapter {chapter.number}</span> {esc(chapter.title)}</h1>{self.renderer.render(chapter.opening)}"
+                   f"<h1><span>Chapter {chapter.number}</span> {esc(chapter.title)}</h1>"
                    f'<ol class="sections">{"".join(rows)}</ol>{turn}', self.crumbs(chapter), source=self.folder(chapter))
 
     def section_page(self, section):
@@ -633,6 +633,52 @@ class Site:
                    '<p class="note" id="state" role="status"></p><ol id="found"></ol>'
                    "<noscript><p>The search needs JavaScript.</p></noscript>",
                    scripts='\n<script defer src="/static/search.js"></script>')
+
+    _TO = re.compile(r'<a href="(/[^"#]*)(#[^"]*)?"[^>]*>(.*?)</a>', re.S)
+
+    def _targets(self):
+        """What stands at an address: the file, and the result or `None`."""
+        at = {f"/{f.path}/": (f, None) for f in self.files}
+        at.update({f"/result/{d.name}/": (d.file, d) for f in self.files for d in f.decls if d.main and self.names[d.name] is d})
+        return at
+
+    def references(self):
+        """The pairs of files of which a page of the first links to the second, and those that stand later and are no result of
+        a manuscript."""
+        at, found, later = self._targets(), set(), set()
+        for url, (f, _) in at.items():
+            page = (self.out / url.strip("/") / "index.html").read_text(encoding="utf-8")
+            for m in self._TO.finditer(re.sub(r"<(nav|header|aside)\b.*?</\1>", "", page, flags=re.S)):
+                g, d = at.get(unquote(html.unescape(m[1])), (f, None))
+                if g is not f:
+                    found.add((f.path, g.path))
+                    if g.chapter.number > f.chapter.number and not (d and d.papers):
+                        later.add((f.path, g.path))
+        return found, later
+
+    def settle(self):
+        """Takes out the links that still lead to a later chapter: a result of a manuscript is cited there, any other in words."""
+        at, count = self._targets(), 0
+        pages = [(url, f.chapter) for url, (f, _) in at.items()] + [(s.url, c) for c in self.library.chapters for s in c.sections]
+        for url, chapter in pages:
+            path = self.out / url.strip("/") / "index.html"
+            old = path.read_text(encoding="utf-8")
+            def cite(m):
+                g, d = at.get(unquote(html.unescape(m[1])), (None, None))
+                if not g or g.chapter.number <= chapter.number:
+                    return m[0]
+                if not d or not d.papers:
+                    return "another result" if re.fullmatch(r"[A-Z][\w-]* [\d.]+", m[3]) else m[3]
+                printed = self.library.numbers.get((d.papers[0].key, d.papers[0].label), ("", ""))[1]
+                own = f"{self.kind(d)} {d.number}" == m[3]
+                words = f"[{d.papers[0].key}{', ' + printed if printed else ''}]" if own else m[3]
+                return f'<a href="{self.cite(d.papers[0].key)}">{words}</a>'
+            parts = re.split(r"(<(?:nav|header|aside)\b.*?</(?:nav|header|aside)>)", old, flags=re.S)
+            new = "".join(x if k % 2 else self._TO.sub(cite, x) for k, x in enumerate(parts))
+            if new != old:
+                count += 1
+                path.write_text(new, encoding="utf-8")
+        return count
 
     def redirects(self):
         """Pages at the addresses that the folders of the library give chapters and sections, and at the earlier ones of renamed

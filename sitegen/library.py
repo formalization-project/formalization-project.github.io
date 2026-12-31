@@ -11,6 +11,7 @@ from multiprocessing import Pool
 from pathlib import Path
 
 from . import lean, text
+from .places import places
 
 PARTS = "### "
 OTHER = "Further results"
@@ -29,7 +30,6 @@ class Section:
 class Chapter:
     title: str
     area: str = ""
-    opening: str = ""
     number: int = 0
     sections: list = field(default_factory=list)
 
@@ -126,8 +126,10 @@ def _places(tex):
 
 
 class Library:
-    def __init__(self, source, table, contents, known=None):
-        """`known` is a file with some results of each folder, by which a renamed folder is recognized."""
+    def __init__(self, source, table, contents, known=None, references=()):
+        """`known` is a file with some results of each folder, by which a renamed folder is recognized; `references` are pairs of
+        files of which the first cites the second, besides the imports."""
+        self.references = references
         self.source = Path(source)
         root = self.source / "library"
         paths = sorted(str(p.relative_to(root))[:-5] for p in root.rglob("*.lean"))
@@ -316,7 +318,7 @@ class Library:
         titles = {c["path"]: [s[0] for s in c["sections"]] + [OTHER] for c in table}
         chapters, place, whole = [], {}, {}
         for entry in contents:
-            chapter = Chapter(entry["title"], entry["area"], entry.get("opening", ""))
+            chapter = Chapter(entry["title"], entry["area"])
             chapter.part = entry["part"]
             chapters.append(chapter)
             for name in entry["from"]:
@@ -345,6 +347,7 @@ class Library:
                     self._add(chapter, folder, name, found.pop((folder, name)))
         for (folder, name), files in found.items():
             self._add(place.get((folder, name)) or whole[folder], folder, name, files)
+        self._in_order(chapters)
         parts = []
         for chapter in chapters:
             if not chapter.sections:
@@ -355,6 +358,55 @@ class Library:
             parts[-1].chapters.append(chapter)
         return parts
 
+    def _in_order(self, chapters):
+        """Moves files so that no chapter uses a later one, as few and as little as possible.  Ten moved files of one
+        section stay together under its title.  Any other joins the section of its new chapter that it is closest to."""
+        files = [(f, n, s) for n, c in enumerate(chapters, 1) for s in c.sections for f in s.files]
+        index = {f.path: i for i, (f, _, _) in enumerate(files)}
+        needs = [[index[p] for name in f.imports if (p := name.replace(".", "/")) in index] for f, _, _ in files]
+        homes, weights = [n for _, n, _ in files], [1 + 4 * sum(d.main for d in f.decls) for f, _, _ in files]
+        cited = [(index[f], index[g]) for f, g in sorted(self.references) if f in index and g in index]
+        found = places(homes, weights, needs, len(chapters), cited)
+        near = defaultdict(list)
+        for i, others in enumerate(needs):
+            for k in others:
+                near[i].append(k)
+                near[k].append(i)
+        title, groups = {i: s.title for i, (_, _, s) in enumerate(files)}, defaultdict(list)
+        for i, ((f, home, section), n) in enumerate(zip(files, found)):
+            if n != home:
+                section.files.remove(f)
+                groups[n, home, section.title].append(i)
+        self.displaced = sum(map(len, groups.values()))
+        loose = []
+        for (n, _, name), members in sorted(groups.items()):
+            if name != OTHER and (len(members) >= 10 or name in {s.title for s in chapters[n - 1].sections}):
+                self._put(chapters[n - 1], name, [files[i][0] for i in members])
+            else:
+                loose += members
+        left = set(loose)
+        while left:
+            joined = {}
+            for i in sorted(left):
+                votes = Counter(title[k] for k in near[i] if found[k] == found[i] and k not in left)
+                if votes:
+                    joined[i] = min(votes, key=lambda name: (name == OTHER, -votes[name], name))
+            for i in joined or left:
+                title[i] = joined.get(i, OTHER)
+                self._put(chapters[found[i] - 1], title[i], [files[i][0]])
+            left -= set(joined or left)
+        for chapter in chapters:
+            chapter.sections = sorted((s for s in chapter.sections if s.files), key=lambda s: s.title == OTHER)
+
+    def _put(self, chapter, title, files):
+        """The section of a chapter with this title, with these files added to it."""
+        section = next((s for s in chapter.sections if s.title == title), None)
+        if not section:
+            section = Section(title)
+            chapter.sections.append(section)
+        section.files = sorted(section.files + files, key=lambda f: self.order[f.path])
+        return section
+
     def _last(self, files, of_file, chapters):
         """The last chapter that gives these files at least a tenth of what they import."""
         votes = Counter(c.title for f in files for name in f.imports if (c := of_file.get(name.replace(".", "/"))))
@@ -362,11 +414,7 @@ class Library:
 
     def _add(self, chapter, folder, title, files):
         """Adds files to the section of a chapter with this title."""
-        section = next((s for s in chapter.sections if s.title == title), None)
-        if not section:
-            section = Section(title)
-            chapter.sections.append(section)
-        section.files = sorted(section.files + files, key=lambda f: self.order[f.path])
+        section = self._put(chapter, title, files)
         self.moved[f"/{folder}/section/{slug(title)}/"] = section
         self.moved.setdefault(f"/{folder}/", chapter)
 

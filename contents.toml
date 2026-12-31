@@ -2,17 +2,16 @@
 #
 # part, area  where the chapter stands; a new name begins a new part or area
 # title       its title, which is also its address
-# opening     what it is about, in one or two sentences
-# from        what it holds: folders of `library/`, or single sections of one as "folder#section".  The sections are those
+# from        its subjects: folders of `library/`, or single sections of one as "folder#section".  The sections are those
 #             of `sections.toml`.  A folder without "#" stands for all of its sections that no chapter names.
 #
+# No chapter uses a later one: a file whose imports stand later than its subject is moved, as little as possible.
 # What the library has and this file does not name is placed by the imports of its files, and the workflow reports it.
 
 [[chapter]]
 part = "Preliminaries"
 area = "Categories and sheaves"
 title = "Sets and categories"
-opening = "Bounds on cardinals and heights, and the categories that all later chapters use: limits, adjunctions, localization, fibred categories."
 from = [
   "Preliminaries/SetTheory",
   "Preliminaries/Categories",
@@ -23,7 +22,6 @@ from = [
 part = "Preliminaries"
 area = "Categories and sheaves"
 title = "Topology"
-opening = "Irreducible components, dimension, and spectral and Jacobson spaces: the topology of schemes and algebraic spaces."
 from = [
   "Preliminaries/Topology",
 ]
@@ -32,7 +30,6 @@ from = [
 part = "Preliminaries"
 area = "Categories and sheaves"
 title = "Abelian categories and complexes"
-opening = "Complexes, their homology and filtrations, and the spectral sequences these give."
 from = [
   "Preliminaries/HomologicalAlgebra",
   "Preliminaries/SimplicialMethods",
@@ -42,7 +39,6 @@ from = [
 part = "Preliminaries"
 area = "Categories and sheaves"
 title = "Sheaves and stacks"
-opening = "Sheaves on spaces and on sites, their stalks and points, and descent."
 from = [
   "Preliminaries/SheavesOnSpaces",
   "Preliminaries/SitesAndSheaves",
@@ -52,8 +48,16 @@ from = [
 [[chapter]]
 part = "Preliminaries"
 area = "Categories and sheaves"
+title = "Derived categories"
+from = [
+  "Preliminaries/Injectives",
+  "Preliminaries/DerivedCategories",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Categories and sheaves"
 title = "Sheaves of modules"
-opening = "Modules over a sheaf of rings, on a space and on a site: tensor products, internal Hom, pullback and pushforward."
 from = [
   "Preliminaries/SheavesOfModules",
   "Preliminaries/ModulesOnSites",
@@ -63,18 +67,7 @@ from = [
 [[chapter]]
 part = "Preliminaries"
 area = "Categories and sheaves"
-title = "Derived categories"
-opening = "The derived category of an abelian category, its triangulated structure, and derived functors by resolutions."
-from = [
-  "Preliminaries/Injectives",
-  "Preliminaries/DerivedCategories",
-]
-
-[[chapter]]
-part = "Preliminaries"
-area = "Categories and sheaves"
 title = "Cohomology on ringed sites"
-opening = "The same theory on a ringed site, as algebraic spaces need it."
 from = [
   "Preliminaries/CohomologyOnSites",
   "Preliminaries/Hypercoverings",
@@ -84,7 +77,6 @@ from = [
 part = "Preliminaries"
 area = "Categories and sheaves"
 title = "Cohomology on ringed spaces"
-opening = "Cohomology, derived pullback and pushforward, and perfect and pseudo-coherent complexes on a ringed space."
 from = [
   "Preliminaries/CohomologyOfSheaves",
 ]
@@ -92,8 +84,7 @@ from = [
 [[chapter]]
 part = "Preliminaries"
 area = "Algebra"
-title = "Rings, modules and spectra"
-opening = "Modules over a commutative ring, localization, prime spectra, and extensions of fields."
+title = "Commutative algebra"
 from = [
   "Preliminaries/CommutativeAlgebra#Modules, ideals and linear algebra",
   "Preliminaries/CommutativeAlgebra#Localization and spectra",
@@ -102,24 +93,8 @@ from = [
   "Preliminaries/CommutativeAlgebra#Finite presentation",
   "Preliminaries/CommutativeAlgebra#Further results",
   "Preliminaries/Fields",
-]
-
-[[chapter]]
-part = "Preliminaries"
-area = "Algebra"
-title = "Flat and finite algebras"
-opening = "Flatness and its local criteria; integral, finite and quasi-finite ring maps."
-from = [
   "Preliminaries/CommutativeAlgebra#Flat modules",
   "Preliminaries/CommutativeAlgebra#Integral and finite extensions",
-]
-
-[[chapter]]
-part = "Preliminaries"
-area = "Algebra"
-title = "Dimension, depth and regularity"
-opening = "Krull dimension, regular sequences, and Cohen–Macaulay and regular local rings."
-from = [
   "Preliminaries/CommutativeAlgebra#Dimension theory",
   "Preliminaries/CommutativeAlgebra#Regular sequences, depth and Cohen–Macaulay modules",
   "Preliminaries/CommutativeAlgebra#Regular local rings",
@@ -129,7 +104,6 @@ from = [
 part = "Preliminaries"
 area = "Algebra"
 title = "Smooth and Henselian algebras"
-opening = "Differentials, smooth and étale ring maps, completion and Henselization."
 from = [
   "Preliminaries/CommutativeAlgebra#Differentials, smooth and étale algebras",
   "Preliminaries/CommutativeAlgebra#Completion and Henselian rings",
@@ -138,17 +112,7 @@ from = [
 [[chapter]]
 part = "Preliminaries"
 area = "Algebra"
-title = "Differential graded algebra"
-opening = "Differential graded algebras and modules, semi-free modules and the bar construction."
-from = [
-  "Preliminaries/DifferentialGradedAlgebra",
-]
-
-[[chapter]]
-part = "Preliminaries"
-area = "Algebra"
 title = "Derived algebra over a ring"
-opening = "The derived category of a ring: derived tensor products, Hom complexes, perfect complexes, Koszul complexes and derived completion."
 from = [
   "Preliminaries/MoreOnAlgebra",
 ]
@@ -156,8 +120,33 @@ from = [
 [[chapter]]
 part = "Preliminaries"
 area = "Algebra"
+title = "Differential graded algebra"
+from = [
+  "Preliminaries/DifferentialGradedAlgebra",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
+title = "Derived functors on sheaves of modules"
+from = [
+  "Preliminaries/CohomologyOfSheaves#The derived category of modules",
+  "Preliminaries/CohomologyOfSheaves#K-flat complexes and derived pullback",
+  "Preliminaries/CohomologyOfSheaves#Derived pushforward",
+  "Preliminaries/CohomologyOfSheaves#Derived internal Hom",
+  "Preliminaries/CohomologyOfSheaves#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOfSheaves#Invertible objects",
+  "Preliminaries/CohomologyOnSites#Derived tensor products",
+  "Preliminaries/CohomologyOnSites#Derived pullback and pushforward",
+  "Preliminaries/CohomologyOnSites#Derived internal Hom",
+  "Preliminaries/CohomologyOnSites#Perfect and pseudo-coherent complexes",
+  "Preliminaries/CohomologyOnSites#Unbounded complexes and derived limits",
+]
+
+[[chapter]]
+part = "Preliminaries"
+area = "Algebra"
 title = "Divided powers and Tate resolutions"
-opening = "Divided power algebras, and resolutions built by adjoining variables; they detect complete intersections."
 from = [
   "Preliminaries/DividedPowerAlgebra",
 ]
@@ -166,7 +155,6 @@ from = [
 part = "Preliminaries"
 area = "Algebra"
 title = "Dualizing complexes over a ring"
-opening = "Dualizing complexes, the functor $f^!$ for ring maps, and dimension functions."
 from = [
   "DerivedCategoriesInGeometry/Scheme/DualizingComplexes",
 ]
@@ -175,7 +163,6 @@ from = [
 part = "Preliminaries"
 area = "Triangulated categories"
 title = "Triangulated categories and generation"
-opening = "Exact functors and triangles, compact objects and generators, thick and localizing subcategories."
 from = [
   "TriangulatedCategories",
   "TriangulatedCategories/Generation",
@@ -186,7 +173,6 @@ from = [
 part = "Preliminaries"
 area = "Triangulated categories"
 title = "Mates and the 2-category of triangulated categories"
-opening = "How natural transformations pass through adjunctions, and the 2-category in which this happens."
 from = [
   "TriangulatedCategories/TwoCategory",
   "TriangulatedCategories/Mates",
@@ -196,7 +182,6 @@ from = [
 part = "Preliminaries"
 area = "Triangulated categories"
 title = "Verdier quotients"
-opening = "Quotients of triangulated categories, their kernels, and orthogonal decompositions."
 from = [
   "TriangulatedCategories/VerdierLocalization",
   "TriangulatedCategories/OrthogonalDecomposition",
@@ -206,7 +191,6 @@ from = [
 part = "Preliminaries"
 area = "Triangulated categories"
 title = "Recollements and weak approximability"
-opening = "t-structures, their preferred equivalence class, and weak approximability glued along recollements."
 from = [
   "TriangulatedCategories/TStructure",
   "TriangulatedCategories/PreferredEquivalence",
@@ -217,7 +201,6 @@ from = [
 part = "Geometry"
 area = "Schemes"
 title = "Schemes and quasi-coherent sheaves"
-opening = "Affine schemes and glueing, relative Spec and Proj, projective space, and quasi-coherent, coherent and ample sheaves."
 from = [
   "SchemeTheory/Schemes",
   "SchemeTheory/ConstructionsOfSchemes",
@@ -227,8 +210,16 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Schemes"
+title = "Topologies and descent"
+from = [
+  "SchemeTheory/TopologiesOnSchemes",
+  "SchemeTheory/Descent",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
 title = "Morphisms of schemes"
-opening = "Finite type, finite, flat, smooth, étale, proper and projective morphisms, and the dimension of fibres."
 from = [
   "SchemeTheory/MorphismsOfSchemes",
 ]
@@ -237,7 +228,6 @@ from = [
 part = "Geometry"
 area = "Schemes"
 title = "Cohomology of schemes and limits"
-opening = "Cohomology of quasi-coherent sheaves, finiteness for proper morphisms, and reduction to the Noetherian case."
 from = [
   "SchemeTheory/CohomologyOfSchemes",
   "SchemeTheory/LimitsOfSchemes",
@@ -249,7 +239,6 @@ from = [
 part = "Geometry"
 area = "Schemes"
 title = "Divisors and blowups"
-opening = "Associated points, effective Cartier and Weil divisors, blowups and regular immersions."
 from = [
   "SchemeTheory/Divisors",
 ]
@@ -257,18 +246,7 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Schemes"
-title = "Topologies and descent"
-opening = "The Zariski, étale, smooth, fppf and fpqc topologies, and what descends along their coverings."
-from = [
-  "SchemeTheory/TopologiesOnSchemes",
-  "SchemeTheory/Descent",
-]
-
-[[chapter]]
-part = "Geometry"
-area = "Schemes"
 title = "Families of schemes and étale localization"
-opening = "Fibres of flat families, flattening, étale neighbourhoods, and étale sheaves."
 from = [
   "SchemeTheory/MoreOnMorphisms",
   "SchemeTheory/MoreOnFlatness",
@@ -281,8 +259,16 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Schemes"
+title = "Groupoid schemes"
+from = [
+  "SchemeTheory/GroupoidSchemes",
+  "SchemeTheory/MoreOnGroupoidSchemes",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Schemes"
 title = "Formal geometry and surfaces"
-opening = "De Rham complexes, local cohomology, completion along a closed subscheme, and modifications of surfaces."
 from = [
   "SchemeTheory/DeRhamCohomology",
   "SchemeTheory/LocalCohomology",
@@ -294,18 +280,7 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Schemes"
-title = "Groupoid schemes"
-opening = "Equivalence relations, groupoids and group schemes, and their quotients."
-from = [
-  "SchemeTheory/GroupoidSchemes",
-  "SchemeTheory/MoreOnGroupoidSchemes",
-]
-
-[[chapter]]
-part = "Geometry"
-area = "Schemes"
 title = "Cycles and intersections"
-opening = "Rational equivalence, Chern classes and intersection products."
 from = [
   "SchemeTheory/ChowHomologyAndChernClasses",
   "SchemeTheory/IntersectionTheory",
@@ -317,7 +292,6 @@ from = [
 part = "Geometry"
 area = "Schemes"
 title = "Varieties and curves"
-opening = "Schemes over a field, their geometric properties and Euler characteristics; curves and their Picard schemes."
 from = [
   "SchemeTheory/Varieties",
   "SchemeTheory/DiscriminantsAndDifferents",
@@ -329,7 +303,6 @@ from = [
 part = "Geometry"
 area = "Schemes"
 title = "Toric schemes"
-opening = "Cones, fans and the toric varieties they define."
 from = [
   "Preliminaries/ConvexGeometry",
   "SchemeTheory/ToricSchemes",
@@ -338,27 +311,25 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Algebraic spaces"
-title = "Algebraic spaces"
-opening = "Algebraic spaces as étale quotients of schemes, their points, subspaces and small étale site."
+title = "Algebraic spaces and their morphisms"
 from = [
   "AlgebraicSpaceTheory/AlgebraicSpaces",
   "AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces",
-]
-
-[[chapter]]
-part = "Geometry"
-area = "Algebraic spaces"
-title = "Morphisms of algebraic spaces"
-opening = "The properties of morphisms of schemes, for algebraic spaces."
-from = [
   "AlgebraicSpaceTheory/MorphismsOfAlgebraicSpaces",
 ]
 
 [[chapter]]
 part = "Geometry"
 area = "Algebraic spaces"
+title = "Decent algebraic spaces"
+from = [
+  "AlgebraicSpaceTheory/DecentAlgebraicSpaces",
+]
+
+[[chapter]]
+part = "Geometry"
+area = "Algebraic spaces"
 title = "Descent and groupoids in algebraic spaces"
-opening = "Coverings, descent, groupoids and their quotients; when a sheaf is an algebraic space."
 from = [
   "AlgebraicSpaceTheory/TopologiesOnAlgebraicSpaces",
   "AlgebraicSpaceTheory/DescentAndAlgebraicSpaces",
@@ -370,17 +341,7 @@ from = [
 [[chapter]]
 part = "Geometry"
 area = "Algebraic spaces"
-title = "Decent algebraic spaces"
-opening = "Algebraic spaces whose points behave as those of schemes."
-from = [
-  "AlgebraicSpaceTheory/DecentAlgebraicSpaces",
-]
-
-[[chapter]]
-part = "Geometry"
-area = "Algebraic spaces"
 title = "Families of algebraic spaces"
-opening = "Thickenings, flat families and étale localization."
 from = [
   "AlgebraicSpaceTheory/MoreOnMorphismsOfSpaces",
   "AlgebraicSpaceTheory/FlatnessOnAlgebraicSpaces",
@@ -390,7 +351,6 @@ from = [
 part = "Geometry"
 area = "Algebraic spaces"
 title = "Divisors and cycles on algebraic spaces"
-opening = "Effective Cartier divisors, blowups, cycles, and spaces over a field."
 from = [
   "AlgebraicSpaceTheory/DivisorsOnAlgebraicSpaces",
   "AlgebraicSpaceTheory/AlgebraicSpacesOverFields",
@@ -401,7 +361,6 @@ from = [
 part = "Geometry"
 area = "Algebraic spaces"
 title = "Cohomology of algebraic spaces and limits"
-opening = "Higher direct images, coherent modules, and reduction to the Noetherian case."
 from = [
   "AlgebraicSpaceTheory/CohomologyOfAlgebraicSpaces",
   "AlgebraicSpaceTheory/LimitsOfAlgebraicSpaces",
@@ -411,7 +370,6 @@ from = [
 part = "Geometry"
 area = "Algebraic spaces"
 title = "Glueing and formal algebraic spaces"
-opening = "Pushouts, simplicial and formal algebraic spaces, modifications of surfaces, and toric algebraic spaces."
 from = [
   "AlgebraicSpaceTheory/PushoutsOfAlgebraicSpaces",
   "AlgebraicSpaceTheory/SimplicialSpaces",
@@ -425,7 +383,6 @@ from = [
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
 title = "The derived category of a scheme"
-opening = "Complexes with quasi-coherent cohomology, their generators, and cohomology and base change."
 from = [
   "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfSchemes",
 ]
@@ -433,17 +390,7 @@ from = [
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
-title = "Derived categories of varieties"
-opening = "Fourier–Mukai functors between varieties, external products and resolutions of the diagonal."
-from = [
-  "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfVarieties",
-]
-
-[[chapter]]
-part = "Derived categories in geometry"
-area = "Derived categories in geometry"
 title = "The derived category of an algebraic space"
-opening = "Complexes with quasi-coherent cohomology on an algebraic space: derived functors, supports and compact generation."
 from = [
   "DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces",
 ]
@@ -452,7 +399,6 @@ from = [
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
 title = "Weak approximability in geometry"
-opening = "Weak approximability of the derived categories of schemes and algebraic spaces, also with prescribed support."
 from = [
   "DerivedCategoriesInGeometry/Scheme/WeakApproximability",
   "DerivedCategoriesInGeometry/AlgebraicSpace/PreferredEquivalence",
@@ -462,17 +408,15 @@ from = [
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
-title = "Perfect complexes"
-opening = "Pointwise criteria for perfectness, and the openness of the perfect and regular loci."
+title = "Derived categories of varieties"
 from = [
-  "TopicsForDerivedCategoriesInGeometry/Perfectness",
+  "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfVarieties",
 ]
 
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
 title = "Relatively perfect complexes"
-opening = "Complexes that are perfect, or quasi-perfect, relative to a morphism."
 from = [
   "TopicsForDerivedCategoriesInGeometry/RelativelyPerfect",
   "TopicsForDerivedCategoriesInGeometry/RelativelyQuasiPerfect",
@@ -481,8 +425,15 @@ from = [
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Derived categories in geometry"
+title = "Perfect complexes"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/Perfectness",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Derived categories in geometry"
 title = "Base change"
-opening = "Base change for adjoints and for bounded coherent complexes along proper morphisms."
 from = [
   "TopicsForDerivedCategoriesInGeometry/BaseChange",
 ]
@@ -491,7 +442,6 @@ from = [
 part = "Derived categories in geometry"
 area = "Duality"
 title = "Duality for schemes"
-opening = "The right adjoint of the derived pushforward, the twisted inverse image and relative dualizing complexes."
 from = [
   "DerivedCategoriesInGeometry/Scheme/DualityForSchemes",
 ]
@@ -499,17 +449,7 @@ from = [
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Duality"
-title = "Derived reflexivity"
-opening = "When a complex is recovered from its double dual."
-from = [
-  "TopicsForDerivedCategoriesInGeometry/Reflexivity",
-]
-
-[[chapter]]
-part = "Derived categories in geometry"
-area = "Duality"
 title = "Duality for algebraic spaces"
-opening = "The functor $f^!$ for algebraic spaces, its base change, and relative Serre functors."
 from = [
   "DerivedCategoriesInGeometry/AlgebraicSpace/DualityForSpaces",
   "TopicsForDerivedCategoriesInGeometry/Duality",
@@ -518,8 +458,15 @@ from = [
 [[chapter]]
 part = "Derived categories in geometry"
 area = "Duality"
+title = "Derived reflexivity"
+from = [
+  "TopicsForDerivedCategoriesInGeometry/Reflexivity",
+]
+
+[[chapter]]
+part = "Derived categories in geometry"
+area = "Duality"
 title = "Canonical divisors"
-opening = "Canonical divisors, discrepancies of pairs, and crepant morphisms."
 from = [
   "DerivedCategoriesInGeometry/Scheme/CanonicalDivisors",
 ]
@@ -528,7 +475,6 @@ from = [
 part = "Topics in geometry"
 area = "Fourier–Mukai theory"
 title = "Integral transforms and base change"
-opening = "Integral transforms with a relatively perfect kernel, their adjoints, and how both behave under base change."
 from = [
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Integral transforms",
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Base change",
@@ -538,7 +484,6 @@ from = [
 part = "Topics in geometry"
 area = "Fourier–Mukai theory"
 title = "Equivalences and the openness of their locus"
-opening = "Equivalences tested on the fibres, and the openness of the locus where an integral transform is one."
 from = [
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Equivalences",
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Openness of the Fourier–Mukai locus",
@@ -549,7 +494,6 @@ from = [
 part = "Topics in geometry"
 area = "Fourier–Mukai theory"
 title = "Fourier–Mukai invariants"
-opening = "What Fourier–Mukai partners share: Krull dimension, smoothness and singularities."
 from = [
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Invariants of Fourier–Mukai partners",
 ]
@@ -558,7 +502,6 @@ from = [
 part = "Topics in geometry"
 area = "Fourier–Mukai theory"
 title = "Partners over a field"
-opening = "Partners that are proper over a field, projective partners and determinantal ones."
 from = [
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Partners over a field",
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Projective schemes",
@@ -570,7 +513,6 @@ from = [
 part = "Topics in geometry"
 area = "Fourier–Mukai theory"
 title = "Examples of Fourier–Mukai partners"
-opening = "Elliptic fibrations, Poincaré bundles, and examples that show which hypotheses are needed."
 from = [
   "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory#Examples",
 ]
@@ -579,7 +521,6 @@ from = [
 part = "Topics in geometry"
 area = "Singularities"
 title = "Complete intersections"
-opening = "Complete intersections by the growth of their resolutions, and their invariance under derived equivalence."
 from = [
   "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Local rings",
   "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Complete intersections",
@@ -589,7 +530,6 @@ from = [
 part = "Topics in geometry"
 area = "Singularities"
 title = "Singularity categories"
-opening = "The quotient of bounded coherent by perfect complexes, and the loci where an integral transform is an equivalence on it."
 from = [
   "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Singularity categories",
   "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Examples",
@@ -600,7 +540,6 @@ from = [
 part = "Topics in geometry"
 area = "Singularities"
 title = "Bondal–Orlov localization"
-opening = "When the direct image is a localization of bounded derived categories, as for resolutions of rational singularities."
 from = [
   "TopicsForDerivedCategoriesInGeometry/SingularityTheory#Rational singularities",
   "TopicsForDerivedCategoriesInGeometry/DirectImageLocalization",
