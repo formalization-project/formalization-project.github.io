@@ -56,6 +56,7 @@ The address of a result does not depend on its number or chapter.
   chapters follows the imports as far as that allows; `build.py` counts those that lead to a later chapter.
 - No page links to a later chapter, and `check.py` confirms it.  A later result of a manuscript is cited in the manuscript
   instead, and any other is stated in the words of `later.tsv`; without a row there it is quoted in full.
+- A citation that only stands behind a word is put in brackets.
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
 - Each main result has a page of its own: the statement, the link to its Lean source and its proof.  The proof is that of

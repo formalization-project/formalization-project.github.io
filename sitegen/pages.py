@@ -645,15 +645,16 @@ class Site:
 
     def settle(self):
         """Takes out the links that still lead to a later chapter: a result of a manuscript is cited there, any other is stated in
-        words.  Returns the number of pages, and what `later.tsv` lacks."""
+        words.  Brackets go around a citation that only stands behind a word.  Returns the number of pages, and what `later.tsv` lacks."""
         at, count, lacking = self._targets(), 0, {}
-        pages = [(url, f.chapter) for url, (f, _) in at.items()] + [(s.url, c) for c in self.library.chapters for s in c.sections]
+        pages = [(url, f.chapter) for url, (f, _) in at.items()] + [(c.url, c) for c in self.library.chapters]
+        pages += [(s.url, c) for c in self.library.chapters for s in c.sections]
         self.used = set()
         for url, chapter in pages:
             path = self.out / url.strip("/") / "index.html"
             old = path.read_text(encoding="utf-8")
             parts = re.split(r"(<(?:nav|header|aside)\b.*?</(?:nav|header|aside)>)", old, flags=re.S)
-            new = "".join(x if k % 2 else self._in_words(x, chapter.number, at, lacking) for k, x in enumerate(parts))
+            new = "".join(x if k % 2 else text.cited(self._in_words(x, chapter.number, at, lacking)) for k, x in enumerate(parts))
             if new != old:
                 count += 1
                 path.write_text(new, encoding="utf-8")

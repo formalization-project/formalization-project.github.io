@@ -650,3 +650,40 @@ def in_words(before, words):
     if before.endswith("("):
         return by + words
     return f"({by}{words})" if last and last[1].lower() not in _NEEDS else words
+
+
+_CITED = (r'<a href="(?:/|https://leanprover)[^"]*"[^>]*>(?:the [^<]*(?:<(?!/a>)[^<]*)*|(?:Theorem|Lemma|Proposition|Corollary|Definition'
+          r'|Remark|Example|Instance|Setup|Construction|Notation|Reminder) [\d.]+(?:\(\w+\))?)</a>')
+_BARE = re.compile(rf"[ \n\u00a0]({_CITED}(?:(?:,|,? and) {_CITED})*)(</p>|</li>|[.,;:)]| \w|\s*$)")
+_LIST = rf"{_CITED}(?:(?:,|,? and) {_CITED})*"
+_SPLIT = re.compile(rf"\(({_LIST})\), ({_LIST})(?=[.,;)])")
+_SPLIT_WORDS = re.compile(r"\((by the theorem that [^()<]*)\), (the theorem that [^()<]*)(?=[.,])")
+_THINGS = ("isomorphism functor equivalence map morphism adjunction condition class bijection sequence bifunctor bifunctors "
+           "homomorphism transformation notion construction complex module square predicate").split()
+_TAKES = ("assume consider check leverage abbreviates at which so here whereas behind through reads makes what form spelling along compare gluing over following proving "
+          "only between without within after before up into onto against not does do be being has have had need needs require requires "
+          "combine combines see. cf also again now next let this that these those its their his where namely i.e e.g").split()
+
+
+def cited(page):
+    """A page on which a citation that only stands behind a word is in brackets, or is joined to the thing that it defines."""
+    page = _SPLIT_WORDS.sub(r"(\1, and \2)", _SPLIT.sub(r"(\1, \2)", page))
+    return _BARE.sub(lambda m: _join(page, m) + m[2], page)
+
+
+def _join(page, m):
+    cite, after = m[1], m[2]
+    plain = m[0][:len(m[0]) - len(after)]
+    before = re.sub(r"</?(?:p|div|li|ol|ul|h\d|article|section|table|tr|td)\b[^>]*>", "\n", page[max(0, m.start() - 700):m.start()])
+    before = html.unescape(re.sub(r"<[^>]*>", "", re.sub(r"^[^<]*>", "", before)))
+    last = re.search(r"(?:(\w+)\s+)?(\w+|[)\]}])$", before)
+    if not last:
+        return plain
+    article, word, named = (last[1] or "").lower(), last[2].lower(), not re.search(r">the ", cite)
+    if named and word in ("a", "an", "the", "constant"):
+        return plain
+    if named and word in _THINGS and article in ("the", "this", "that") and after not in ("</p>", "."):
+        return f" of {cite}"
+    if word in _NEEDS or word in _TAKES or after.startswith(" "):
+        return plain
+    return f", {cite}" if after == ")" else f" ({cite})"

@@ -22,7 +22,8 @@ def page(path):
     text = path.read_text(encoding="utf-8")
     body = re.sub(r'<span class="m">.*?</span>|<p class="crumbs">.*?</p>', "", text[text.find("<main>"):], flags=re.S)
     wording = {m[0] for m in _JARGON.finditer(body)} if {"result", "section"} & set(path.parts) else set()
-    chapter = re.search(r'<p class="crumbs">.*?<a href="/chapter/[^"]*">(\d+)\. ', text)
+    chapter = re.search(r'<p class="crumbs">.*?<a href="/chapter/[^"]*">(\d+)\. ', text) or (
+        path.parent.parent.name == "chapter" and re.search(r"<h1><span>Chapter (\d+)<", text))
     said = re.sub(r"<(nav|header|aside)\b.*?</\1>", "", body, flags=re.S)
     return (set(re.findall(r' id="([^"]*)"', text)), {html.unescape(u) for u in re.findall(r'href="(/[^"]*)"', text)}, wording,
             int(chapter[1]) if chapter else 0, {unquote(html.unescape(u)) for u in re.findall(r'href="(/[^"#]*)', said)})

@@ -8,7 +8,7 @@ from sitegen.formula import formula
 from sitegen.lean import parse
 from sitegen.library import Library
 from sitegen.pages import Site
-from sitegen.text import Renderer, in_words, key, opening, statement, title, typeset, without_credits
+from sitegen.text import Renderer, cited, in_words, key, opening, statement, title, typeset, without_credits
 from sitegen.typed import tikzcd
 
 SOURCE = '''module
@@ -175,6 +175,20 @@ class InWords(unittest.TestCase):
                                  ("<p>Then X is dense ", f"(by {said})"), ("<p>Then X is dense (", f"by {said}"), ("<p>By 3, ", said),
                                  ("<p>By <a>Lemma 2</a> and ", said)):
             self.assertEqual(in_words(before, said), expected)
+
+
+class Cited(unittest.TestCase):
+    """A citation behind a word is in brackets, or joined to the thing that it defines."""
+
+    def test_brackets(self):
+        a, b = '<a href="/result/x/">Theorem 1.2.3</a>', '<a href="/result/y/">the finiteness of <span>X</span></a>'
+        for before, expected in ((f"<p>K is perfect {a}. Hence", f"<p>K is perfect ({a}). Hence"), (f"<p>By {a}, X is", None),
+                                 (f"<p>It is finite {b}, and", f"<p>It is finite ({b}), and"), (f"<p>Assume {a}.", None),
+                                 (f"<p>It is finite {a}, {b}.", f"<p>It is finite ({a}, {b})."), (f"<p>Hence, {a} applies.", None),
+                                 (f"<p>The functor {a} is full.", f"<p>The functor of {a} is full."), (f"<p>Done</p><p>By {a}, X", None),
+                                 (f"<p>It is finite ({a}), {b}.", f"<p>It is finite ({a}, {b})."),
+                                 (f"<p>(e.g. finite {a})", f"<p>(e.g. finite, {a})")):
+            self.assertEqual(cited(before), expected or before)
 
 
 class Renaming(unittest.TestCase):
