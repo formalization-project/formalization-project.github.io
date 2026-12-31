@@ -1,0 +1,1040 @@
+# The table of contents: the chapters of `library/`, in order, and their sections.
+#
+# folder    the folder of the chapter, relative to `library/`
+# title     its title on the site
+# group     optional: a heading above the chapter, inside its part
+# sections  [title, pattern] or [title, pattern, further pattern].  A file belongs to the first section
+#           whose pattern (a regular expression) matches its path below the folder; else to the first
+#           whose pattern matches its title; else the same with the further patterns.  A file that
+#           matches none is listed under "Further results".  An empty pattern matches everything.
+#
+# A chapter of `FORMALIZATION.md` that is not here is added after the others of its part.
+
+[[chapter]]
+folder = "Preliminaries/SetTheory"
+title = "Set theory"
+sections = [
+  ["Cardinal bounds", 'Cardinal|ENat|Height|Cutoff'],
+  ["Bounded categories of schemes", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/Categories"
+title = "Categories"
+sections = [
+  ["Functors, equivalences and limits", 'Functor|Equivalence|Limits|Images|Comma|Subobject|EssentiallyConstant|MorphismProp', 'Functor|Limit|Colimit|Square|Product|Coproduct|Cofan|Cech|Isomorph|EqToHom|Zero|Countable|Pullback|Composite|Subfunctor'],
+  ["Adjunctions and mates", 'Adjunction|Mate'],
+  ["Monoidal categories", 'Monoidal|Tensor|Braid'],
+  ["Localization and shifts", 'Localization|Shift'],
+  ["Fibred categories and groupoids", 'Fiber|TwoFibre|Groupoid|Representable'],
+  ["Bicategories and pseudofunctors", 'Bicat|Pseudo|PullbackData'],
+  ["Additive and abelian categories", 'Abelian|Linear|Additive|Exact'],
+  ["Full subcategories", 'ObjectProperty|Subcategory'],
+]
+
+[[chapter]]
+folder = "Preliminaries/Topology"
+title = "Topology"
+sections = [
+  ["Irreducible components and generic points", 'Irreduc|Sober|Speciali|Connected'],
+  ["Noetherian and Jacobson spaces", 'Noether|Jacobson'],
+  ["Dimension", 'Dimension'],
+  ["Spectral spaces and constructible sets", 'Spectral|Construct|Profinite|Compact|Spectrum'],
+  ["Nowhere dense sets and maps of spaces", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/SheavesOnSpaces"
+title = "Sheaves on spaces"
+sections = [
+  ["Sheaves and stalks", 'Stalk|Skyscraper|Basis|Sheafify|PresheafOf|^Sheaf|^Limits|LocalCoh'],
+  ["Ringed spaces", 'RingedSpace|OpenImm|ClosedImm|Topologies'],
+  ["Sheaves of modules", 'Module|Tensor|Symmetric|Conormal|DeRham|OneDim'],
+  ["Pushforward, pullback and glueing", 'Functor|Glue|Pseudofunctor|Pullback'],
+]
+
+[[chapter]]
+folder = "Preliminaries/SitesAndSheaves"
+title = "Sites and sheaves"
+sections = [
+  ["Sites and coverings", 'Pretopology|Cover|Topolog|Extensive|Dense|QuasiCompact|Disjoint'],
+  ["Sheaves and sheafification", 'Surjective|Bijective|Sheaf|Section|Universe|Cech|KernelPair', 'Copro|Subsheaf|Presheaf|sheaf|Sym|Gerbe|Colimit'],
+  ["Morphisms of sites and topoi", 'Morphism|Topos|Continuous|RightAdjoint', 'Cocontinuous|Push|Functor'],
+  ["Localization", 'Localiz|Slice'],
+  ["Points", 'Point', 'Contractible'],
+  ["Descent", 'Descent|Simplicial|Representable'],
+]
+
+[[chapter]]
+folder = "Preliminaries/Stacks"
+title = "Stacks"
+sections = [
+  ["Fibred categories over a site", 'Fibered|Sites'],
+  ["Descent of modules", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/Fields"
+title = "Fields"
+sections = [
+  ["Kummer extensions", 'Kummer'],
+  ["Rational function fields and algebraic closures", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/CommutativeAlgebra"
+title = "Commutative algebra"
+sections = [
+  ["Modules, ideals and linear algebra", '^(Module|Ideal|LinearAlgebra|DirectSum|CategoryOf|Category|Submodule|Finite|Matrix|Exterior|Symmetric)', 'Length|Nakayama|Norm|Free|Projective|Injective|Annihil|Rank|Linear|Basis|Invertible|Bilinear|Exact|Algebra|Colon|Quotient|Fitting|Trace|Determinant|Generat'],
+  ["Localization and spectra", 'Locali[sz]|Spectrum|LocalRing|Prime|Support|Constructible|Jacobson|Zariski', 'Cech|Countable|Idempotent|Fibre|Fiber|Residue|Cover|Point'],
+  ["Tensor products and base change", 'Tensor|BaseChange|Limit|Colimit'],
+  ["Flat modules", 'Flat|MittagLeffler'],
+  ["Integral and finite extensions", 'Integral|Normal|Nagata|Japanese|Valuation|Dedekind|Going|Quasi', 'Algebraic|Field|Ratio|RatFunc|Transcend|Connected|Reduced|Domain|Geometric'],
+  ["Dimension theory", 'Dimension|Hilbert|Growth|Height|Catenary|Artin|Noether'],
+  ["Regular sequences, depth and Cohen–Macaulay modules", 'Depth|CohenMac|Sequence|Koszul|CompleteInter|Associated|Auslander'],
+  ["Regular local rings", 'Regular'],
+  ["Differentials, smooth and étale algebras", 'Smooth|Etale|Kaehler|Differential|Unramif|Naive|Cotangent|Syntomic|Separable|Derivation', 'Diagonal|Lci|Jacobian|Conormal|Extension'],
+  ["Completion and Henselian rings", 'Complet|Hensel|Adic|Cohen'],
+  ["Polynomial and graded rings", 'Polynomial|Graded|Homogen|Rees|Proj'],
+  ["Finite presentation", 'Presentation|Spreading|Presented|Descent'],
+]
+
+[[chapter]]
+folder = "Preliminaries/HomologicalAlgebra"
+title = "Homological algebra"
+sections = [
+  ["Additive and abelian categories", 'Additive|Abelian|Subobject|Serre|Endomorph|Limits|ModuleCat', 'Idempotent|Grad'],
+  ["Complexes and homology", 'Homology|ShortComplex|Subcomplex|DoubleComplex|Double|FromSingle|Bounded|Snake|Exact', 'Truncat|Cone|Complex|HEq'],
+  ["Resolutions", 'Resolution|Projective|Injective|Lift', 'Shift'],
+  ["Filtrations and spectral sequences", 'Filt|Spectral|Abut|Converg|Degenerat|Renumb|Adic', 'spectral'],
+]
+
+[[chapter]]
+folder = "Preliminaries/DerivedCategories"
+title = "Derived categories"
+sections = [
+  ["Triangulated categories", 'Triang|Octahed|Embedding|Compact', 'Adjunction|Orthogonal|Brown|Generator|Subcategor|Isomorph|Localizing'],
+  ["Homotopy categories", 'Homotopy|HomComplex|Bicomplex|Cone', 'Koszul|Tensor|Complex|Product|Limit|Colimit|Coproduct'],
+  ["The derived category", 'DerivedCategory|Localization|LocallySmall|ShortComplex|HomologyOf', 'Cohomolog|Truncat|TStructure|Homology|Quotient|Extension|Ext|Acyclic|Bounded|Differential|Exact'],
+  ["Derived functors", 'Functor|RightDerived|LeftDerived|Derived|Bifunctor'],
+  ["Resolutions and generators", 'Resolution|Perfect|PseudoCoh|KGroup|Generat|KInj|KProj'],
+  ["Derived categories of modules over a ring", 'Module|Duality|BaseChange|Ring'],
+]
+
+[[chapter]]
+folder = "Preliminaries/SimplicialMethods"
+title = "Simplicial methods"
+sections = [
+  ["Simplicial objects", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/MoreOnAlgebra"
+title = "More on algebra"
+sections = [
+  ["Derived categories of a ring", 'DerivedCategory'],
+  ["K-flat complexes and derived tensor products", 'KFlat|DerivedTensor|TensorComplex|TensorProduct|TensorBase|Bimodule|GRing', 'Total|Kunneth|Scalar|Complex|Truncat|Tensor|Quasi'],
+  ["Tor and Ext", 'Tor(?!sion)|Ext(?!end)'],
+  ["Hom complexes", 'Hom'],
+  ["Perfect and pseudo-coherent complexes", 'Perfect|PseudoCoh|TorAmpl|Devissage|StrictlyPer'],
+  ["Koszul complexes and regular ideals", 'Koszul|Regular|CompleteInter', 'Smooth|Etale|PBasis|Syntomic|SingularLocus|Hensel|Dedekind|Valuation|Normal|Excellent|Depth|Quotient|Fibre|Surjection'],
+  ["Projective dimension and minimal resolutions", 'Projective|Resolution|Minimal|Betti|GlobalDim'],
+  ["Local cohomology and derived completion", 'LocalCoh|Complet|Torsion|Glu'],
+  ["Dualizing complexes over a ring", 'Dualiz|Gorenstein|Injective|Dual'],
+  ["Base change and localization", 'Extend|Restrict|Locali|BaseChange|Flat|Presentation', 'Algebra|Module|Functor|Linear|Limit|Colimit|Field|Ideal|Grothendieck|Determinant|Spectrum|Finite|Pullback'],
+]
+
+[[chapter]]
+folder = "Preliminaries/SheavesOfModules"
+title = "Sheaves of modules"
+sections = [
+  ["The category of modules on a ringed space", 'Category|Generators|Homology|Limit', 'Colimit|Exact|Modules|Sheaf|Local|Kernel'],
+  ["Quasi-coherent and coherent modules", 'Coherent|Associated|Presentation|FiniteType'],
+  ["Tensor products", 'Tensor|Monoidal|Symmetric|Exterior'],
+  ["Internal Hom and duality", 'Hom|Dual'],
+  ["Locally free and invertible modules", 'Free|Invertible|Picard|Divisor|Projective|Twist|Proj|Rank|Locally', 'Finite|OnSpace|Summand|Degree|Grad|Coeval'],
+  ["Pullback, pushforward and stalks", 'Stalk|Restrict|Pullback|Pushforward|Immersion|Support', 'Skyscraper|Open|Ideal'],
+  ["Differentials and contraction", 'Differential|Contraction|Derivation|DeRham', 'Anticomm|Leibniz|Koszul'],
+]
+
+[[chapter]]
+folder = "Preliminaries/ModulesOnSites"
+title = "Modules on sites"
+sections = [
+  ["Presheaves of modules", '^Presheaf'],
+  ["Sheaves of modules", 'Sheafif|Limit|Abelian|Generat|Free|Homology|Exact|Kernel|Categor|Epi|Mono', 'Colimit|Sheaf|Basis|Iso|Section|Local|Presheaf|Module|Countable|Coproduct|Product|Ideal'],
+  ["Tensor products and internal Hom", 'Tensor|Hom|Monoidal|Symmetric|Exterior|Dual'],
+  ["Quasi-coherent, flat and locally free modules", 'Quasicoh|QuasiCoh|Flat|LocallyFree|Invertible|FiniteType|Presentation|Coherent|Picard|Locally', 'Cartesian|Quotient|Adic|Finite'],
+  ["Pushforward, pullback and localization", 'Push|Pull|Locali|Slice|Over|ExtensionBy|ExtendSc|Restrict|Stalk|Point|BaseChange'],
+  ["Ringed topoi", 'Topos|Ringed|Topologies|Sites|Stacks|Spaces', 'Cover|Ring|Morphism|Derived'],
+  ["Graded modules and algebras", 'Grad|Degree|Shift|Algebra|Differential|Unit'],
+]
+
+[[chapter]]
+folder = "Preliminaries/Injectives"
+title = "Injectives"
+sections = [
+  ["Grothendieck abelian categories", 'Gabriel|Size|Preadd|Ext|Sheaf|Sheaves|Etale'],
+  ["K-injective complexes", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/CohomologyOfSheaves"
+title = "Cohomology of sheaves"
+sections = [
+  ["Cohomology and higher direct images", 'HigherDirect|Leray|Edge|Flasque|Cohomology|FilteredColim|Section|Compact|Top', 'Exact|Restrict|Sheaf|Ext|Limit|Local|Tor|Open'],
+  ["Čech cohomology and Mayer–Vietoris", 'Cech|MayerV|Cover'],
+  ["K-flat complexes and derived pullback", 'KFlat|Pullback|DerivedTensor|Tensor'],
+  ["Derived pushforward", 'Push|Projection|BaseChange'],
+  ["Derived internal Hom", 'Hom|Dual'],
+  ["Perfect and pseudo-coherent complexes", 'Perfect|PseudoCoh|TorAmpl', 'Cycles|Bounded|Restriction|Relative|Independ|AffineSpace|DegreeZero|Localiz|Finite'],
+  ["Invertible objects", 'Invertible'],
+  ["The derived category of modules", 'Derived|Category|Module|Support|Unbounded|Triang'],
+]
+
+[[chapter]]
+folder = "Preliminaries/CohomologyOnSites"
+title = "Cohomology on sites"
+sections = [
+  ["Cohomology and higher direct images", 'HigherDirect|Hyper|Acyclic|Leray|DerivedSection|Colimit|Cohomology|Section', 'Torsor'],
+  ["Čech cohomology and descent", 'Cech|Descent|MayerV|Cover'],
+  ["Derived tensor products", 'KFlat|Tensor|Monoidal|Flat', 'Unit'],
+  ["Derived pullback and pushforward", 'Pull|Push|BaseChange|ChangeOf'],
+  ["Derived internal Hom", 'Hom|Dual'],
+  ["Perfect and pseudo-coherent complexes", 'Perfect|PseudoCoh|TorAmpl|Invertible', 'General|pseudo'],
+  ["Unbounded complexes and derived limits", 'Limit|Unbounded|Derived|KInj|Compact'],
+  ["Localization and slices", 'Slice|Locali|Module|Sites'],
+]
+
+[[chapter]]
+folder = "Preliminaries/DifferentialGradedAlgebra"
+title = "Differential graded algebra"
+sections = [
+  ["Differential graded algebras", '^(Basic|Sign|DG|Opposite|ZerothH|Hypersurface|Cohomology|Examples|Endomorphism|Abelian|Tensor)'],
+  ["Differential graded modules", '^Module', 'Homogeneous|Homotopy|Module|Quasi|Triang|Grad|Hom|module'],
+  ["Cones and triangles", 'Cone|Octahed', 'Telescope'],
+  ["Semi-free modules and the bar construction", 'Semi|Bar|Resolution|PropertyP|NativeCover|Surjective'],
+  ["Derived categories and dualizing modules", 'Derived|Dualiz'],
+]
+
+[[chapter]]
+folder = "Preliminaries/DividedPowerAlgebra"
+title = "Divided power algebra"
+sections = [
+  ["Divided powers", '^(Criteria|Augment|Extend|Polynomial|Ring|Crystal)'],
+  ["Tate resolutions", 'Tate'],
+  ["Complete intersections", 'Complete'],
+]
+
+[[chapter]]
+folder = "Preliminaries/DifferentialGradedSheaves"
+title = "Differential graded sheaves"
+sections = [
+  ["Complexes of modules as differential graded sheaves", 'Category'],
+  ["Symmetric algebras and de Rham complexes", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/Hypercoverings"
+title = "Hypercoverings"
+sections = [
+  ["Hypercoverings on a site", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/Combinatorics"
+title = "Combinatorics"
+sections = [
+  ["Finite sums, tuples and well-founded orders", ''],
+]
+
+[[chapter]]
+folder = "Preliminaries/ConvexGeometry"
+title = "Convex geometry"
+sections = [
+  ["Cones and their faces", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/Schemes"
+title = "Schemes"
+sections = [
+  ["Affine schemes and glueing", 'Glue|Affine|Spec|Schemes|TopoiBridge', 'Cover|Connected|Limit'],
+  ["Immersions and subschemes", 'Immersion|Closed|IdealSheaf|Open|Graph', 'Reduc|Factor|Mono|Clopen|Preimage'],
+  ["Points and residue fields", 'Point|Residue|Stalk', 'Fib'],
+  ["Modules on a scheme", 'Module|Tensor|Invertible|Duality'],
+  ["Quasi-coherent sheaves", 'Quasi|Qcoh|Section|Coherent|Resol|Proj|MayerV'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/ConstructionsOfSchemes"
+title = "Constructions of schemes"
+sections = [
+  ["Relative spectrum", 'RelativeSpec|SymmetricSpec|SheafSymm|TwoAffine', 'IdealSheaf|Restrict|Compact|Residue|Affine|Quasicoh|Glu|Opens|Section|Pullback|Base|Algebra|Module|Closed|Immersion'],
+  ["Proj of a graded ring", 'Proj(Stalk|Map|Mor|Basic|Chart|Open|Funct)|^Constructions|Chart', 'Grad|Homogen|Degree|Irrelevant|Veronese|Nagata|Ideal|Generat|Local|Stalk'],
+  ["Twisting sheaves", 'Twist|ProjInvert|ProjEuler'],
+  ["Projective space", 'ProjectiveSpace|Euler|ProjectiveFrom', 'Cohomolog|Derived|Tensor|Koszul|Coordinate|Linear|Ample'],
+  ["Segre embeddings", 'Segre'],
+  ["Relative Proj", 'RelativeProj'],
+  ["Projective bundles", 'ProjectiveBundle|Grassmann|PicardScheme|Quot'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/PropertiesOfSchemes"
+title = "Properties of schemes"
+sections = [
+  ["Noetherian, normal and regular schemes", 'Noether|Normal|Regular|Integral|Dimension|Reduced|Catenary|Japanese|Nagata|Jacobson|Serre'],
+  ["Finite type and coherent modules", 'FiniteType|Presentation|Coherent|FiniteLoc|Generated|LocallyFree|AlgebraIm|AlgebraSh|Quasicoh', 'Module|Stalk|Free|Invertible|Glu|Pullback|Generat|Tensor|Presentation|Rank|Finite|Hom'],
+  ["Sections over open subsets", 'Section|PrincipalOpen|Support|Extend|Extension', 'Qcqs|Germ|Open|Restrict|Cover|Restriction|Localiz|Compact'],
+  ["Ample invertible sheaves", 'Ample|Quasi|Affine'],
+  ["Resolutions and derived categories", 'Resol|Derived|Cech|Gabber|Duality|Categor'],
+  ["Ideals and constructible sets", 'Ideal|Construct|Point|Locus', 'Spec|Morphism|Fibre|Field|Descent|Closed|Specializ|Local'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/MorphismsOfSchemes"
+title = "Morphisms of schemes"
+sections = [
+  ["Affine and quasi-compact morphisms", 'Affine|QuasiCompact|RelativeSpec|Pushforward|QuasiSep', 'Module|Pullback|Section|Sheaf|Spec|Restrict|Ideal|Algebra|Cover|Quasi'],
+  ["Finite type and finite presentation", 'FiniteType|Presentation|FibreProduct|Immersion|Support', 'Associated|Sigma|Point|Local|Constructible|Diagonal|Monomorph|Compos|Limit|Descent|Glu'],
+  ["Finite, integral and quasi-finite morphisms", 'QuasiFinite|^Finite|Integral|Normaliz|LocallyFree'],
+  ["Flat morphisms", 'Flat|Open', 'Regular|Fppf|Fibre|Fiber|Generic|Perfect'],
+  ["Dimension of fibres", 'Dimension'],
+  ["Birational morphisms and rational maps", 'Birat|Rational|Dominant', 'Dominat|Function|Germ|Isomorph|Extension|Degree'],
+  ["Smooth, étale and unramified morphisms", 'Smooth|Etale|Unram|Syntomic|Differential|Conormal'],
+  ["Proper and separated morphisms", 'Proper|Separat|Valuative|Closed|Image'],
+  ["Ample sheaves and projective morphisms", 'Ample|Project|VeryAmple'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/CohomologyOfSchemes"
+title = "Cohomology of schemes"
+sections = [
+  ["Cohomology of affine schemes", 'Affine|Serre|Vanish|Koszul'],
+  ["Cohomology of projective space", 'Proj(?!ection)|Twist|Top|Projective'],
+  ["Coherent sheaves and dévissage", 'Coherent|Deviss|Support|IdealFil', 'Coheren|Module|Generic|Stalk|Ideal|Quotient|Exact|Sheaf'],
+  ["Finiteness for proper morphisms", 'Proper|Finite|Ample'],
+  ["Higher direct images and flat base change", 'HigherDirect|BaseChange|Flat|ProjectionF|Pushforward|Kunneth', 'DegreeZero|Truncat|Leray|Compos|Base|Local|Colimit|Section|Derived|Cohomolog|Cech|Cover|Restrict'],
+  ["Formal functions", 'Formal|IdealPower|Thick|Limit', 'Infinitesimal|Rees|Adic|Complet|Tower|System|Fibre'],
+  ["Duality and resolutions", 'Dual|Resol|Ext'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/Divisors"
+title = "Divisors"
+sections = [
+  ["Associated points", 'Assoc|Generic|Embedded|Assassin', 'NowhereDense|Depth|Point|Fitting|Annihil|Support'],
+  ["Effective Cartier divisors", 'Effective|Cartier|RegularSection|ZeroScheme|Norm|RatAmple', 'Divisor|Invertible|Ample|Principal|Picard|Ideal|Section|Descent|Local'],
+  ["Meromorphic functions and sections", 'Merom|RationalSec|Rational'],
+  ["Weil divisors and reflexive modules", 'Weil|Reflex|Codim|DivisorSheaf|Torsion|DivisorFun'],
+  ["Relative Proj and projective bundles", 'Proj|Twist|Symmetric|Segre'],
+  ["Blowups and strict transforms", 'Transform|Blow|Rees|Centre|Center|IsomorphismOff', 'Exceptional|Proper|Chart|Perfect|Closed|Immersion|Glu'],
+  ["Regular immersions and conormal sheaves", 'Regular|Koszul|Conormal|NormalCone'],
+  ["Normal crossings and ramification", 'Crossings|Ramif|Hurwitz'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/LimitsOfSchemes"
+title = "Limits of schemes"
+sections = [
+  ["Noetherian approximation", 'Approx|Noether'],
+  ["Descending properties and objects", 'Descen|Descend|Finite|Step', 'Subalgebra|Invertible|Module|Presentation|Locally|Spread|Chart'],
+  ["Affine limits", 'Limit|Affine|Image|Diagram', 'Stage|Model|Restrict|Shrink|Famil|Compatible|Glu|Open|Pullback|Section|Cone|Transition'],
+  ["Chow's lemma and proper morphisms", 'Chow|Proper'],
+  ["Functors on quasi-coherent modules", 'Eilenberg|Derived|Top|Quasi|Comparison', 'Cohomolog|Ext|Projective|HigherDirect|Colimit'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/Varieties"
+title = "Varieties"
+sections = [
+  ["Varieties and geometric properties", 'Geometric|Variet|Smooth|Defs|FunctionField|Component|Field|Algebraic', 'Regular|Stalk|Fibre|Point|Normal|Integral|Fiber|Product|Proper|Generic|Local'],
+  ["Curves", 'Curve|DimensionOne|Degree'],
+  ["Euler characteristics and intersection numbers", 'Euler|Numerical|Intersection|Hilbert|SNC'],
+  ["Cohomology and twists", 'Cohomolog|Twist|Section|Ample|ProjectiveSpace'],
+  ["Affine neighbourhoods and invertible functions", 'Affine|Function|Picard|Unit', 'Star|Punctured|Glu|Open|Closed|Trivial|Invertible|Module|Module'],
+  ["Canonical forms and birational invariants", 'Form|Birat|Canonical|Differential'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/TopologiesOnSchemes"
+title = "Topologies on schemes"
+sections = [
+  ["Zariski, étale and smooth topologies", 'Zariski|Etale|Smooth|Syntomic'],
+  ["Fppf and fpqc topologies", 'Fppf|Fpqc|Presentation'],
+  ["Big and small sites", 'Site|Slice|ChangeOf|Spaces|Affine'],
+  ["Sheaves on these sites", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/Descent"
+title = "Descent"
+sections = [
+  ["Quasi-coherent sheaves on big sites", 'Associated|QuasiCoh|Quasicoh|BigSite|SmallEtale'],
+  ["Descent data for modules", 'Module|DescentDatum|Datum|Section|Ideal'],
+  ["Descent of schemes and morphisms", 'Effectiv|FpqcHom|Scheme|FullyF|Open|Closed'],
+  ["Properties local on source and target", 'Local|Property|Properties|Morphism|Germ|Topolog'],
+  ["Descent of invariants", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/MoreOnMorphisms"
+title = "More on morphisms"
+sections = [
+  ["Thickenings and infinitesimal lifting", 'Thick|Infinites|FormallyS|Pushout|Deform|Conormal'],
+  ["Fibres of flat families", 'Fibre|Generic|Assassin|Flat|NowhereD|Connected'],
+  ["Cohen–Macaulay and regular morphisms", 'CohenMac|RegularMor|Gorenstein|Normal|Geometric'],
+  ["Local complete intersection morphisms", 'LocalComplete|RegularIdeal|Koszul'],
+  ["Étale localization and quasi-finite morphisms", 'Etale|Quasi|Zariski|Stein|FiniteOver|Finite'],
+  ["Pseudo-coherent and perfect morphisms", 'Pseudo|Perfect|Dual'],
+  ["Projective morphisms and applications", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/MoreOnFlatness"
+title = "More on flatness"
+sections = [
+  ["Dévissage of modules", 'Deviss|FiniteType|Presented|Complete'],
+  ["Pure and flat modules", 'Pure|Flat(?!ten)|WeaklyA|Hensel'],
+  ["Flattening", 'Flattening'],
+  ["Étale localization", 'Etale'],
+  ["Blowing up and compactifications", 'Blow|Compactif|Nagata|Divisor|Extending'],
+  ["Descent and h-topologies", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/GroupoidSchemes"
+title = "Groupoid schemes"
+sections = [
+  ["Groupoids and equivalence relations", 'Groupoid|Equivalence|Datum|Restrict|Invarian|Subgroup'],
+  ["Quotients", 'Quotient|FiniteFlat|Cech|Coherent'],
+  ["Group schemes", 'GroupScheme|Stabilizer|OverField|Smooth|Field|Differential'],
+  ["Abelian varieties", 'Abelian'],
+  ["Groupoids in the category of spaces", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/MoreOnGroupoidSchemes"
+title = "More on groupoid schemes"
+sections = [
+  ["Restriction and slicing", 'Slice|Restrict|Situation|Inverse|Reach'],
+  ["Local structure", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/EtaleMorphismsOfSchemes"
+title = "Étale morphisms of schemes"
+sections = [
+  ["Étale and unramified morphisms", 'Morphism|Unram|Universally|Frobenius|Geometric|Open|Image'],
+  ["Étale neighbourhoods", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/ChowHomologyAndChernClasses"
+title = "Chow homology and Chern classes"
+sections = [
+  ["Cycles and rational equivalence", 'Cycle|Rational|Divisor|PointCl|Setup|Vocab|Degree'],
+  ["Proper pushforward and flat pullback", 'Pushforward|Pullback|Flat'],
+  ["Divisors and Gysin maps", 'Gysin|Zero|Merom|Principal|Local'],
+  ["Projective bundles", 'Projective'],
+  ["Chern classes and bivariant classes", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/IntersectionTheory"
+title = "Intersection theory"
+sections = [
+  ["Scheme-theoretic intersections", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/PicardSchemesOfCurves"
+title = "Picard schemes of curves"
+sections = [
+  ["Hilbert functors", 'Hilbert'],
+  ["Relative curves and divisors", 'Curve|Divisor|PointIdeal|Degree|Diagonal'],
+  ["The Picard scheme", 'Picard|Abel|Group|Small|Affine|.'],
+]
+
+[[chapter]]
+folder = "SchemeTheory/WeilCohomologyTheories"
+title = "Weil cohomology theories"
+sections = [
+  ["Weil cohomology theories", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/AdequateModules"
+title = "Adequate modules"
+sections = [
+  ["Adequate modules", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/DiscriminantsAndDifferents"
+title = "Discriminants and differents"
+sections = [
+  ["Dualizing modules", 'Dualiz|Trace|Factoriz'],
+  ["The different", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/DeRhamCohomology"
+title = "De Rham cohomology"
+sections = [
+  ["De Rham complexes", 'DeRham|Forms'],
+  ["Projective space and regular sequences", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/LocalCohomology"
+title = "Local cohomology"
+sections = [
+  ["Local cohomology of schemes", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/AlgebraicAndFormalGeometry"
+title = "Algebraic and formal geometry"
+sections = [
+  ["Completion of coherent modules", 'Complet|Adic|Quotient'],
+  ["Algebraization", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/AlgebraicCurves"
+title = "Algebraic curves"
+sections = [
+  ["Genus and Riemann–Roch", 'Genus|Vanish|Linear|Duality|Section'],
+  ["Models and Weierstrass families", 'Model|Stacks|Proper'],
+  ["Singularities of curves", 'Nod|Gluei|Jacobian|Squish'],
+  ["Plane curves and inseparable curves", 'Plane|Insep|Complementary|Separable'],
+  ["Function fields and points", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/ResolutionOfSurfaces"
+title = "Resolution of surfaces"
+sections = [
+  ["Modifications of surfaces", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/SemistableReduction"
+title = "Semistable reduction"
+sections = [
+  ["Families of curves", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/FunctorsAndMorphisms"
+title = "Functors and morphisms"
+sections = [
+  ["Functors on quasi-coherent modules", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/FundamentalGroupsOfSchemes"
+title = "Fundamental groups of schemes"
+sections = [
+  ["Descent along finite étale morphisms", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/EtaleCohomology"
+title = "Étale cohomology"
+sections = [
+  ["Topologies and étale sheaves", 'Topolog|Site|SmallEt|Descent|Zariski|Fppf|Fpqc|Extension'],
+  ["Points and Henselian rings", 'Point|Hensel|Stalk|Neighb|Trace'],
+  ["Cohomology", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/ProEtaleCohomology"
+title = "Pro-étale cohomology"
+sections = [
+  ["The pro-étale site", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/RelativeCycles"
+title = "Relative cycles"
+sections = [
+  ["Relative cycles", ''],
+]
+
+[[chapter]]
+folder = "SchemeTheory/ToricSchemes"
+title = "Toric schemes"
+sections = [
+  ["Cones and fans", 'Cone|Fan|Ray|HalfSp|Face'],
+  ["Affine toric schemes", 'Affine|Monoid|Monomial|Orbit'],
+  ["Torus actions and equivariant geometry", 'Sumihiro|Stable|Equivar|Torus|Translat|Descent'],
+  ["Toric varieties", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/AlgebraicSpaces"
+title = "Algebraic spaces"
+sections = [
+  ["Algebraic spaces", 'Defs|Basic|Size|Quot|Topolog|Site|Stacks|Presentab|Represent'],
+  ["Étale equivalence relations and quotients", 'Equivalence|Relation|Atlas|Groupoid'],
+  ["Fibre products and glueing", 'Product|Glu|Pull|Coprod|Limit|Diagonal'],
+  ["Change of base and descent", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/PropertiesOfAlgebraicSpaces"
+title = "Properties of algebraic spaces"
+sections = [
+  ["Points", 'Point|Residue|Generic|Germ', 'Conic|Example|Gerbe|Field|Henselian|Specializ'],
+  ["Subspaces and reduced spaces", 'Subspace|Reduced|Open|Closed|Schematic|Immers', 'Chart|Support|Quasicompact|QuasiCompact|Restriction|Glu|Exact|Finite'],
+  ["The small étale site and its sheaves", 'Site|Etale|Topos|Topolog|Sheaf|Stalk', 'Stacks|Presheaf|BaseSpace|Cohomolog|Kunneth|Derived|Comparison|Section|Pull|Push|Ringed|Category'],
+  ["Modules on algebraic spaces", 'Module|Quasi|Tensor|Hom|Invertible|Ideal|Locally|Projective|Quot', 'Fitting|Different|Free|Linear|Twist|Rank|Divisor|Kernel|Cokernel|Epi|Mono|Conormal'],
+  ["Local properties", 'Regular|Cohen|Local|Dimension|Noether|Normal|Separat|Properties'],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/MorphismsOfAlgebraicSpaces"
+title = "Morphisms of algebraic spaces"
+sections = [
+  ["Quasi-compact, separated and proper morphisms", 'QuasiCompact|Separat|Proper|Valuat|Closed|Univers'],
+  ["Affine and finite morphisms", 'Affine|^.*Finite|Integral|Artin|Normaliz'],
+  ["Flat, smooth and étale morphisms", 'Flat|Smooth|Etale|Unram|Syntom|Local'],
+  ["Fibres and dimension", 'Fibre|Dimension|Point|Constr'],
+  ["Birational morphisms and scheme-theoretic images", 'Birat|Rational|Theoretic|Image|Support|Dense'],
+  ["Open and surjective morphisms, immersions", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/DecentAlgebraicSpaces"
+title = "Decent algebraic spaces"
+sections = [
+  ["Points of algebraic spaces", 'Point|Resid|Sober|Speciali|Singleton'],
+  ["Decent and reasonable spaces", 'Decent|Decency|Reason|Bounded|Condition|Gamma'],
+  ["Stratifications by schemes", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/CohomologyOfAlgebraicSpaces"
+title = "Cohomology of algebraic spaces"
+sections = [
+  ["Higher direct images", 'HigherDirect|Push|Colimit|BaseChange|Projection'],
+  ["Vanishing and Čech cohomology", 'Cech|Vanish|Affine|Cohomolog|Acyclic|Mayer'],
+  ["Coherent modules and dévissage", 'Coherent|Deviss|Noether|Support|CountablyG|Theorem'],
+  ["Proper morphisms and Chow's lemma", 'Proper|Chow|Formal|Finite'],
+  ["Symmetric powers and coverings", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/LimitsOfAlgebraicSpaces"
+title = "Limits of algebraic spaces"
+sections = [
+  ["Noetherian approximation", 'Approx|Noether'],
+  ["Finite presentation", 'Presentation|Presented|FiniteType|AlgebraSh'],
+  ["Descending properties and coverings", 'Descen|Cover'],
+  ["Limits of charts", 'Chart|Stage|Limit|Section|Function'],
+  ["Closed immersions and quasi-affine spaces", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/DivisorsOnAlgebraicSpaces"
+title = "Divisors on algebraic spaces"
+sections = [
+  ["Effective Cartier divisors and associated points", 'Divisor|Cartier|Assoc|Normal|Reflex|Size'],
+  ["Relative Proj and projective bundles", 'Proj|Linear|Twist|Graded'],
+  ["Blowups", 'Blow|Transform|Rees|Admiss'],
+  ["Conormal sheaves and regular immersions", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/AlgebraicSpacesOverFields"
+title = "Algebraic spaces over fields"
+sections = [
+  ["Integral and proper spaces", 'Integral|Proper|Quot'],
+  ["Field extensions and Euler characteristics", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/TopologiesOnAlgebraicSpaces"
+title = "Topologies on algebraic spaces"
+sections = [
+  ["Coverings of algebraic spaces", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/DescentAndAlgebraicSpaces"
+title = "Descent and algebraic spaces"
+sections = [
+  ["Descent of quasi-coherent modules", 'Quasi|Module'],
+  ["Descent of spaces and morphisms", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/MoreOnMorphismsOfSpaces"
+title = "More on morphisms of spaces"
+sections = [
+  ["Thickenings", 'Thick|Infinit|Lift|Conormal'],
+  ["Flat families and fibres", 'Flat|Fibre|Dimension|Locus|Noether'],
+  ["Étale localization and separated morphisms", 'Etale|Quasi|Zariski|Separat|OpenImm|Finite'],
+  ["Perfect and pseudo-coherent morphisms", 'Perfect|Pseudo|Derived|Gorenstein|Regular|CompleteInt|Cohen'],
+  ["Extension by zero and further results", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/FlatnessOnAlgebraicSpaces"
+title = "Flatness on algebraic spaces"
+sections = [
+  ["Flat loci and flattening", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/GroupoidsInAlgebraicSpaces"
+title = "Groupoids in algebraic spaces"
+sections = [
+  ["Groupoids and quotient sheaves", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/MoreOnGroupoidsInSpaces"
+title = "More on groupoids in spaces"
+sections = [
+  ["Restriction and slicing", 'Restrict|Slic|Iterat|Cohen'],
+  ["Splitting and étale localization", 'Split|Etale|Quasi(?!coh)'],
+  ["Quasi-coherent modules on groupoids", 'Quasicoh|Equivar|Transition'],
+  ["Morphisms of groupoids", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/Bootstrap"
+title = "Bootstrap"
+sections = [
+  ["Sheaves with a flat cover are algebraic spaces", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/PushoutsOfAlgebraicSpaces"
+title = "Pushouts of algebraic spaces"
+sections = [
+  ["Pushouts and glueing", 'Push|Glu|Square|OffD|Coprod|Formal'],
+  ["Compactifications", 'Compact|Nagata|Induction|Case|Reduction|Dense'],
+  ["Elementary distinguished squares", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/ChowGroupsOfSpaces"
+title = "Chow groups of spaces"
+sections = [
+  ["Cycles, pushforward and pullback", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/SimplicialSpaces"
+title = "Simplicial spaces"
+sections = [
+  ["Sheaves on simplicial algebraic spaces", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/FormalAlgebraicSpaces"
+title = "Formal algebraic spaces"
+sections = [
+  ["Completions and modifications", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/AlgebraizationOfFormalSpaces"
+title = "Algebraization of formal spaces"
+sections = [
+  ["Formal modifications", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/ResolutionOfSurfacesRevisited"
+title = "Resolution of surfaces revisited"
+sections = [
+  ["Modifications of two-dimensional spaces", ''],
+]
+
+[[chapter]]
+folder = "AlgebraicSpaceTheory/ToricSpaces"
+title = "Toric spaces"
+sections = [
+  ["Toric algebraic spaces", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories"
+title = "Foundations"
+sections = [
+  ["Exact functors and triangles", 'Functor|Triang|IsIso|Shift|Unit|EquivalenceOn|Defs|Basic|Subcat|Property'],
+  ["Postnikov systems and semi-orthogonal decompositions", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/Generation"
+title = "Generation"
+sections = [
+  ["Compact objects and generators", 'Compact|Classical|Generators|KernelEnv'],
+  ["Thick and localizing subcategories", 'Thick|Locali|EssentiallyD|Nilpot'],
+  ["Coproducts and homotopy colimits", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/Linear"
+title = "Linear triangulated categories"
+sections = [
+  ["Growth of Hom groups", 'Growth'],
+  ["Serre duality", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/Mates"
+title = "Mates"
+sections = [
+  ["Mates of adjoint functors", 'Adj|Basic|Calculus|Component|Double|NonInv|Bicat'],
+  ["Pseudofunctors and base change", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/OrthogonalDecomposition"
+title = "Orthogonal decompositions"
+sections = [
+  ["Orthogonal decompositions and indecomposable objects", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/PreferredEquivalence"
+title = "Preferred equivalence class of t-structures"
+sections = [
+  ["The preferred equivalence class", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/TStructure"
+title = "t-structures"
+sections = [
+  ["Cohomology objects and torsion modules", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/TwoCategory"
+title = "The 2-category of triangulated categories"
+sections = [
+  ["Triangulated functors and transformations", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/VerdierLocalization"
+title = "Verdier localization"
+sections = [
+  ["Verdier quotients", 'Quotient|Localiz|Full'],
+  ["Dense subcategories and kernels", ''],
+]
+
+[[chapter]]
+folder = "TriangulatedCategories/WeakApproximability"
+title = "Weak approximability"
+sections = [
+  ["Weak approximability", 'Defs|Basic|Charact|Compact|Generator|Shift|Transport|Equivalence|Zero|Ext|Funct|Bounds|Approx|Coprod'],
+  ["Recollements and glued t-structures", 'Glu|Recoll|Octa|Preferred'],
+  ["Aisles and lifting", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfSchemes"
+title = "Derived categories of schemes"
+group = "Schemes"
+sections = [
+  ["Complexes with quasi-coherent cohomology", 'Quasi|Coherator|Tilde|AffineD|Affine|Modules|Sheaves|Stalk', 'Truncat|Invertible|Mayer|Derived|Glu|Zariski|Etale|Cech|Local|Limit'],
+  ["Derived pullback and pushforward", 'Pull|Push|BaseChange|Projection|Kunneth|Immersion|Descent'],
+  ["Tensor products and internal Hom", 'Tensor|Hom|Dual'],
+  ["Pseudo-coherent and perfect complexes", 'Pseudo|Perfect|Tor|Resol'],
+  ["Approximation and generators", 'Approx|Generat|Compact|Lift|Koszul|Ample'],
+  ["Projective bundles", 'Proj'],
+  ["Cohomology and base change", 'Cohomolog|Flat|Proper|Euler|Rank', 'Ext|Leray|Global|Section|Hypercoh|Fibre|Fiber|Kunneth|Ringed'],
+  ["Supports and coherent complexes", 'Support|Coherent|Bounded|MoreMor'],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/DualizingComplexes"
+title = "Dualizing complexes"
+group = "Schemes"
+sections = [
+  ["Dualizing complexes over a ring", 'Dualiz|Local|Regular|Artin|Depth|Cohen|Goren|Finite|Residue|Normalized|Ubiq|Bidual'],
+  ["The functor f^! for rings", 'Shriek|TrivialD|DerivedH|Different|MapD'],
+  ["Dimension functions", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/DualityForSchemes"
+title = "Duality for schemes"
+group = "Schemes"
+sections = [
+  ["Right adjoints of pushforward", 'RightAdj|Trace|Immersion|BaseChange'],
+  ["Twisted inverse images", 'Twisted|Shriek|Compactif|Separated'],
+  ["Relative dualizing complexes", 'RelativeD|Dualiz|Normaliz|Proper'],
+  ["Gorenstein schemes and morphisms", 'Goren|CohenM'],
+  ["Projective space and Koszul complexes", 'Proj|Koszul|Effective|Ext'],
+  ["Duality over a field and for curves", 'OverField|Curve|Field|Compactly|Finite'],
+  ["Kernels and stalks", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/DerivedCategoriesOfVarieties"
+title = "Derived categories of varieties"
+group = "Schemes"
+sections = [
+  ["Fourier–Mukai functors", 'Fourier|Identity|Transformed|Kernel|Convol'],
+  ["Orlov's theorem", 'Orlov|Deducing|Represent|Sibling|Closed|Deform'],
+  ["External products and resolutions of the diagonal", 'External|Diagonal|ProjectiveSp|Beilinson'],
+  ["Perfect and coherent complexes", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/CanonicalDivisors"
+title = "Canonical divisors"
+group = "Schemes"
+sections = [
+  ["Canonical divisors", 'Canonical|Rational|NormalM|Hurwitz|Blow'],
+  ["Discrepancies and pairs", 'Discrep|Pair|Rat'],
+  ["Crepant morphisms", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/Scheme/WeakApproximability"
+title = "Weak approximability for schemes"
+group = "Schemes"
+sections = [
+  ["The derived category of a ring", 'Module|StandardAisle|StandardApp'],
+  ["Complexes with supports", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/AlgebraicSpace/DerivedCategoriesOfSpaces"
+title = "Derived categories of spaces"
+group = "Algebraic spaces"
+sections = [
+  ["Complexes with quasi-coherent cohomology", 'Quasi|Coherator|Dqc|Zariski|SmallEt|DerivedCat|Affine', 'Structure|Module|Ringed|Local|Truncat|Fourier|Morphism|Spaces'],
+  ["Derived pullback, pushforward and base change", 'Pull|Push|BaseChange|Projection|Kunneth', 'Represented|Inverse|Slice|Tensor|Derived|Restrict|Comparison'],
+  ["Coherence of adjoints and mates", 'Mates'],
+  ["Internal Hom", 'Hom'],
+  ["Perfect, pseudo-coherent and coherent complexes", 'Perfect|Pseudo|Coherent|TorAmp|Compact|Invertible'],
+  ["Supports, points and compact generation", 'Support|Point|Generat|Compact|Approx', 'Bounded|Koszul|Excision|Nonzero|Detect|Closed'],
+  ["Mayer–Vietoris and descent", 'Mayer|Descent|Induct|Distinguished|Square'],
+  ["Cohomology and Euler characteristics", 'Euler|Cohomolog|Flat|Connected|Rank|Proper'],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/AlgebraicSpace/DualityForSpaces"
+title = "Duality for spaces"
+group = "Algebraic spaces"
+sections = [
+  ["Dualizing complexes", 'Dualiz|Local|Relative'],
+  ["Right adjoints and trace maps", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/AlgebraicSpace/PreferredEquivalence"
+title = "The standard t-structure on spaces"
+group = "Algebraic spaces"
+sections = [
+  ["The preferred equivalence class for algebraic spaces", ''],
+]
+
+[[chapter]]
+folder = "DerivedCategoriesInGeometry/AlgebraicSpace/WeakApproximability"
+title = "Weak approximability for spaces"
+group = "Algebraic spaces"
+sections = [
+  ["Standard weak approximability", 'Standard|Defs|Basic|Approx|Charact|NonV'],
+  ["Pushforward along open immersions", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/BaseChange"
+title = "Base change"
+sections = [
+  ["Base change for adjoints", 'Adjoint'],
+  ["Bounded coherent complexes", 'BoundedC'],
+  ["Proper morphisms", 'Proper'],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/DirectImageLocalization"
+title = "Direct image as a localization"
+sections = [
+  ["Reductions to local and affine cases", 'Local|Affine|BaseIdeal|Zariski|Limit|Complet|Noether|FibreIn'],
+  ["Vanishing and Koszul arguments", 'Koszul|Acyclic|Vanish|Dimension|Filt'],
+  ["Linear localization", 'Linear|Composition|Isomorph|Open'],
+  ["The localization theorem and examples", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/Duality"
+title = "Grothendieck duality"
+sections = [
+  ["The functor f^!", 'Shriek|Sigma|Nagata|Dominat|Kill|Rho|Defs|Basic|Closed'],
+  ["Base change and flatness", 'Base|Flat|Tor|Finite|Perfect'],
+  ["Relative Serre functors", 'Serre'],
+  ["Dualizing complexes and duality over a field", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/Perfectness"
+title = "Perfect complexes"
+sections = [
+  ["Pointwise criteria", 'Point|Fibre|Resid|Local|Vanish|Charact|Field'],
+  ["The perfect and regular loci", 'Locus|Regular'],
+  ["Generators and thick subcategories", 'Generat|Thick'],
+  ["Affine spaces and closed immersions", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/Reflexivity"
+title = "Reflexivity"
+sections = [
+  ["Derived reflexivity", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/RelativelyPerfect"
+title = "Relatively perfect complexes"
+sections = [
+  ["Relatively perfect complexes", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/RelativelyQuasiPerfect"
+title = "Relatively quasi-perfect complexes"
+sections = [
+  ["Relatively quasi-perfect complexes", 'Tensor|Bounded|Preserv|Small|Box|Zero|Affine|PushforwardInt|DualQ|DualR|DualG'],
+  ["The functor f^! and biduality", ''],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/FourierMukaiTheory"
+title = "Fourier–Mukai theory"
+sections = [
+  ["The main theorems", 'Statements'],
+  ["Integral transforms", 'IntegralT'],
+  ["Base change", 'BaseChange/'],
+  ["Equivalences", 'Equivalence/'],
+  ["Openness of the Fourier–Mukai locus", 'Openness/'],
+  ["Invariants of Fourier–Mukai partners", 'Invariance/'],
+  ["Partners over a field", 'FieldK'],
+  ["Projective schemes", 'ProjectiveSch'],
+  ["Determinantal partners", 'Determin'],
+  ["Examples", 'Examples'],
+]
+
+[[chapter]]
+folder = "TopicsForDerivedCategoriesInGeometry/SingularityTheory"
+title = "Singularity theory"
+sections = [
+  ["Local rings", 'LocalRings'],
+  ["Complete intersections", 'CompleteInt'],
+  ["Singularity categories", 'SingularityCat'],
+  ["Rational singularities", 'RationalS'],
+  ["Examples", 'Examples'],
+]
