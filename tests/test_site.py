@@ -61,9 +61,20 @@ class Credits(unittest.TestCase):
         self.check("Let `g : S' ⟶ S` be flat ([Stacks, Tag 01XZ]).", "Let `g : S' ⟶ S` be flat.")
 
     def test_own_result(self):
-        self.assertEqual(without_credits("**A.** Text. For a scheme [Stacks, Tag 01XZ] applies.",
-                                         lambda tag, part: f"[Lemma 1.2.3](/a/#{tag})"),
-                         "**A.** Text. For a scheme [Lemma 1.2.3](/a/#01XZ) applies.")
+        def result(tag, part):
+            return {"01XZ": f"[Lemma 1.2.3](/a/#{part})", "01XY": "the flatness of `f`"}.get(tag)
+        for before, after in {
+                "By [Stacks, Tag 01XZ] (2), it is flat.": "By [Lemma 1.2.3](/a/#2), it is flat.",
+                "The Tag 01XY applies.": "The flatness of `f` applies.",
+                "Text. Stacks 01XY applies.": "Text. The flatness of `f` applies.",
+                "See Stacks 01XZ and 01XY.": "See [Lemma 1.2.3](/a/#) and the flatness of `f`."}.items():
+            self.assertEqual(without_credits(before, result), after)
+
+    def test_no_result(self):
+        lost = []
+        self.assertEqual(without_credits("It is flat by Stacks 00AA. Stacks 00AB applies. Good.", lost=lost.append),
+                         "It is flat. Good.")
+        self.assertEqual(lost, ["00AB"])
 
     def test_labels(self):
         self.check("**Lemma 7.2** (`lem:mates`). Text (Setup 7.1, `setup:mates`).",

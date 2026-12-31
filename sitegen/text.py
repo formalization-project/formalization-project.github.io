@@ -23,11 +23,11 @@ _PHRASE = re.compile(
     r"language|vocabulary|proof|statement) (?:of|in)\s+|as (?:in|stated in|defined in|required by|used in)\s+|"
     r"(?:proved|given|stated|recorded|asserted|provided|supplied|described|constructed|defined|required|asked) "
     r"(?:by|in|for)\s+|according to\s+|the proof of\s+|(?:by|from|of|in|see|via|cf\.|following|through|under|"
-    r"with|for|at|behind|to|against|after|before|on|and|using|than|between)\s+)(?:the |both )?" + _CITE)
-_LEAD = re.compile(r"^\*\*\[?" + _CITE + r"\]?\s*(?:[.:,;]|—|–|-)*\s*")
+    r"with|for|at|behind|to|against|after|before|on|and|using|than|between)\s+)(?:the |both )?\x04\d+\x04")
+_LEAD = re.compile(r"^(\*\*)?\[?" + _CITE + r"\]?(?:\s*(?:[.:,;]|—|–|-)+\s*|\s*(?=\*\*|\()|\s+(?=[A-Z\x03]))")
 _ANY = re.compile(_CITE)
-_NAMED = re.compile(r"\bthe Stacks [Pp]roject\b|\[?StacksProject\]?|\bStacks [Pp]roject\b")
-_SENTENCE = re.compile(r"(?<=[.!?])(?<!e\.g\.)(?<!i\.e\.)(?<!cf\.)\s+(?=[A-Z\x03*𝒪(])")
+_NAMED = re.compile(r"\b[Tt]he\s+Stacks [Pp]roject\b|\[?StacksProject\]?|\bStacks [Pp]roject\b")
+_SENTENCE = re.compile(r"(?<=[.!?])(?<!e\.g\.)(?<!i\.e\.)(?<!cf\.)\s+(?=[A-Z\x03\x04*𝒪(])")
 
 
 def _without_labels(text):
@@ -39,10 +39,12 @@ def _without_labels(text):
     return re.sub(r"[,;]\s+" + many + r"(?=[,;)])", "", text)
 
 
-def without_credits(text, result=lambda tag, part: None):
-    """The text without its citations of the Stacks Project and without TeX labels.
+def without_credits(text, result=lambda tag, part: None, lost=lambda tag: None):
+    """The text with the library's own results in place of those of the Stacks Project, and without TeX labels.
 
-    Where a sentence needs the cited result, `result` gives the site's own, as a Markdown link.
+    A citation that only labels a statement goes.  For one that a sentence needs, `result` gives the Markdown that
+    stands for it.  A citation without a `result` goes with its preposition or, failing
+    that, with its sentence; `lost` is then told the tags.
     """
     text = _without_labels(re.sub(r"~?\\cite(?:\[[^\]]*\])?\{(?:[Ss]tacks[^}]*|0\w{3})\}", "", text))
     if not re.search(r"[Ss]tacks|\b" + _T, text):
@@ -53,72 +55,69 @@ def without_credits(text, result=lambda tag, part: None):
         if m[0].startswith(("`@[stacks", "`stacks`")):
             return "@[stacks]"
         if re.search(r"\bstacks 0|^`(?:Tag |Stacks )?" + _T, m[0]) and m[0].count("\n") < 2:
-            return " the Stacks Project "
+            return "@[stacks]"
         code.append(m[0])
         return f"\x03{len(code) - 1}\x03"
     text = re.sub(r"^```.*?^\s*```|(`+).+?\1|(?<!\\)\$[^$]+\$", stash, text, flags=re.S | re.M)
-    paragraphs = [_clean(p, i == 0, result) for i, p in enumerate(re.split(r"\n\s*\n", text))]
+    paragraphs = [_clean(p, i == 0, result, lost) for i, p in enumerate(re.split(r"\n\s*\n", text))]
     text = "\n\n".join(p for p in paragraphs if p.strip())
-    return re.sub(r"\x03(\d+)\x03", lambda m: _in_code(code[int(m[1])]), text)
+    return re.sub(r"\x03(\d+)\x03", lambda m: _in_code(code[int(m[1])], result), text)
 
 
 def title(text, path):
     """A file's title without credits; its name in words if nothing is left."""
-    text = re.sub(r"^(?:A known result|The standard (?:situation|definition|formula))\s*(?:[:,—–-]+\s*|$)", "",
-                  without_credits(text)).strip().rstrip(".")
+    text = re.sub(r"^\W+(?=\w)(?<![`$(\[])", "", without_credits(text)).strip().rstrip(".")
     if not text:
         text = re.sub(r"(?<=[a-z0-9])(?=[A-Z])", " ", path.rsplit("/", 1)[-1]).capitalize()
     return text if text[0] in "`$" else text[0].upper() + text[1:]
 
 
-_GRAMMAR = [(re.compile(a), b) for a, b in (
-    (r"\b(?:[Tt]he|[Aa]n?) (?=\[\w+ [\d.]+\]\(/)", ""),
-    (r",?\s*the standard result(?=\s*[,;)])", ""),
-    (r"\(\s*the standard result\s*[:,;]?\s*", "("),
-    (r"\*\*\s+the standard result\s*[:.]", "**"),
-    (r"\b(?:[Tt]he|[Aa]n?|[Bb]oth|[Tt]his|[Ii]ts) the standard result\b", "the standard"),
-    
-    (r"([.!?]\*\*|[.!?]) the standard result", r"\1 The standard result"),
-    (r"(?:\b[Tt]he )?\bthis result(?=\s*[,;)])", ""),
-    (r"([.!?](?:\*\*)?)\s+this result\s*[:.,—]\s*(\w)", lambda m: m[1] + " " + m[2].upper()),
-    (r"([.!?](?:\*\*)?\s+|^\*{0,2})this result", r"\1This result"),
-    (r"^(\*\*)?[Tt]his result\s*[:.,—]\s*", r"\1"),
-    (r"\b(?:This|[Ii]t) is this result(?: for| at)?\b", "This is the statement"),
-    (r"^the standard result", "The standard result"))]
-
-
-def _clean(p, first, result):
+def _clean(p, first, result, lost):
     p = _URL.sub(lambda m: m[1] if m[1] and not re.search(_T, m[1]) and "acks" not in m[1] else m[1] or "", p)
+    p = re.sub(r",?\s+in the sense of (?:" + _NAMED.pattern + r")(?!\s+(?:and|or)\b)", "", p)
     p = _BARE.sub("", _BRACKETS.sub("", p))
     p = re.sub(r"(?:(?<=[.!?])\s+|^)(?:[^.!?]|\.(?=\S))*(?:@\[stacks|\b[Ss]tacks (?:attribute|tag|label)s?\b(?!\s+`?0))(?:[^.!?]|\.(?=\S))*(?:[.!?](?=\s|$)|$)", "", p)
     p = re.sub(r"\b[Pp]art \((\w+)\)(?= of " + _CITE + ")", r"part (\1)", p)
-    q = _LEAD.sub("**", p.lstrip())
+    q = _LEAD.sub(lambda m: m[1] or "", p.lstrip())
     if q != p.lstrip():                     # the label opened a bold phrase: close or drop it
         p = re.sub(r"^\*\*\s*\*\*\s*[.:,]?\s*", "", q)
         p = re.sub(r"^\*\*\s+", "**", p)
         head = re.match(r"\*\*(.+?)\*\*", p, re.S)
         if head and re.fullmatch(r"\W*", head[1]):
             p = p[head.end():].lstrip()
-    p = _PHRASE.sub("", p)
-    if _ANY.search(p) or _NAMED.search(p):
-        parts = _SENTENCE.split(p)
-        kept = [s for i, s in enumerate(parts)
-                if (first and i == 0) or not (_ANY.search(s) or _NAMED.search(s)) or _states(s)]
-        p = " ".join(kept)
-        p = _NAMED.sub("the literature", _ANY.sub(lambda m: _noun(m, result), p))
-        for pattern, value in _GRAMMAR:
-            p = pattern.sub(value, p)
-        p = p.replace("the standard result", "a known result").replace("The standard result", "A known result")
+    found, cited = [], []
+
+    def stand_in(m):
+        """The results that stand for the citation, as one token; `None` if there are none."""
+        values, tags = [], list(re.finditer(r"(?<![\w.])" + _T + "(" + _PART + ")", m[0]))
+        for t in tags:
+            part = re.search(r"\((\w{1,4})\)|\b(?:part|clause|item|case)s? (\w+)", t[1] if len(tags) > 1 else m[0][t.start():])
+            value = result(t[0][:4], (part[1] or part[2]) if part else "")
+            if value and value not in values:
+                values.append(value)
+        cited.append(re.findall(r"(?<![\w.])" + _T, m[0]))
+        found.append((", ".join(values[:-1]) + " and " + values[-1] if len(values) > 1 else values[0]) if values else None)
+        return f"\x04{len(found) - 1}\x04"
+    p = _ANY.sub(stand_in, p)
+    if None in found or _NAMED.search(p):
+        def missing(s):
+            return [int(i) for i in re.findall(r"\x04(\d+)\x04", s) if found[int(i)] is None]
+        p = _PHRASE.sub(lambda m: "" if missing(m[0]) else m[0], p)
+        for i in missing(p):
+            for tag in cited[i]:
+                lost(tag)
+        p = " ".join(_NAMED.sub("the literature", s) for i, s in enumerate(_SENTENCE.split(p)) if not missing(s)
+                     and not (_NAMED.search(s) and i and not _states(s)))
+    p = re.sub(r"(\b(?:[Tt]he|[Aa]n?|[Bb]oth|[Ii]ts)\s+)?(?:\b[Tt]ags?\s+)?\x04(\d+)\x04",
+               lambda m: _place(m, p, found[int(m[2])]), p)
     p = re.sub(r"\s*\((?:Lemma|Proposition|Theorem|Section) \d+\.\d+\.\d+\)", "", p)
     p = re.sub(r"AxiomMath/Stacks(['’])?", lambda m: "AxiomMath" + ("'s" if m[1] else ""), p)
     p = re.sub(r"\b[Tt]he terminology is that of Stacks and of\b", "The terminology is that of", p)
-    p = re.sub(r"\[?Stacks,?\s*(the standard \w+)\]?", r"\1", p)
     p = re.sub(r"\s?/?\bStacks(?:-Project|['’]s?)?(?=[\s,.;:)])", "", p)
     p = re.sub(r"\*\*\s*[.:,;]*\s*\*\*", "", p)
     p = re.sub(r"^(\*\*)?['’]s ", r"\1The ", p)
     p = re.sub(r"[ \t]+([,.;)])", r"\1", re.sub(r"\(\s*[,;.]?\s*\)|\[\s*[,;.]?\s*\]", "", p))
     p = re.sub(r"([,;:])\s*([.;:])", r"\2", p)
-    p = re.sub(r"\b0[0-9][0-9A-Z]{2}(?:, 0[0-9A-Z]{3})*(?:,? (?:and|or) 0[0-9A-Z]{3})", "the standard results", p)
     p = p.strip("\n")
     lead = re.match(r"\s*(\*\*)?([a-z])", p) if first else None
     if lead:
@@ -126,20 +125,27 @@ def _clean(p, first, result):
     return p
 
 
-def _in_code(code):
+def _in_code(code, result):
+    def name(m):
+        value = result(m[1], "")
+        return re.sub(r"^\[`?(.*?)`?\]\(.*\)$", r"\1", value) if value else m[0]
+    code = re.sub(r"\[?\bStacks(?: Project)?,\s*(?:Tag )?(0[0-9A-Z]{3})\b\]?", name, code)
     code = re.sub(r"StacksFrontier[/.]", "", code)
     code = re.sub(r"\(Tag 0\w{3}[^)]*\)|(?:of )?\bTag 0\w{3}\b", lambda m: " " * len(m[0]), code)
-    return re.sub(r"\s*(?:(?:of|by) )?(?:\(Stacks 0\w{3}[^)]*\)|\bStacks 0\w{3})", "", code)
+    code = re.sub(r"\s*(?:(?:of|by) )?(?:\(Stacks 0\w{3}[^)]*\)|\bStacks 0\w{3})", "", code)
+    return re.sub(r"(?<![\w.:/_])(0[0-9][0-9A-Z]*[A-Z][0-9A-Z]*)(?<=\b\w{4})\b(?!\.\w)", name, code)
 
 
-def _noun(m, result):
-    """What stands for a citation in the middle of a sentence."""
-    tag = re.search(r"\b" + _T, m[0])
-    part = re.search(r"\((\w{1,4})\)|\b(?:part|clause|item)s? (\w+)", m[0][tag.end():]) if tag else None
-    if tag and (found := result(tag[0], (part[1] or part[2]) if part else "")):
-        return found
-    kind = re.search(r"Situation|Definition|Equation", m[0])
-    return "the standard " + (kind[0].lower() if kind else "result")
+def _place(m, text, value):
+    """`value` at the place `m` of `text`: with one article, and a capital at the start of a sentence."""
+    article, before = m[1] or "", text[:m.start()].rstrip(" \n*")
+    starts = not before or before[-1] in ".!?"
+    if article and not re.match(r"\[?(?:the|an?|this) ", value):
+        article = ""
+    if article:
+        value, article = re.sub(r"^(\[?)(?:the|an?|this) ", r"\1", value), article
+    whole = article + value
+    return re.sub(r"^(\[?)([a-z])", lambda x: x[1] + x[2].upper(), whole) if starts else whole
 
 
 def _states(sentence):

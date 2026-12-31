@@ -8,6 +8,7 @@ when they differ.  No text of the site is written here: a mistake in a statement
 | File | Content |
 |---|---|
 | `sections.toml` | the chapters and their sections; the one file to edit when the library is reorganized |
+| `results.tsv` | what stands for a cited result that no declaration of the library is tagged with |
 | `build.py` | builds the site |
 | `check.py` | checks links, and that no file or declaration of the library is missing |
 | `sitegen/` | the reader of Lean files, the text renderer, the pages |
@@ -35,5 +36,9 @@ python3 -m http.server -d _site
 - A section shows its tagged results in full and numbers them.  The numbers move with the library; the page of a
   file, with the Lean name as anchor, is the permanent address of a declaration.
 - Mathematics that a description writes in Unicode is typeset; what `sitegen/formula.py` does not recognize stays code.
-- Citations of the Stacks Project are left out of the descriptions; the credit is on the page "Attribution".  A sentence
-  that needs the cited result names this site's own, or else "a known result".
+- The credit to the Stacks Project is on the page "Attribution".  In a description, a citation of it that only labels a
+  statement is left out; one that a sentence needs is replaced by a link to the library's own result: the declaration
+  tagged with it, else the one `results.tsv` names, there or in Mathlib, else the only one whose description opens with it.
+  For a set-up, or a result that neither library states in full, `results.tsv` gives a description in words.
+- A new citation with none of these is left out with the sentence that needs it.  The workflow lists it in the issue
+  "Citations without a result", which it closes when all are settled: tag the declaration in the library, or add a row here.

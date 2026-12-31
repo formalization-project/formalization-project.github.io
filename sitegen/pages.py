@@ -13,6 +13,7 @@ NAME = "Formalization Project"
 REPOSITORY = "https://github.com/lankp/Formalization-Project"
 MENU = [("/about/", "About"), ("/attribution/", "Attribution"), ("/browse/", "Table of contents"),
         ("/bibliography/", "Bibliography"), ("/search/", "Search")]
+MATHLIB = "https://leanprover-community.github.io/mathlib4_docs/find/?pattern="
 KINDS = {"theorem": "Theorem", "lemma": "Lemma", "alias": "Theorem", "instance": "Instance"}
 STATUS = {"P": "proved", "D": "definition", "N": "no statement", "—": "open", "Q": "open question"}
 KIND_WORDS = (r"(?:Theorem|Lemma|Proposition|Corollary|Definition|Remark|Example|Setup|Notation|Reminder|Lemma-Definition|"
@@ -29,7 +30,7 @@ def plural(n, word):
 
 
 class Site:
-    def __init__(self, library, commit, out):
+    def __init__(self, library, commit, out, results):
         self.library, self.commit, self.out = library, commit, Path(out)
         self.names, self.short = {}, defaultdict(list)
         self.tagged = defaultdict(list)
@@ -45,6 +46,12 @@ class Site:
             for d in f.decls:
                 for tag, part in d.stacks:
                     self.stated[tag].append((part, d))
+        self.table, self.missing_results = results, defaultdict(set)
+        self.opening = {}                  # the declaration whose description opens with a tag, if it is the only one
+        for f in self.files:
+            for d in f.decls:
+                if m := re.match(r"\*{0,2}\[?(?:Stacks(?: Project)?,? )?(?:Tag )?(0[0-9A-Z]{3})\]?(?:[.:]|\*\*)", d.doc):
+                    self.opening[m[1]] = None if m[1] in self.opening else d
         self.renderer = text.Renderer(self.cite, self.find, library.numbers,
                                       lambda url: url if url.startswith(("http", "/")) else None)
         self.documents = text.Renderer(self.cite, lambda code: None, library.numbers, self.document_link)
@@ -55,16 +62,46 @@ class Site:
 
     # ------------------------------------------------------------ links
     def clean(self, value, own=None):
-        """`value` with the site's own results in place of those of the Stacks Project."""
-        def result(tag, part):
-            found = [x for x in self.stated.get(tag, ()) if x[1].number]
-            if not found:
-                return None
+        """`value` with the library's own results in place of those of the Stacks Project."""
+        return text.without_credits(value, lambda tag, part: self.own_result(tag, part, own),
+                                    lambda tag: own and self.missing_results[tag].add(own.name))
+
+    def report(self):
+        """The citations for which the site names no result, as Markdown; empty if there are none."""
+        for f in self.files:
+            for d in f.decls:
+                self.clean(d.doc, d)
+        lines = [f"- `{tag}`: cited by {', '.join(f'`{n}`' for n in sorted(names)[:3])}"
+                 for tag, names in sorted(self.missing_results.items())]
+        lines += [f"- `{tag}`: `results.tsv` names `{target}`, which is not in the library"
+                  for tag, (kind, target, _) in self.table.items() if kind == "lib" and target not in self.names]
+        if not lines:
+            return ""
+        return ("These tags are cited in descriptions, but neither a declaration of the library nor `results.tsv` states them. "
+                "The site leaves out the sentences that need them.  Tag the declaration in the library, or add a row to "
+                "`results.tsv`.\n\n" + "\n".join(lines) + "\n")
+
+    def own_result(self, tag, part, own=None):
+        """The library's result for a tag, as Markdown: a main result; else what `results.tsv` names, a declaration
+        of the library or of Mathlib or, for what is only a set-up, words; else the one declaration that opens with it."""
+        found = [x for x in self.stated.get(tag, ()) if x[1].number]
+        if found:
             if any(d is own for _, d in found):
                 return "this result"
             _, d = min(found, key=lambda x: (bool(part) and f"({part})" not in x[0], bool(x[0])))
             return f"[{self.kind(d)} {d.number}]({self.permalink(d)})"
-        return text.without_credits(value, result)
+        kind, target, phrase = self.table.get(tag, ("", "", ""))
+        if kind == "lib" and target in self.names:
+            d = self.names[target]
+            if d is own:
+                return "this result"
+            return f"[{f'{self.kind(d)} {d.number}' if d.number else phrase}]({self.permalink(d)})"
+        if kind == "mathlib":
+            return f"[{phrase}]({MATHLIB}{quote(target)}#doc)"
+        if kind == "none":
+            return phrase
+        d = self.opening.get(tag)
+        return f"[`{d.name.rsplit('.', 1)[-1]}`]({self.permalink(d)})" if d and d is not own else "this result" if d else None
 
     def cite(self, key):
         if key not in self.library.sources:
