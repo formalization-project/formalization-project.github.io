@@ -5,6 +5,7 @@ It reads the Lean files as text, so neither Lean nor a build of the library is n
 """
 import argparse
 import multiprocessing
+import re
 import shutil
 import subprocess
 from pathlib import Path
@@ -27,6 +28,19 @@ def sentences(path):
     return {key: sentence for key, _, sentence in rows}
 
 
+def proofs(folder):
+    """The proofs in the files of `proofs/`: by name, the key of the statement that is proved, and the text."""
+    found = {}
+    for path in sorted(folder.rglob("*.md")):
+        for part in re.split(r"^## ", path.read_text(encoding="utf-8"), flags=re.M)[1:]:
+            head, body = part.split("\n", 1)
+            name, key = head.split()
+            if name in found:
+                raise SystemExit(f"{path}: two proofs of {name}")
+            found[name] = (key, body.strip())
+    return found
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__.splitlines()[0])
     parser.add_argument("source", type=Path, help="a checkout of lankp/Formalization-Project")
@@ -45,7 +59,7 @@ def main():
     shutil.copytree(HERE / "static", options.out / "static")
     library = Library(options.source, HERE / "sections.toml")
     site = Site(library, commit, options.out, results(HERE / "results.tsv"),
-                sentences(HERE / "sentences.tsv"))
+                sentences(HERE / "sentences.tsv"), proofs(HERE / "proofs"))
     report = site.report()
     site.write_all()
 

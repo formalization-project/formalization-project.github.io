@@ -30,7 +30,8 @@ def plural(n, word):
 
 
 class Site:
-    def __init__(self, library, commit, out, results, sentences={}):
+    def __init__(self, library, commit, out, results, sentences={}, proofs={}):
+        self.proofs = proofs
         self.library, self.commit, self.out = library, commit, Path(out)
         self.names, self.short = {}, defaultdict(list)
         self.tagged = defaultdict(list)
@@ -106,6 +107,10 @@ class Site:
             lines += ["\nThese sentences name Lean code, and the site leaves them out.  Write them in plain mathematics in the "
                       "library, or add a row to `sentences.tsv`.\n"]
             lines += [f"- `{k}` `{name}`: {sentence}" for k, (name, sentence) in self.unclear.items()]
+        lapsed = [f"- `{name}`: {why}" for name in sorted(self.proofs) if (why := self.lapsed(name))]
+        if lapsed:
+            lines += ["\nThese proofs in `proofs/` no longer belong to the library, and the site leaves them out.  Read them against "
+                      "the new statement, then correct them and their key.\n"] + lapsed
         return "\n".join(lines) + "\n" if lines else ""
 
     def own_result(self, tag, part, own=None):
@@ -323,10 +328,38 @@ class Site:
         return (f'<article id="{esc(d.name)}"><h3><a href="{self.permalink(d)}">'
                 f"{self.kind(d)} {d.number}</a>{f' <span class=ref>{reference}</span>' if reference else ''}</h3>"
                 f'{self.statement(d)}{self.source(d)}'
-                + (f' <a href="{self.permalink(d)}">Proof</a>' if self.is_proved(d) else "") + "</p></article>")
+                + (f' <a href="{self.permalink(d)}">Proof</a>' if self.proof(d) else "") + "</p></article>")
 
-    def is_proved(self, d):
-        return d.kind in ("theorem", "lemma") or any(self.printed(t) for t in d.papers)
+    @staticmethod
+    def proof_key(d):
+        """The key of the statement of a result in Lean: a proof in `proofs/` lapses when it changes."""
+        return text.key(re.split(r"\s:=", d.code)[0])
+
+    _RESULT = re.compile(r"\[\[(?:([^\]|]+)\|)?([^\]|]+)\]\]")
+
+    def lapsed(self, name):
+        """Why a proof in `proofs/` cannot be shown; empty if it can."""
+        key, body = self.proofs[name]
+        d = self.names.get(name)
+        if not d:
+            return "the library has no such result"
+        if key != self.proof_key(d):
+            return f"the statement has changed; its key is `{self.proof_key(d)}`"
+        lost = [m[2] for m in self._RESULT.finditer(body)
+                if not (x := self.named(m[2])) or not (x.number or m[1])]
+        return f"it cites {', '.join(f'`{n}`' for n in lost)}, which is not a numbered result" if lost else ""
+
+    def proof(self, d):
+        """The proof of a result: the printed one of its paper, else the one in `proofs/`; empty if there is none."""
+        printed = list(dict.fromkeys((t.key, x) for t in d.papers if (x := self.printed(t))))
+        if printed:
+            return "".join(self.renderer.render(self.clean_proof(x, d), tex=True, key=k) for k, x in printed)
+        if d.name not in self.proofs or self.lapsed(d.name):
+            return ""
+        def cite(m):
+            x = self.named(m[2])
+            return f"[{m[1] or f'{self.kind(x)} {x.number}'}]({self.permalink(x)})"
+        return self.renderer.render(self._RESULT.sub(cite, self.proofs[d.name][1]))
 
     def printed(self, t):
         return self.library.proofs.get((t.key, self.library.numbers.get((t.key, t.label), ("", ""))[1].split(" ")[0]))
@@ -336,9 +369,7 @@ class Site:
         if self.names[d.name] is not d:
             return
         section, name, reference = d.file.section, f"{self.kind(d)} {d.number}", self.reference(d)
-        proofs = list(dict.fromkeys((t.key, x) for t in d.papers if (x := self.printed(t))))
-        shown = "".join(self.renderer.render(self.clean_proof(x, d), tex=True, key=k) for k, x in proofs)
-        shown = shown or f'<p>The proof is in the <a href="{self.lean(d.file, d.line)}">Lean source</a>.</p>'
+        proof = self.proof(d)
         i = section.results.index(d)
         links = [f'<a rel="{r}" href="{self.permalink(x)}">{a}{self.kind(x)} {x.number}{b}</a>' if x else "<span></span>"
                  for r, x, a, b in (("prev", section.results[i - 1] if i else None, "‹ ", ""),
@@ -346,7 +377,7 @@ class Site:
         self.write(f"/result/{d.name}/", name,
                    f"<h1>{name}{f' <span class=ref>{reference}</span>' if reference else ''}</h1>{self.statement(d)}"
                    f'{self.source(d)}</p>'
-                   + (f'<h2>Proof</h2><div class="proof">{shown}</div>' if self.is_proved(d) else "") +
+                   + (f'<h2>Proof</h2><div class="proof">{proof}</div>' if proof else "") +
                    f'<nav class="turn" aria-label="Previous and next">{"".join(links)}</nav>',
                    self.crumbs(d.file.chapter, section) + [(section.url, f"{section.number} {esc(section.title)}")],
                    source=self.lean(d.file, d.line))
